@@ -1,16 +1,450 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting...</title>
-    <script>
-        // Redirect to the main site
-        window.location.href = './Kazim-Nihat-Tekiner-website-master/index.html';
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kazım Nihat Tekiner — Software QA Engineer</title>
+  <meta name="description" content="Kazım Nihat Tekiner — 4+ yıllık deneyime sahip Software Quality Assurance Engineer. Web, mobil ve API test otomasyonu.">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta property="og:title" content="Kazım Nihat Tekiner — Software QA Engineer">
+  <meta property="og:description" content="Web, mobil ve API test otomasyonu · Java, Selenium, Cucumber, RestAssured, Playwright">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f560'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%230b0d0e' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <p>Redirecting to the website...</p>
-    <p><a href="./Kazim-Nihat-Tekiner-website-master/index.html">Click here if not redirected automatically</a></p>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <button class="fix-btn" id="fix-btn" type="button">
+        <span class="fix-dot"></span>
+        <svg class="fix-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M9 6l-2-2M15 6l2-2M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2"/></g></svg>
+        <span data-i18n="fix.btn">Bug çöz</span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="#home" data-i18n="nav.home">Giriş</a>
+        <a href="#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="#education" data-i18n="nav.education">Eğitim</a>
+        <a href="#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="bug" id="bug" aria-hidden="true" title="Bug!">
+        <svg viewBox="0 0 40 56" width="38" height="53">
+          <g class="legs-a" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M12 21 L5 15 L2 9"/><path d="M29 31 L37 30 L40 33"/><path d="M13 40 L6 47 L4 54"/>
+          </g>
+          <g class="legs-b" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M28 21 L35 15 L38 9"/><path d="M11 31 L3 30 L0 33"/><path d="M27 40 L34 47 L36 54"/>
+          </g>
+          <g class="antennae" stroke="#3a1f0e" stroke-width="1.2" stroke-linecap="round" fill="none">
+            <path d="M18 7 Q12 -1 5 1"/><path d="M22 7 Q28 -1 35 1"/>
+          </g>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="#5c2f15"/>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="url(#bugShine)"/>
+          <path d="M20 21 L20 47" stroke="#3a1c0b" stroke-width="1"/>
+          <ellipse cx="20" cy="17" rx="8" ry="5.5" fill="#7a4120"/>
+          <circle cx="20" cy="10.5" r="3.6" fill="#2e170a"/>
+          <defs><radialGradient id="bugShine" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#b8723f" stop-opacity="0.7"/><stop offset="1" stop-color="#5c2f15" stop-opacity="0"/></radialGradient></defs>
+        </svg>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-id">
+          <figure class="portrait hero-in" style="--d:0">
+            <img src="assets/nihat.jpg" alt="Kazım Nihat Tekiner" width="900" height="1117">
+            <figcaption>
+              <h1 class="hero-title">
+                <span class="line"><span class="hero-word" style="--d:2">Kazım Nihat</span></span>
+                <span class="line"><span class="hero-word accent" style="--d:3">Tekiner</span></span>
+              </h1>
+            </figcaption>
+          </figure>
+          <div class="hero-cta hero-in" style="--d:4">
+            <a href="assets/Kazim_Nihat_Tekiner_QA_Engineer_Resume.pdf" class="btn btn-primary" download><i class="fas fa-arrow-down"></i> <span data-i18n="hero.cv">CV'yi İndir</span></a>
+            <a href="#contact" class="btn btn-ghost"><span data-i18n="hero.contact">İletişime Geç</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="socials hero-in" style="--d:5">
+            <a href="https://linkedin.com/in/kazimnihattekiner" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/nihattekiner" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://medium.com/@kazimnihattekiner" target="_blank" rel="noopener noreferrer" aria-label="Medium"><i class="fab fa-medium"></i></a>
+            <a href="https://youtube.com/@nihattekiner" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-info">
+          <p class="eyebrow hero-in" style="--d:1"><span class="dot"></span> <span data-i18n="hero.eyebrow">İstanbul, Türkiye</span></p>
+          <p class="hero-role hero-in" style="--d:2" data-i18n="hero.role">Software Quality Assurance Engineer</p>
+          <p class="hero-summary hero-in" style="--d:3" data-i18n="hero.summary">Java, Selenium, Cucumber ve RestAssured ile uçtan uca hibrit otomasyon framework'leri kuran, 4+ yıllık deneyime sahip QA mühendisiyim. Agile ekiplerde web, mobil ve API testlerini uçtan uca yönetiyor, CI/CD süreçlerini iyileştiriyorum.</p>
+        <div class="terminal hero-in" style="--d:4" aria-label="Test run">
+          <div class="terminal-bar">
+            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+            <span class="terminal-title">nihat.spec.ts</span>
+          </div>
+          <div class="terminal-body" id="terminal">
+            <div class="t-line t-cmd"><span class="t-prompt">$</span> npx playwright test nihat.spec.ts</div>
+            <div class="t-line t-muted" data-i18n="term.running">Running 6 tests using 1 worker</div>
+            <div class="t-line t-pass"><span class="t-check">✓</span> <span data-i18n="term.t1">4+ yıl kurumsal QA deneyimi</span> <span class="t-ms">(48ms)</span></div>
+            <div class="t-line t-pass"><span class="t-check">✓</span> <span data-i18n="term.t2">Web · Mobil (iOS, Android, Huawei) · API</span> <span class="t-ms">(31ms)</span></div>
+            <div class="t-line t-pass"><span class="t-check">✓</span> <span data-i18n="term.t3">Java · Selenium · Cucumber · RestAssured</span> <span class="t-ms">(27ms)</span></div>
+            <div class="t-line t-pass"><span class="t-check">✓</span> <span data-i18n="term.t4">CI/CD: Azure DevOps · Jenkins</span> <span class="t-ms">(19ms)</span></div>
+            <div class="t-line t-pass"><span class="t-check">✓</span> <span data-i18n="term.t5">Playwright ile yeni nesil otomasyon</span> <span class="t-ms">(22ms)</span></div>
+            <div class="t-line t-pass"><span class="t-check">✓</span> <span data-i18n="term.t6">AI destekli test üretimi</span> <span class="t-ms">(15ms)</span></div>
+            <div class="t-line t-summary"><span class="t-badge">6 passed</span> <span class="t-muted">(4.2s)</span><span class="cursor"></span></div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <a href="#stats" class="scroll-hint" aria-label="Scroll"><span></span></a>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat" data-reveal style="--d:0"><span class="stat-num"><span data-count="4">0</span>+</span><span class="stat-label" data-i18n="stats.years">Yıl deneyim</span></div>
+        <div class="stat" data-reveal style="--d:1"><span class="stat-num"><span data-count="9">0</span>+</span><span class="stat-label" data-i18n="stats.brands">Kurumsal marka</span></div>
+        <div class="stat" data-reveal style="--d:2"><span class="stat-num"><span data-count="3">0</span></span><span class="stat-label" data-i18n="stats.platforms">Platform: Web · Mobil · API</span></div>
+        <div class="stat" data-reveal style="--d:3"><span class="stat-num"><span data-count="30">0</span>+</span><span class="stat-label" data-i18n="stats.tools">Araç ve teknoloji</span></div>
+      </div>
+    </section>
+
+    <!-- Clients marquee -->
+    <section class="clients" aria-label="Clients">
+      <p class="clients-label" data-reveal data-i18n="clients.label">Test süreçlerinde çalıştığım markalar</p>
+      <div class="marquee" id="marquee" data-reveal>
+        <div class="marquee-track">
+          <span>P&amp;G <em>BanaBak</em></span><span>Digiturk</span><span>Borusan</span><span>Vodafone</span><span>Turkcell</span><span>Türk Telekom</span><span>İspark</span><span>Shell</span><span>Opet</span>
+          <span aria-hidden="true">P&amp;G <em>BanaBak</em></span><span aria-hidden="true">Digiturk</span><span aria-hidden="true">Borusan</span><span aria-hidden="true">Vodafone</span><span aria-hidden="true">Turkcell</span><span aria-hidden="true">Türk Telekom</span><span aria-hidden="true">İspark</span><span aria-hidden="true">Shell</span><span aria-hidden="true">Opet</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="wrap about">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2 class="section-title" data-reveal data-i18n="about.title">Hakkımda</h2>
+        </div>
+        <div class="about-body">
+          <p class="lead" data-reveal data-i18n="about.p1">Kaliteyi sürecin sonunda değil, en başında kurmaya inanıyorum. Kariyerime aMVG'de başladım; şirketin GroupM (WPP) bünyesine katılmasıyla P&amp;G, Digiturk, Vodafone, Turkcell, Türk Telekom, Shell ve Opet gibi markaların web ve mobil ürünlerinde uçtan uca QA süreçlerini yönettim.</p>
+          <p data-reveal data-i18n="about.p2">Bugün FMSS Bilişim'de, rol tabanlı erişim kontrolüne sahip kapsamlı bir EdTech platformunun web, mobil ve API testlerini yürütüyorum. Kubernetes pod loglarıyla kök neden analizi yapıyor, Staging → Pre-Prod → Prod ortamlarında regresyon ve sanity stratejisini yönetiyor, Playwright ile sıfırdan bir web otomasyon framework'ü kuruyorum.</p>
+          <div class="focus-grid">
+            <div class="focus card" data-reveal style="--d:0">
+              <i class="fas fa-robot"></i>
+              <h3 data-i18n="focus.f1.title">Test Otomasyonu</h3>
+              <p data-i18n="focus.f1.text">POM ve BDD prensipleriyle ölçeklenebilir hibrit framework'ler.</p>
+            </div>
+            <div class="focus card" data-reveal style="--d:1">
+              <i class="fas fa-plug"></i>
+              <h3 data-i18n="focus.f2.title">API &amp; Backend</h3>
+              <p data-i18n="focus.f2.text">RestAssured suite'leri, Postman, Swagger ve SQL doğrulamaları.</p>
+            </div>
+            <div class="focus card" data-reveal style="--d:2">
+              <i class="fas fa-mobile-screen-button"></i>
+              <h3 data-i18n="focus.f3.title">Mobil Test</h3>
+              <p data-i18n="focus.f3.text">Appium, iOS, Android ve Huawei (non-GMS) uyumluluk testleri.</p>
+            </div>
+            <div class="focus card" data-reveal style="--d:3">
+              <i class="fas fa-infinity"></i>
+              <h3 data-i18n="focus.f4.title">CI/CD &amp; AI</h3>
+              <p data-i18n="focus.f4.text">Azure DevOps pipeline'ları ve LLM destekli test üretimi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2 class="section-title" data-reveal data-i18n="exp.title">Deneyim</h2>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline-line"><span></span></div>
+
+          <article class="job" data-reveal="left">
+            <div class="job-meta">
+              <span class="job-date">02.2026 — <span data-i18n="exp.present">Günümüz</span></span>
+              <span class="job-place"><i class="fas fa-location-dot"></i> İstanbul</span>
+              <span class="badge-now" data-i18n="exp.current">Şu an burada</span>
+            </div>
+            <div class="job-card card">
+              <h3>FMSS Bilişim Teknolojileri</h3>
+              <p class="job-role">Software Quality Assurance Engineer</p>
+              <ul class="job-list">
+                <li data-i18n="exp.fmss.r1"><strong>Rol tabanlı erişim kontrolüne (RBAC)</strong> sahip kapsamlı bir <strong>EdTech platformunda</strong> <strong>Web, Mobil (iOS, Android, Huawei) ve API</strong> testleri.</li>
+                <li data-i18n="exp.fmss.r2"><strong>Kubernetes</strong> ile backend/pod loglarını inceleyerek <strong>kök neden analizi</strong> ve <strong>Jira</strong>'da detaylı bug kayıtları.</li>
+                <li data-i18n="exp.fmss.r3"><strong>STB (Staging), PRP (Pre-Prod) ve PROD</strong> ortamlarında çoklu ortam test stratejisi; PRP'de <strong>regresyon</strong>, PROD'da <strong>sanity</strong> testleri.</li>
+                <li data-i18n="exp.fmss.r4">Her user story için <strong>Jira Xray</strong>'de adım adım <strong>test case</strong>'ler; UI tasarımlarının <strong>Figma</strong>'ya göre doğrulanması.</li>
+                <li data-i18n="exp.fmss.r5"><strong>Chrome DevTools</strong>, <strong>Swagger</strong> ve <strong>Chucker/Flex</strong> ile ağ trafiği yakalama ve <strong>API doğrulama</strong>.</li>
+                <li data-i18n="exp.fmss.r6"><strong>Huawei</strong> cihazlarda <strong>APK sideloading</strong> ve <strong>non-GMS</strong> uyumluluk testleri.</li>
+                <li data-i18n="exp.fmss.r7">Gelecekteki regresyon otomasyonu için <strong>Playwright</strong> ile <strong>sıfırdan web otomasyon framework'ü</strong> kurulumu.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job" data-reveal="left">
+            <div class="job-meta">
+              <span class="job-date">10.2021 — 05.2025</span>
+              <span class="job-place"><i class="fas fa-location-dot"></i> İstanbul</span>
+            </div>
+            <div class="job-card card">
+              <h3>GroupM <small data-i18n="exp.groupm.formerly">(eski adıyla aMVG)</small></h3>
+              <p class="job-role">Software Quality Assurance Engineer</p>
+              <ul class="job-list">
+                <li data-i18n="exp.groupm.r1"><strong>P&amp;G (BanaBak), Digiturk, Borusan, Vodafone, Turkcell, Türk Telekom, İspark, Shell ve Opet</strong> gibi markaların web ve mobil ürünlerinde <strong>uçtan uca QA</strong> süreçleri.</li>
+                <li data-i18n="exp.groupm.r2"><strong>Java, Cucumber ve Selenium WebDriver</strong> ile <strong>POM ve BDD</strong> prensiplerine dayalı ölçeklenebilir <strong>hibrit otomasyon framework'leri</strong>.</li>
+                <li data-i18n="exp.groupm.r3"><strong>RestAssured</strong> ile <strong>API otomasyon suite'leri</strong>; <strong>Postman</strong> ile keşif amaçlı API testleri.</li>
+                <li data-i18n="exp.groupm.r4"><strong>Appium</strong> ile <strong>Android</strong> uygulamaları için UI otomasyon scriptleri.</li>
+                <li data-i18n="exp.groupm.r5"><strong>Azure DevOps</strong>'ta smoke ve regresyon suite'lerini sürekli koşturan <strong>CI/CD pipeline</strong>'ları.</li>
+                <li data-i18n="exp.groupm.r6"><strong>JMeter</strong> ile <strong>yük ve performans testleri</strong>; <strong>SQL</strong> sorgularıyla backend veri bütünlüğü doğrulaması.</li>
+                <li data-i18n="exp.groupm.r7"><strong>Jira ve Xray</strong> ile hata ve test yönetimi; <strong>Confluence</strong>'ta test raporları ve teknik dokümantasyon.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <h2 class="section-title" data-reveal data-i18n="skills.title">Araçlar &amp; Yetenekler</h2>
+        </div>
+        <div class="skills">
+          <div class="skill-group card" data-reveal style="--d:0">
+            <h3 data-i18n="skills.g1">Diller &amp; Test Framework'leri</h3>
+            <div class="skill-list">
+              <div class="skill"><span class="ico"><img src="assets/icons/java.svg" alt="" loading="lazy"></span>Java</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/javascript.svg" alt="" loading="lazy"></span>JavaScript</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/selenium.svg" alt="" loading="lazy"></span>Selenium</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/playwright.svg" alt="" loading="lazy"></span>Playwright</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/cypressio.svg" alt="" loading="lazy"></span>Cypress</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/cucumber.svg" alt="" loading="lazy"></span>Cucumber</div>
+              <div class="skill"><span class="ico mono ng">NG</span>TestNG</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/junit.svg" alt="" loading="lazy"></span>JUnit</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/appium.svg" alt="" loading="lazy"></span>Appium</div>
+            </div>
+          </div>
+          <div class="skill-group card" data-reveal style="--d:1">
+            <h3 data-i18n="skills.g2">API &amp; Debugging</h3>
+            <div class="skill-list">
+              <div class="skill"><span class="ico mono ra">RA</span>RestAssured</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/postman.svg" alt="" loading="lazy"></span>Postman</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/swagger.svg" alt="" loading="lazy"></span>Swagger</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/jmeter.svg" class="wide" alt="" loading="lazy"></span>JMeter</div>
+              <div class="skill"><span class="ico"><i class="fab fa-chrome"></i></span>Chrome DevTools</div>
+              <div class="skill"><span class="ico mono ch">Ch</span>Chucker / Flex</div>
+            </div>
+          </div>
+          <div class="skill-group card" data-reveal style="--d:2">
+            <h3 data-i18n="skills.g3">DevOps &amp; Altyapı</h3>
+            <div class="skill-list">
+              <div class="skill"><span class="ico"><img src="assets/icons/azuredevops.svg" alt="" loading="lazy"></span>Azure DevOps</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/jenkins.svg" alt="" loading="lazy"></span>Jenkins</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/kubernetes.svg" alt="" loading="lazy"></span>Kubernetes</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/git.svg" alt="" loading="lazy"></span>Git</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/github.svg" alt="" loading="lazy"></span>GitHub</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/bitbucket.svg" alt="" loading="lazy"></span>Bitbucket</div>
+            </div>
+          </div>
+          <div class="skill-group card" data-reveal style="--d:3">
+            <h3 data-i18n="skills.g4">Test Yönetimi &amp; Platformlar</h3>
+            <div class="skill-list">
+              <div class="skill"><span class="ico"><img src="assets/icons/jira.svg" alt="" loading="lazy"></span>Jira</div>
+              <div class="skill"><span class="ico mono xr">X</span>Xray</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/confluence.svg" alt="" loading="lazy"></span>Confluence</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/figma.svg" alt="" loading="lazy"></span>Figma</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/microsoftsqlserver.svg" alt="" loading="lazy"></span>MS SQL Server</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/android.svg" alt="" loading="lazy"></span>Android</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/apple.svg" alt="" loading="lazy"></span>iOS</div>
+              <div class="skill"><span class="ico"><img src="assets/icons/huawei.svg" alt="" loading="lazy"></span>Huawei (non-GMS)</div>
+            </div>
+          </div>
+          <div class="skill-group card wide" data-reveal style="--d:4">
+            <h3 data-i18n="skills.g5">AI Destekli Test</h3>
+            <div class="skill-list">
+              <div class="skill"><span class="ico"><i class="fas fa-wand-magic-sparkles"></i></span>Claude</div>
+              <div class="skill"><span class="ico"><i class="fas fa-terminal"></i></span>Cursor</div>
+              <div class="skill"><span class="ico"><i class="fas fa-comment-dots"></i></span><span data-i18n="skills.prompt">Prompt Engineering</span></div>
+              <div class="skill"><span class="ico"><i class="fas fa-flask"></i></span><span data-i18n="skills.llm">LLM ile test case üretimi</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <h2 class="section-title" data-reveal data-i18n="edu.title">Eğitim &amp; Sertifikalar</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="edu card big" data-reveal style="--d:0">
+            <i class="fas fa-building-columns"></i>
+            <span class="edu-year">2015 — 2021</span>
+            <h3 data-i18n="edu.degree">Harita Mühendisliği (Lisans)</h3>
+            <p data-i18n="edu.school">Konya Teknik Üniversitesi (Selçuk Üniversitesi)</p>
+          </div>
+          <div class="edu card big" data-reveal style="--d:1">
+            <i class="fas fa-laptop-code"></i>
+            <span class="edu-year">01.2021 — 09.2021</span>
+            <h3>Full Stack Automation Engineering Bootcamp</h3>
+            <p data-i18n="edu.bootcamp">TechPro Education · Online (ABD merkezli)</p>
+          </div>
+        </div>
+        <div class="certs">
+          <div class="cert" data-reveal style="--d:0"><span class="cert-year">2021</span><div><h4>Selenium WebDriver</h4><p>Udemy</p></div></div>
+          <div class="cert" data-reveal style="--d:1"><span class="cert-year">2022</span><div><h4>API and API Testing</h4><p data-i18n="edu.btk">BTK Akademi</p></div></div>
+          <div class="cert" data-reveal style="--d:2"><span class="cert-year">2022</span><div><h4>Version Control Systems</h4><p>Global AI Hub</p></div></div>
+          <div class="cert" data-reveal style="--d:3"><span class="cert-year">2022</span><div><h4>Automating your API tests with Rest Assured</h4><p>Test Automation University</p></div></div>
+          <div class="cert" data-reveal style="--d:4"><span class="cert-year">2022</span><div><h4>Introduction to TestNG</h4><p>Test Automation University</p></div></div>
+        </div>
+        <div class="langs" data-reveal>
+          <span><strong data-i18n="edu.tr">Türkçe</strong> — <span data-i18n="edu.native">Anadil</span></span>
+          <span><strong data-i18n="edu.en">İngilizce</strong> — <span data-i18n="edu.prof">Profesyonel çalışma yeterliliği</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <h2 class="section-title" data-reveal data-i18n="proj.title">Projeler &amp; Ar-Ge</h2>
+        </div>
+        <div class="apps">
+          <div class="app card" data-reveal style="--d:0">
+            <span class="app-ico"><i class="fas fa-bowl-food"></i></span>
+            <span class="app-type" data-i18n="apps.game">Mobil oyun</span>
+            <h3>Tokyo Street Chef</h3>
+            <span class="soon"><span class="dot"></span> <span data-i18n="apps.soon">Yakında</span></span>
+          </div>
+          <div class="app card" data-reveal style="--d:1">
+            <span class="app-ico"><i class="fas fa-cat"></i></span>
+            <span class="app-type" data-i18n="apps.game">Mobil oyun</span>
+            <h3>Kedi Kafe</h3>
+            <span class="soon"><span class="dot"></span> <span data-i18n="apps.soon">Yakında</span></span>
+          </div>
+          <div class="app card" data-reveal style="--d:2">
+            <span class="app-ico"><i class="fas fa-spell-check"></i></span>
+            <span class="app-type" data-i18n="apps.game">Mobil oyun</span>
+            <h3 data-i18n="apps.word">Kelime Oyunu</h3>
+            <span class="soon"><span class="dot"></span> <span data-i18n="apps.soon">Yakında</span></span>
+          </div>
+          <div class="app card" data-reveal style="--d:3">
+            <span class="app-ico"><i class="fas fa-wallet"></i></span>
+            <span class="app-type" data-i18n="apps.app">Mobil uygulama</span>
+            <h3 data-i18n="apps.pay">Aylık Ödeme Takibi</h3>
+            <span class="soon"><span class="dot"></span> <span data-i18n="apps.soon">Yakında</span></span>
+          </div>
+        </div>
+        <p class="apps-note" data-reveal data-i18n="apps.note">Geliştirmeye devam ettiğim bu projeler yakında kullanıma açılacak.</p>
+
+        <div class="project card" data-reveal="scale">
+          <div class="project-status"><span class="dot"></span> <span data-i18n="proj.status">Aktif geliştirme · Private repo</span></div>
+          <h3 data-i18n="proj.heading">Yeni nesil test otomasyon framework'leri</h3>
+          <p data-i18n="proj.text">Playwright, AI destekli test süreçleri ve LLM ile test case üretimi üzerine aktif Ar-Ge çalışmaları yürütüyorum. Bu kapsamda geliştirdiğim framework'ler ve projeler şu an private repolarda tutuluyor.</p>
+          <div class="tags"><span>Playwright</span><span>Python</span><span>AI-Assisted Testing</span><span>LLM</span><span>CI/CD</span></div>
+          <a href="https://github.com/nihattekiner" target="_blank" rel="noopener noreferrer" class="link-arrow"><i class="fab fa-github"></i> <span data-i18n="proj.github">GitHub profilim</span> <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <div class="contact-box" data-reveal="scale">
+          <span class="section-index">06</span>
+          <h2 class="contact-title" data-i18n="contact.title">Birlikte çalışalım</h2>
+          <p data-i18n="contact.text">Yeni projeler, iş birlikleri veya QA üzerine sohbet için bana ulaşabilirsiniz.</p>
+          <button class="email-big" id="copy-email" type="button">
+            <span>nihattekiner@gmail.com</span>
+            <i class="far fa-copy"></i>
+          </button>
+          <div class="contact-links">
+            <a href="mailto:nihattekiner@gmail.com"><i class="fas fa-envelope"></i> <span data-i18n="contact.mail">E-posta gönder</span></a>
+            <a href="tel:+905364881826"><i class="fas fa-phone"></i> +90 536 488 18 26</a>
+            <a href="https://linkedin.com/in/kazimnihattekiner" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+            <a href="https://github.com/nihattekiner" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Kazım Nihat Tekiner</span>
+      <a href="#home" class="to-top"><span data-i18n="footer.top">Başa dön</span> <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="hero-char" id="hero-char">
+      <div class="char-bubble" id="char-bubble"></div>
+      <svg viewBox="0 0 80 130" width="110" height="179">
+        <ellipse class="char-shadow" cx="40" cy="125" rx="22" ry="4" fill="rgba(0,0,0,.45)"/>
+        <g class="leg leg-l"><rect x="27" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="31" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="leg leg-r"><rect x="42" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="49" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="char-body">
+          <g class="arm arm-l"><rect x="12" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="17" cy="86" r="5" fill="#f0d2bc"/></g>
+          <path d="M20 58 Q20 50 30 48 L50 48 Q60 50 60 58 L62 93 L18 93 Z" fill="#1c2024"/>
+          <path d="M33 48 L40 64 L47 48 Z" fill="#f4f4f2"/>
+          <path d="M38.6 50 L41.4 50 L42.6 72 L40 76 L37.4 72 Z" fill="#070707"/>
+          <path d="M33 48 L38.5 67 M47 48 L41.5 67" stroke="#2f363c" stroke-width="1.4" fill="none"/>
+          <g class="arm arm-r"><rect x="58" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="63" cy="86" r="5" fill="#f0d2bc"/><rect x="58.5" y="74" width="9" height="4" rx="1.5" fill="#c9ccd0"/></g>
+          <g class="char-head">
+            <rect x="35" y="41" width="10" height="9" fill="#e6c3aa"/>
+            <ellipse cx="19.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/><ellipse cx="60.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/>
+            <ellipse cx="40" cy="28" rx="20" ry="21" fill="#f0d2bc"/>
+            <path d="M20.5 29 Q21 49 40 51 Q59 49 59.5 29 Q57 39 49 40.5 Q40 43.5 31 40.5 Q23 39 20.5 29 Z" fill="#2a2420"/>
+            <path d="M33 37.5 Q40 34.5 47 37.5 Q40 36.5 33 37.5 Z" fill="#2a2420" stroke="#2a2420" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M37 41 Q40 42.3 43 41" stroke="#b07c6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <path d="M19 27 Q16 5 38 4 Q60 3 61.5 24 Q60 15 50 13 Q44 11.5 38 14 Q28 12 23 17 Q20 21 19 27 Z" fill="#1b1714"/>
+            <path d="M26 19.5 L33 18.5 M47 18.5 L54 19.5" stroke="#1b1714" stroke-width="2" stroke-linecap="round"/>
+            <circle class="eye" cx="30.5" cy="26.5" r="1.7" fill="#1a1a1a"/><circle class="eye" cx="49.5" cy="26.5" r="1.7" fill="#1a1a1a"/>
+            <path d="M24.5 23 L27 21 L34 21 L36.5 23 L36.5 30 L34 32 L27 32 L24.5 30 Z M43.5 23 L46 21 L53 21 L55.5 23 L55.5 30 L53 32 L46 32 L43.5 30 Z" fill="rgba(255,255,255,.12)" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36.5 25 Q40 23.5 43.5 25 M24.5 24 L20 23 M55.5 24 L60 23" stroke="#0b0b0b" stroke-width="1.8" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="fixed-badge" id="fixed-badge"></div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>

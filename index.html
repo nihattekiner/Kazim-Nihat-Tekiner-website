@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -39,6 +39,7 @@
         <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
         <a href="#education" data-i18n="nav.education">Eğitim</a>
         <a href="#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="projects/index.html" class="nav-repos"><i class="fab fa-github"></i> <span data-i18n="nav.repos">Otomasyon Projeleri</span></a>
         <a href="#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
       </nav>
       <div class="header-actions">
@@ -86,6 +87,7 @@
           </figure>
           <div class="hero-cta hero-in" style="--d:4">
             <a href="assets/Kazim_Nihat_Tekiner_QA_Engineer_Resume.pdf" class="btn btn-primary" download><i class="fas fa-arrow-down"></i> <span data-i18n="hero.cv">CV'yi İndir</span></a>
+            <a href="projects/index.html" class="btn btn-repos"><i class="fab fa-github"></i> <span data-i18n="hero.repos">Otomasyon Projelerim</span></a>
             <a href="#contact" class="btn btn-ghost"><span data-i18n="hero.contact">İletişime Geç</span> <i class="fas fa-arrow-right"></i></a>
           </div>
           <div class="socials hero-in" style="--d:5">
@@ -151,7 +153,7 @@
         </div>
         <div class="about-body">
           <p class="lead" data-reveal data-i18n="about.p1">Kaliteyi sürecin sonunda değil, en başında kurmaya inanıyorum. Kariyerime aMVG'de başladım; şirketin GroupM (WPP) bünyesine katılmasıyla P&amp;G, Digiturk, Vodafone, Turkcell, Türk Telekom, Shell ve Opet gibi markaların web ve mobil ürünlerinde uçtan uca QA süreçlerini yönettim.</p>
-          <p data-reveal data-i18n="about.p2">Bugün FMSS Bilişim'de, rol tabanlı erişim kontrolüne sahip kapsamlı bir EdTech platformunun web, mobil ve API testlerini yürütüyorum. Kubernetes pod loglarıyla kök neden analizi yapıyor, Staging → Pre-Prod → Prod ortamlarında regresyon ve sanity stratejisini yönetiyor, Playwright ile sıfırdan bir web otomasyon framework'ü kuruyorum.</p>
+          <p data-reveal data-i18n="about.p2">Son olarak FMSS Bilişim'de, rol tabanlı erişim kontrolüne sahip kapsamlı bir EdTech platformunun web, mobil ve API testlerini yürüttüm. Kubernetes pod loglarıyla kök neden analizi yaptım, Staging → Pre-Prod → Prod ortamlarında regresyon ve sanity stratejisini yönettim ve Playwright ile sıfırdan bir web otomasyon framework'ü kurdum.</p>
           <div class="focus-grid">
             <div class="focus card" data-reveal style="--d:0">
               <i class="fas fa-robot"></i>
@@ -189,9 +191,8 @@
 
           <article class="job" data-reveal="left">
             <div class="job-meta">
-              <span class="job-date">02.2026 — <span data-i18n="exp.present">Günümüz</span></span>
+              <span class="job-date">02.2026 — 12.2026</span>
               <span class="job-place"><i class="fas fa-location-dot"></i> İstanbul</span>
-              <span class="badge-now" data-i18n="exp.current">Şu an burada</span>
             </div>
             <div class="job-card card">
               <h3>FMSS Bilişim Teknolojileri</h3>
@@ -368,13 +369,17 @@
         </div>
         <p class="apps-note" data-reveal data-i18n="apps.note">Geliştirmeye devam ettiğim bu projeler yakında kullanıma açılacak.</p>
 
-        <div class="project card" data-reveal="scale">
-          <div class="project-status"><span class="dot"></span> <span data-i18n="proj.status">Aktif geliştirme · Private repo</span></div>
-          <h3 data-i18n="proj.heading">Yeni nesil test otomasyon framework'leri</h3>
-          <p data-i18n="proj.text">Playwright, AI destekli test süreçleri ve LLM ile test case üretimi üzerine aktif Ar-Ge çalışmaları yürütüyorum. Bu kapsamda geliştirdiğim framework'ler ve projeler şu an private repolarda tutuluyor.</p>
-          <div class="tags"><span>Playwright</span><span>Python</span><span>AI-Assisted Testing</span><span>LLM</span><span>CI/CD</span></div>
-          <a href="https://github.com/nihattekiner" target="_blank" rel="noopener noreferrer" class="link-arrow"><i class="fab fa-github"></i> <span data-i18n="proj.github">GitHub profilim</span> <i class="fas fa-arrow-right"></i></a>
-        </div>
+        <a href="projects/index.html" class="project card repo-card" data-reveal="scale">
+          <div class="project-status"><span class="dot"></span> <span data-i18n="proj.status">3 açık kaynak repo · GitHub'da herkese açık</span></div>
+          <h3 data-i18n="proj.heading">Test otomasyon projelerim</h3>
+          <p data-i18n="proj.text">Yapay zekâ ile test case üretimi, Playwright + TypeScript ile uçtan uca otomasyon ve Java + Cucumber ile BDD hibrit framework. Her birinin CI'ı, raporu, belgelenmiş test case'leri ve bulduğu gerçek hatalar var.</p>
+          <div class="repo-list">
+            <span><i class="fas fa-wand-magic-sparkles"></i> AI Test Case Generator</span>
+            <span><i class="fas fa-masks-theater"></i> Playwright E2E Framework</span>
+            <span><i class="fab fa-java"></i> Java BDD Hybrid Framework</span>
+          </div>
+          <span class="link-arrow"><span data-i18n="proj.more">Projeleri incele</span> <i class="fas fa-arrow-right"></i></span>
+        </a>
       </div>
     </section>
 
@@ -439,6 +444,6 @@
     </div>
     <div class="fixed-badge" id="fixed-badge"></div>
   </div>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

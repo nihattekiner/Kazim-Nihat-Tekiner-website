@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Test Case Generator — Kazım Nihat Tekiner</title>
+  <meta name="description" content="A command-line tool that turns a user story into reviewed, traceable test cases with AI (Claude).">
+  <meta name="theme-color" content="#0b0d0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f560'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%230b0d0e' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('preferred-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
+</head>
+<body class="subpage">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <button class="fix-btn" id="fix-btn" type="button">
+        <span class="fix-dot"></span>
+        <svg class="fix-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M9 6l-2-2M15 6l2-2M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2"/></g></svg>
+        <span data-i18n="fix.btn">Bug çöz</span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="../index.html#home" data-i18n="nav.home">Giriş</a>
+        <a href="../index.html#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="../index.html#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="../index.html#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="../index.html#education" data-i18n="nav.education">Eğitim</a>
+        <a href="../projects/index.html" class="nav-repos active"><i class="fab fa-github"></i> <span data-i18n="nav.repos">Otomasyon Projeleri</span></a>
+        <a href="../index.html#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div data-lang-block="tr">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Tüm projeler</a>
+          <p class="eyebrow"><span class="dot"></span> TypeScript · Claude API · CLI</p>
+          <h1 class="d-title">AI Test Case Generator</h1>
+          <p class="d-sub">Kullanıcı hikâyesinden, yapay zekâ (Claude) ile denetlenebilir ve izlenebilir test case&#x27;ler üreten bir komut satırı aracı.</p>
+          <p class="d-intro">Bir kullanıcı hikâyesini (user story) ve kabul kriterlerini alıp Claude ile gözden geçirilmiş, izlenebilir test case&#x27;ler üretiyor. Bu, &quot;chatbot&#x27;a test yazdırmak&quot; değil: yapay zekânın her cevabı kurallardan geçiyor, her test bir kabul kriterine bağlanıyor ve ikinci bir yapay zekâ adımı sonucu denetliyor.</p>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/ai-test-case-generator" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub'da incele</a></div>
+          <div class="tags"><span>TypeScript</span><span>Node.js 22+</span><span>Claude API</span><span>zod</span><span>commander</span><span>vitest</span><span>ESLint</span><span>GitHub Actions</span></div>
+        </div>
+      </section>
+      <section class="d-metrics">
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">160</span><span class="metric-label">üretilmiş test case (6 örnek hikâye)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">6</span><span class="metric-label">örnek kullanıcı hikâyesi</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">115</span><span class="metric-label">birim testi, hepsi geçiyor</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">5</span><span class="metric-label">çıktı formatı</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">0</span><span class="metric-label">açık kapsam boşluğu</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">2</span><span class="metric-label">işletim sistemi: Windows ve Linux</span></div></div></div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Bu proje neden var?</h2>
+<p>Günlük işimde Jira ve Xray kullanıyorum; user story'den test case ve Gherkin çıkarmak en çok zaman alan işlerden biri. Bu işi yapay zekâya devretmek istedim, ama çıktısına körü körüne güvenmeden: denetlenebilir, tekrar üretilebilir ve bir QA mühendisinin onaylayacağı şekilde.</p>
+<h2 class="d-h2" data-reveal>Nasıl çalışır?</h2>
+<ol>
+<li><strong>Hikâyeyi okur:</strong> Markdown veya JSON dosyasından başlık, açıklama, kabul kriterleri (AC-1, AC-2…), roller ve iş kurallarını alır.</li>
+<li><strong>Üretir:</strong> Claude'a kıdemli bir test tasarımcısı rolü verilir. Eşdeğer bölümleme, sınır değer analizi, karar tablosu ve durum geçişi gibi teknikleri açıkça uygulaması; pozitif, negatif ve uç durumları ve her rol için yetki (RBAC) testlerini yazması istenir.</li>
+<li><strong>Doğrular:</strong> Cevap katı bir şemaya uymalı ve bahsettiği her kabul kriteri hikâyede gerçekten bulunmalı. Uymazsa hatalar yapay zekâya bir kez geri gönderilir; yine uymazsa araç durur (sonsuz döngü ve gereksiz maliyet yok).</li>
+<li><strong>Gözden geçirir:</strong> İkinci bir yapay zekâ adımı, testleri yazmamış katı bir QA lead gibi davranır: eksik kapsamı, tekrarları, belirsiz beklenen sonuçları ve hikâyede olmayan (uydurulmuş) gereksinimleri raporlar.</li>
+<li><strong>Birleştirir ve ölçer:</strong> Eksikleri kapatan yeni testler eklenir; her kabul kriterini kaç testin kapsadığı ve açık kalan boşluk olup olmadığı raporlanır.</li>
+<li><strong>Dışa aktarır:</strong> Markdown, Gherkin (<code>.feature</code>), Jira Xray CSV, JSON ve Playwright iskeleti.</li>
+</ol>
+<h2 class="d-h2" data-reveal>Kullanılan araçlar</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Araç</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js 22+ ve TypeScript (strict)</strong></td>
+<td>Dil ve çalışma ortamı</td>
+</tr>
+<tr>
+<td><strong>Anthropic SDK (Claude API)</strong></td>
+<td>Yapay zekâya istek gönderme; varsayılan model <code>claude-sonnet-5-5</code></td>
+</tr>
+<tr>
+<td><strong>zod</strong></td>
+<td>Yapay zekâ cevabını doğrulayan şema; aynı şema prompt'a da konuyor</td>
+</tr>
+<tr>
+<td><strong>commander</strong></td>
+<td>Komut satırı arayüzü (<code>generate</code>, <code>export</code>, <code>validate</code>)</td>
+</tr>
+<tr>
+<td><strong>vitest</strong></td>
+<td>Aracın kendi birim testleri</td>
+</tr>
+<tr>
+<td><strong>ESLint ve Prettier</strong></td>
+<td>Kod kalitesi ve biçim kontrolü</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>Her push'ta lint, tip kontrolü, test ve build</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Yapay zekâ hataları nasıl kontrol ediliyor?</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eksik veya yanlış alanlar</td>
+<td>Şema cevabı reddeder, hatalar bir kez geri gönderilir</td>
+</tr>
+<tr>
+<td>Var olmayan gereksinime test yazmak</td>
+<td>Her testin bağlı olduğu kabul kriteri kodda kontrol edilir</td>
+</tr>
+<tr>
+<td>Belirtilmemiş detayları tahmin etmek</td>
+<td>Model bunları "varsayımlar" listesine yazmak zorunda; ürün sahibine sorulacak sorular olarak gösterilir</td>
+</tr>
+<tr>
+<td>Mantıklı görünen ama uydurulmuş davranış</td>
+<td>Denetçi adımı "invented-requirement" bulgusu üretir (örnek: hikâyede olmayan bir "HTTP 403" beklentisini yakaladı)</td>
+</tr>
+<tr>
+<td>Sahte otomasyon</td>
+<td>Playwright iskeleti hiç locator uydurmaz; her test bir insan tamamlayana kadar <code>test.fixme</code> olarak kalır</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Test case'ler</h2>
+<p>Araç, altı örnek hikâye için toplam <strong>160 test case</strong> üretti. Her örneğin tüm çıktıları repoda hazır; API anahtarı olmadan incelenebilir.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Örnek hikâye</th>
+<th style="text-align: right;">TC</th>
+<th>Kapsanan senaryolar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>İndirim kodlu ödeme</strong></td>
+<td style="text-align: right;">26</td>
+<td>Boş kod, sadece boşluk, 4/20 karakter sınırı, geçersiz karakterler, minimum sipariş tutarı, yuvarlama, tek kullanımlık kod, iki sekmede aynı kod</td>
+</tr>
+<tr>
+<td><strong>Hesap kilitlemeli giriş</strong></td>
+<td style="text-align: right;">25</td>
+<td>Boş e-posta/şifre, geçersiz e-posta formatları, tek karakterli şifre, büyük/küçük harf, 5 hatalı denemede kilit, 15 dakika sınırı, SQL injection, Enter tuşu</td>
+</tr>
+<tr>
+<td><strong>Ödev teslimi (RBAC)</strong></td>
+<td style="text-align: right;">28</td>
+<td>Öğretmen/Öğrenci/Admin yetkileri, dosya tipi ve 20 MB sınırı, 0 baytlık dosya, teslim tarihi ve saat dilimi, geç teslim</td>
+</tr>
+<tr>
+<td><strong>Alışveriş sepeti</strong></td>
+<td style="text-align: right;">25</td>
+<td>Miktar 0/1/10/11, stok sınırı, ondalıklı toplamlar, misafir sepetinin birleşmesi, fiyat/stok değişimi, istekte fiyatı değiştirme</td>
+</tr>
+<tr>
+<td><strong>Kartla ödeme</strong></td>
+<td style="text-align: right;">29</td>
+<td>Kart numarası uzunluğu ve Luhn kontrolü, son kullanma tarihi, CVC 3/4 hane, kart sahibi adı, 3-D Secure, red mesajları, çift ödeme</td>
+</tr>
+<tr>
+<td><strong>Kayıt ve şifre kuralları</strong></td>
+<td style="text-align: right;">27</td>
+<td>Şifre 1/7/8/64/65 karakter, büyük harf/küçük harf/rakam/özel karakter eksik, boşluk, e-postadaki adı içeren şifre, şifre tekrarı, sözleşme kutusu</td>
+</tr>
+<tr>
+<td><strong>Toplam</strong></td>
+<td style="text-align: right;"><strong>160</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Her test case'in alanları: kimlik (<code>TC-001</code>), başlık, öncelik, tip (positive / negative / edge / security / rbac), test tekniği, rol, ön koşullar, adımlar, test verisi, beklenen sonuç ve bağlı olduğu kabul kriterleri.</p>
+<h2 class="d-h2" data-reveal>Kurulum ve çalıştırma</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Gerekli mi?</th>
+<th>Neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js 22.12+</strong> (npm ile gelir)</td>
+<td>Evet</td>
+<td>Aracı çalıştırır, kütüphaneleri kurar</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>Önerilir</td>
+<td>Kodu indirmek için (GitHub Desktop veya ZIP da olur)</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>Önerilir</td>
+<td>Kodu ve çıktıları rahat okumak için</td>
+</tr>
+<tr>
+<td><strong>Claude API anahtarı</strong></td>
+<td>Sadece canlı mod için</td>
+<td>Mock mod, testler ve örnekler anahtarsız çalışır</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/ai-test-case-generator.git
+cd ai-test-case-generator
+
+npm install      # kütüphaneleri kurar
+npm run build    # TypeScript'i derler
+npm test         # 115 birim testi
+
+# API anahtarı olmadan, hazır cevaplarla (mock mod) örnek bir hikâyeden test case üret
+node dist/bin.js generate examples/03-assignment-submission-rbac/story.json --mock --format all --out out
+</code></pre></div>
+<p>Windows'ta yol ayırıcı olarak <code>\</code> kullanın: <code>node dist\bin.js generate examples\03-assignment-submission-rbac\story.json --mock --format all --out out</code></p>
+<h2 class="d-h2" data-reveal>Sonuçlar</h2>
+<ul>
+<li><strong>Kapsam:</strong> Altı örneğin hepsinde her kabul kriterini en az bir test kapsıyor; açık kapsam boşluğu yok.</li>
+<li><strong>Denetçi adımı:</strong> Her örnekte en az bir eksik buldu ve kapattı; tekrar eden testleri, belirsiz beklenen sonuçları ve uydurulmuş bir gereksinimi işaretledi.</li>
+<li><strong>Hata düzeltme döngüsü:</strong> Giriş örneğinde yapay zekânın ilk cevabı bilerek hatalı bırakıldı; araç hataları yakalayıp düzeltilmiş cevabı aldı.</li>
+<li><strong>Aracın kendi testleri:</strong> 9 dosyada 115 birim testi; Windows ve Linux'ta hepsi geçiyor.</li>
+<li><strong>Maliyet:</strong> Canlı modda bir hikâye, büyüklüğüne göre birkaç sent ile yaklaşık 0,30 dolar arasında. Araç her çalışmadan sonra token sayısını ve tahmini maliyeti yazıyor.</li>
+</ul>
+<blockquote class="note" data-reveal>
+<p><strong>Şeffaflık notu:</strong> Repodaki örnek çıktılar "mock" modda üretildi. Yapay zekâ cevapları elle hazırlanmış örnek dosyalardır; amacı, herkesin aracın doğrulama, denetim, kapsam ve dışa aktarma adımlarını ücretsiz görebilmesi. Gerçek yapay zekâ çıktısı, kendi hikâyenizle canlı modda üretilir.</p>
+</blockquote>
+<h2 class="d-h2" data-reveal>Sorumlu kullanım</h2>
+<p>Üretilen testler taslaktır; bir QA mühendisi inceleyip onaylamadan test yönetim aracına girmez. Gizli veri (müşteri bilgisi, şifre, şirket içi adresler) harici bir API'ye gönderilmemelidir.</p>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap d-next-grid">
+          <a href="playwright-e2e-framework.html" class="next-card card" data-reveal>
+            <span class="next-label">Sıradaki proje <i class="fas fa-arrow-right"></i></span>
+            <span class="next-title">Playwright E2E Framework</span>
+            <span class="next-text">Bir e-ticaret sitesini tarayıcıdan ve REST API&#x27;den birlikte test eden TypeScript projesi.</span>
+          </a>
+          <div class="next-card card cta-mini" data-reveal>
+            <span class="next-title">Bu projeyi birlikte konuşalım</span>
+            <span class="next-text">Sorularınız veya iş birliği teklifleriniz için bana ulaşabilirsiniz.</span>
+            <a href="../index.html#contact" class="btn btn-ghost">İletişime geç <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-lang-block="en">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+          <p class="eyebrow"><span class="dot"></span> TypeScript · Claude API · CLI</p>
+          <h1 class="d-title">AI Test Case Generator</h1>
+          <p class="d-sub">A command-line tool that turns a user story into reviewed, traceable test cases with AI (Claude).</p>
+          <p class="d-intro">It takes a user story and its acceptance criteria and uses Claude to produce reviewed, traceable test cases. This is not &quot;asking a chatbot for tests&quot;: every AI answer has to pass rules, every test is linked to an acceptance criterion, and a second AI pass reviews the result.</p>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/ai-test-case-generator" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a></div>
+          <div class="tags"><span>TypeScript</span><span>Node.js 22+</span><span>Claude API</span><span>zod</span><span>commander</span><span>vitest</span><span>ESLint</span><span>GitHub Actions</span></div>
+        </div>
+      </section>
+      <section class="d-metrics">
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">160</span><span class="metric-label">generated test cases (6 sample stories)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">6</span><span class="metric-label">sample user stories</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">115</span><span class="metric-label">unit tests, all passing</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">5</span><span class="metric-label">output formats</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">0</span><span class="metric-label">open coverage gaps</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">2</span><span class="metric-label">operating systems: Windows and Linux</span></div></div></div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Why this project exists</h2>
+<p>In my daily work I use Jira and Xray, and turning a user story into test cases and Gherkin is one of the most time-consuming tasks. I wanted to hand that work to AI without trusting its output blindly: in a way that is auditable, reproducible and something a QA engineer would sign off.</p>
+<h2 class="d-h2" data-reveal>How it works</h2>
+<ol>
+<li><strong>Reads the story:</strong> takes the title, description, acceptance criteria (AC-1, AC-2…), roles and business rules from a Markdown or JSON file.</li>
+<li><strong>Generates:</strong> Claude is given the role of a senior test designer and asked to apply techniques such as equivalence partitioning, boundary value analysis, decision tables and state transitions explicitly, and to write positive, negative and edge cases plus permission (RBAC) tests for every role.</li>
+<li><strong>Validates:</strong> the answer must match a strict schema, and every acceptance criterion it mentions must really exist in the story. If not, the errors are sent back to the AI once; if it still fails, the tool stops (no endless loop, no wasted cost).</li>
+<li><strong>Reviews:</strong> a second AI pass acts like a strict QA lead who did not write the tests: it reports missing coverage, duplicates, vague expected results and requirements that are not in the story (invented).</li>
+<li><strong>Merges and measures:</strong> new tests that close the gaps are added, and the tool reports how many tests cover each acceptance criterion and whether any gap is still open.</li>
+<li><strong>Exports:</strong> Markdown, Gherkin (<code>.feature</code>), Jira Xray CSV, JSON and a Playwright skeleton.</li>
+</ol>
+<h2 class="d-h2" data-reveal>Tools and technologies</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js 22+ and TypeScript (strict)</strong></td>
+<td>Language and runtime</td>
+</tr>
+<tr>
+<td><strong>Anthropic SDK (Claude API)</strong></td>
+<td>Sends requests to the AI; default model <code>claude-sonnet-5-5</code></td>
+</tr>
+<tr>
+<td><strong>zod</strong></td>
+<td>Schema that validates the AI answer; the same schema goes into the prompt</td>
+</tr>
+<tr>
+<td><strong>commander</strong></td>
+<td>Command-line interface (<code>generate</code>, <code>export</code>, <code>validate</code>)</td>
+</tr>
+<tr>
+<td><strong>vitest</strong></td>
+<td>The tool's own unit tests</td>
+</tr>
+<tr>
+<td><strong>ESLint and Prettier</strong></td>
+<td>Code quality and formatting</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>Lint, type check, tests and build on every push</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>How AI mistakes are caught</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing or wrong fields</td>
+<td>The schema rejects the answer; the errors are sent back once</td>
+</tr>
+<tr>
+<td>Tests for a requirement that does not exist</td>
+<td>The acceptance criterion behind every test is checked in code</td>
+</tr>
+<tr>
+<td>Guessing unspecified details</td>
+<td>The model must list them as "assumptions", shown as questions for the product owner</td>
+</tr>
+<tr>
+<td>Plausible but invented behaviour</td>
+<td>The critic pass raises an "invented-requirement" finding (example: it caught an "HTTP 403" expectation that was not in the story)</td>
+</tr>
+<tr>
+<td>Fake automation</td>
+<td>The Playwright skeleton never invents locators; every test stays <code>test.fixme</code> until a person completes it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Test cases</h2>
+<p>For six sample stories the tool produced <strong>160 test cases</strong> in total. All outputs of every example are in the repository and can be reviewed without an API key.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Sample story</th>
+<th style="text-align: right;">TC</th>
+<th>Scenarios covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Checkout with discount codes</strong></td>
+<td style="text-align: right;">26</td>
+<td>Empty code, spaces only, 4/20 character limits, invalid characters, minimum order amount, rounding, single-use codes, same code in two tabs</td>
+</tr>
+<tr>
+<td><strong>Login with account lockout</strong></td>
+<td style="text-align: right;">25</td>
+<td>Empty email/password, invalid email formats, one-character password, letter case, lockout after 5 failed attempts, 15-minute limit, SQL injection, Enter key</td>
+</tr>
+<tr>
+<td><strong>Assignment submission (RBAC)</strong></td>
+<td style="text-align: right;">28</td>
+<td>Teacher/Student/Admin permissions, file type and 20 MB limit, 0-byte file, deadline and time zone, late submission</td>
+</tr>
+<tr>
+<td><strong>Shopping cart</strong></td>
+<td style="text-align: right;">25</td>
+<td>Quantity 0/1/10/11, stock limit, decimal totals, guest cart merge, price/stock changes, tampering with the price in the request</td>
+</tr>
+<tr>
+<td><strong>Card payment</strong></td>
+<td style="text-align: right;">29</td>
+<td>Card number length and Luhn check, expiry date, 3/4-digit CVC, cardholder name, 3-D Secure, decline messages, double charge</td>
+</tr>
+<tr>
+<td><strong>Registration with password rules</strong></td>
+<td style="text-align: right;">27</td>
+<td>Password of 1/7/8/64/65 characters, missing upper case/lower case/digit/special character, spaces, password containing the email name, confirmation, terms checkbox</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>160</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each test case has: an ID (<code>TC-001</code>), title, priority, type (positive / negative / edge / security / rbac), test technique, role, preconditions, steps, test data, expected result and the acceptance criteria it covers.</p>
+<h2 class="d-h2" data-reveal>Setup and running</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Required?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js 22.12+</strong> (includes npm)</td>
+<td>Yes</td>
+<td>Runs the tool and installs its libraries</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>Recommended</td>
+<td>To get the code (GitHub Desktop or a ZIP works too)</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>Recommended</td>
+<td>To read the code and outputs comfortably</td>
+</tr>
+<tr>
+<td><strong>Claude API key</strong></td>
+<td>Live mode only</td>
+<td>Mock mode, the tests and the examples work without it</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/ai-test-case-generator.git
+cd ai-test-case-generator
+
+npm install      # installs the libraries
+npm run build    # compiles the TypeScript
+npm test         # 115 unit tests
+
+# Generate test cases from a sample story with pre-written answers (mock mode, no API key)
+node dist/bin.js generate examples/03-assignment-submission-rbac/story.json --mock --format all --out out
+</code></pre></div>
+<p>On Windows use <code>\</code> as the path separator: <code>node dist\bin.js generate examples\03-assignment-submission-rbac\story.json --mock --format all --out out</code></p>
+<h2 class="d-h2" data-reveal>Results</h2>
+<ul>
+<li><strong>Coverage:</strong> in all six examples every acceptance criterion is covered by at least one test; no coverage gap is left open.</li>
+<li><strong>Critic pass:</strong> it found and closed at least one gap in every example, and flagged duplicate tests, vague expected results and an invented requirement.</li>
+<li><strong>Repair loop:</strong> in the login example the AI's first answer was deliberately left invalid; the tool caught the errors and got a corrected answer.</li>
+<li><strong>The tool's own tests:</strong> 115 unit tests in 9 files, all passing on Windows and Linux.</li>
+<li><strong>Cost:</strong> in live mode one story costs between a few cents and about $0.30 depending on its size. The tool prints the token count and the estimated cost after every run.</li>
+</ul>
+<blockquote class="note" data-reveal>
+<p><strong>Transparency note:</strong> the sample outputs in the repository were produced in mock mode. The AI answers are hand-written sample files, so that anyone can see the validation, review, coverage and export steps for free. Real AI output is produced in live mode with your own story.</p>
+</blockquote>
+<h2 class="d-h2" data-reveal>Responsible use</h2>
+<p>The generated tests are drafts; they do not go into a test management tool until a QA engineer has reviewed and approved them. Confidential data (customer information, passwords, internal addresses) should not be sent to an external API.</p>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap d-next-grid">
+          <a href="playwright-e2e-framework.html" class="next-card card" data-reveal>
+            <span class="next-label">Next project <i class="fas fa-arrow-right"></i></span>
+            <span class="next-title">Playwright E2E Framework</span>
+            <span class="next-text">A TypeScript project that tests an e-commerce site through the browser and its REST API together.</span>
+          </a>
+          <div class="next-card card cta-mini" data-reveal>
+            <span class="next-title">Let's talk about this project</span>
+            <span class="next-text">Reach out with questions or collaboration offers.</span>
+            <a href="../index.html#contact" class="btn btn-ghost">Get in touch <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Kazım Nihat Tekiner</span>
+      <a href="#top" class="to-top"><span data-i18n="footer.top">Başa dön</span> <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </footer>
+  <div class="bug-holder" hidden>
+      <div class="bug" id="bug" aria-hidden="true" title="Bug!">
+        <svg viewBox="0 0 40 56" width="38" height="53">
+          <g class="legs-a" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M12 21 L5 15 L2 9"/><path d="M29 31 L37 30 L40 33"/><path d="M13 40 L6 47 L4 54"/>
+          </g>
+          <g class="legs-b" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M28 21 L35 15 L38 9"/><path d="M11 31 L3 30 L0 33"/><path d="M27 40 L34 47 L36 54"/>
+          </g>
+          <g class="antennae" stroke="#3a1f0e" stroke-width="1.2" stroke-linecap="round" fill="none">
+            <path d="M18 7 Q12 -1 5 1"/><path d="M22 7 Q28 -1 35 1"/>
+          </g>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="#5c2f15"/>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="url(#bugShine)"/>
+          <path d="M20 21 L20 47" stroke="#3a1c0b" stroke-width="1"/>
+          <ellipse cx="20" cy="17" rx="8" ry="5.5" fill="#7a4120"/>
+          <circle cx="20" cy="10.5" r="3.6" fill="#2e170a"/>
+          <defs><radialGradient id="bugShine" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#b8723f" stop-opacity="0.7"/><stop offset="1" stop-color="#5c2f15" stop-opacity="0"/></radialGradient></defs>
+        </svg>
+      </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="hero-char" id="hero-char">
+      <div class="char-bubble" id="char-bubble"></div>
+      <svg viewBox="0 0 80 130" width="110" height="179">
+        <ellipse class="char-shadow" cx="40" cy="125" rx="22" ry="4" fill="rgba(0,0,0,.45)"/>
+        <g class="leg leg-l"><rect x="27" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="31" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="leg leg-r"><rect x="42" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="49" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="char-body">
+          <g class="arm arm-l"><rect x="12" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="17" cy="86" r="5" fill="#f0d2bc"/></g>
+          <path d="M20 58 Q20 50 30 48 L50 48 Q60 50 60 58 L62 93 L18 93 Z" fill="#1c2024"/>
+          <path d="M33 48 L40 64 L47 48 Z" fill="#f4f4f2"/>
+          <path d="M38.6 50 L41.4 50 L42.6 72 L40 76 L37.4 72 Z" fill="#070707"/>
+          <path d="M33 48 L38.5 67 M47 48 L41.5 67" stroke="#2f363c" stroke-width="1.4" fill="none"/>
+          <g class="arm arm-r"><rect x="58" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="63" cy="86" r="5" fill="#f0d2bc"/><rect x="58.5" y="74" width="9" height="4" rx="1.5" fill="#c9ccd0"/></g>
+          <g class="char-head">
+            <rect x="35" y="41" width="10" height="9" fill="#e6c3aa"/>
+            <ellipse cx="19.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/><ellipse cx="60.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/>
+            <ellipse cx="40" cy="28" rx="20" ry="21" fill="#f0d2bc"/>
+            <path d="M20.5 29 Q21 49 40 51 Q59 49 59.5 29 Q57 39 49 40.5 Q40 43.5 31 40.5 Q23 39 20.5 29 Z" fill="#2a2420"/>
+            <path d="M33 37.5 Q40 34.5 47 37.5 Q40 36.5 33 37.5 Z" fill="#2a2420" stroke="#2a2420" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M37 41 Q40 42.3 43 41" stroke="#b07c6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <path d="M19 27 Q16 5 38 4 Q60 3 61.5 24 Q60 15 50 13 Q44 11.5 38 14 Q28 12 23 17 Q20 21 19 27 Z" fill="#1b1714"/>
+            <path d="M26 19.5 L33 18.5 M47 18.5 L54 19.5" stroke="#1b1714" stroke-width="2" stroke-linecap="round"/>
+            <circle class="eye" cx="30.5" cy="26.5" r="1.7" fill="#1a1a1a"/><circle class="eye" cx="49.5" cy="26.5" r="1.7" fill="#1a1a1a"/>
+            <path d="M24.5 23 L27 21 L34 21 L36.5 23 L36.5 30 L34 32 L27 32 L24.5 30 Z M43.5 23 L46 21 L53 21 L55.5 23 L55.5 30 L53 32 L46 32 L43.5 30 Z" fill="rgba(255,255,255,.12)" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36.5 25 Q40 23.5 43.5 25 M24.5 24 L20 23 M55.5 24 L60 23" stroke="#0b0b0b" stroke-width="1.8" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="fixed-badge" id="fixed-badge"></div>
+  </div>
+
+  <script src="../script.js?v=4"></script>
+</body>
+</html>

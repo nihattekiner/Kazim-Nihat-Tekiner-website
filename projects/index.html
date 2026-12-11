@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Automation Projects — Kazım Nihat Tekiner</title>
+  <meta name="description" content="On this page I walk through the three test automation projects I have published openly on GitHub. All three are built the way a real QA team would use them: each has continuous integration (CI), reporting, documented test cases and a step-by-step setup guide.">
+  <meta name="theme-color" content="#0b0d0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f560'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%230b0d0e' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('preferred-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
+</head>
+<body class="subpage">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <button class="fix-btn" id="fix-btn" type="button">
+        <span class="fix-dot"></span>
+        <svg class="fix-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M9 6l-2-2M15 6l2-2M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2"/></g></svg>
+        <span data-i18n="fix.btn">Bug çöz</span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="../index.html#home" data-i18n="nav.home">Giriş</a>
+        <a href="../index.html#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="../index.html#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="../index.html#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="../index.html#education" data-i18n="nav.education">Eğitim</a>
+        <a href="../projects/index.html" class="nav-repos active"><i class="fab fa-github"></i> <span data-i18n="nav.repos">Otomasyon Projeleri</span></a>
+        <a href="../index.html#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div data-lang-block="tr">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Ana sayfa</a>
+          <p class="eyebrow"><span class="dot"></span> GitHub · Open source</p>
+          <h1 class="d-title">Test Otomasyon Projelerim</h1>
+          <p class="d-intro">Bu sayfada GitHub&#x27;da herkese açık yayınladığım üç test otomasyon projesini anlatıyorum. Üçü de gerçek bir QA ekibinin kullanacağı şekilde kuruldu: her birinin sürekli entegrasyonu (CI), raporlaması, belgelenmiş test case&#x27;leri ve adım adım kurulum rehberi var.</p>
+          <p class="d-intro muted">Üç proje, test otomasyonunun üç farklı katmanını kapsıyor: test tasarımı (yapay zekâ ile), modern TypeScript otomasyonu ve kurumsal Java BDD otomasyonu.</p>
+        </div>
+      </section>
+      <section class="d-cards">
+        <div class="wrap pgrid">
+          <a href="ai-test-case-generator.html" class="pcard card" data-reveal style="--d:0">
+            <span class="pc-eyebrow">TypeScript · Claude API · CLI</span>
+            <h2 class="pc-title">AI Test Case Generator</h2>
+            <p class="pc-text">Kullanıcı hikâyesinden, Claude ile denetlenebilir test case&#x27;ler üreten komut satırı aracı.</p>
+            <div class="pc-stats"><span class="pc-stat"><strong>160</strong> üretilmiş test case (6 örnek hikâye)</span><span class="pc-stat"><strong>115</strong> birim testi, hepsi geçiyor</span><span class="pc-stat"><strong>6</strong> örnek kullanıcı hikâyesi</span></div>
+            <div class="tags"><span>TypeScript</span><span>Node.js 22+</span><span>Claude API</span><span>zod</span><span>commander</span></div>
+            <span class="pc-more">Detayları gör <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="playwright-e2e-framework.html" class="pcard card" data-reveal style="--d:1">
+            <span class="pc-eyebrow">TypeScript · Playwright · UI + API</span>
+            <h2 class="pc-title">Playwright E2E Framework</h2>
+            <p class="pc-text">Bir e-ticaret sitesini tarayıcıdan ve REST API&#x27;den birlikte test eden TypeScript projesi.</p>
+            <div class="pc-stats"><span class="pc-stat"><strong>107</strong> test senaryosu</span><span class="pc-stat"><strong>9</strong> gerçek hata bulundu</span><span class="pc-stat"><strong>4</strong> tarayıcı / cihaz</span></div>
+            <div class="tags"><span>Playwright 1.65</span><span>TypeScript (strict)</span><span>Node.js 24</span><span>zod</span><span>faker</span></div>
+            <span class="pc-more">Detayları gör <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="java-bdd-hybrid-framework.html" class="pcard card" data-reveal style="--d:2">
+            <span class="pc-eyebrow">Java · BDD · UI + API</span>
+            <h2 class="pc-title">Java BDD Hybrid Framework</h2>
+            <p class="pc-text">Selenium, Cucumber ve RestAssured ile web arayüzü ve REST API testlerini tek bir BDD paketinde birleştiren Java projesi.</p>
+            <div class="pc-stats"><span class="pc-stat"><strong>79</strong> test senaryosu (Gherkin)</span><span class="pc-stat"><strong>19</strong> belgelenmiş hata (10 UI, 9 API)</span><span class="pc-stat"><strong>118</strong> varsayılan koşuda çalışan test, hepsi geçiyor</span></div>
+            <div class="tags"><span>Java 21</span><span>Maven</span><span>Selenium 4</span><span>Cucumber</span><span>TestNG</span></div>
+            <span class="pc-more">Detayları gör <i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Projelere genel bakış</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th></th>
+<th>AI Test Case Generator</th>
+<th>Playwright E2E Framework</th>
+<th>Java BDD Hybrid Framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ne yapar?</strong></td>
+<td>Kullanıcı hikâyesinden test case üretir</td>
+<td>E-ticaret sitesini tarayıcı + API ile test eder</td>
+<td>Web arayüzü + REST API'yi BDD senaryolarıyla test eder</td>
+</tr>
+<tr>
+<td><strong>Dil</strong></td>
+<td>TypeScript</td>
+<td>TypeScript</td>
+<td>Java 21</td>
+</tr>
+<tr>
+<td><strong>Ana araçlar</strong></td>
+<td>Claude API, zod, commander, vitest</td>
+<td>Playwright, zod, faker</td>
+<td>Selenium, Cucumber, TestNG, RestAssured, Allure</td>
+</tr>
+<tr>
+<td><strong>Test edilen sistem</strong></td>
+<td>Kendi kodu (birim testleri)</td>
+<td>automationexercise.com (site + REST API)</td>
+<td>saucedemo.com (site), restful-booker (API)</td>
+</tr>
+<tr>
+<td><strong>Test sayısı</strong></td>
+<td>160 üretilmiş TC (6 örnek hikâye) + 115 birim testi</td>
+<td>107 test case, çalıştırma başına 170 koşum</td>
+<td>79 senaryo, 138 koşum</td>
+</tr>
+<tr>
+<td><strong>Bulunan hata</strong></td>
+<td>Araç hata bulmaz; eksik gereksinimleri işaretler</td>
+<td>9 gerçek hata</td>
+<td>19 gerçek hata</td>
+</tr>
+<tr>
+<td><strong>Rapor</strong></td>
+<td>Terminal kapsam özeti + 5 çıktı formatı</td>
+<td>Playwright HTML raporu (GitHub Pages)</td>
+<td>Allure raporu (GitHub Pages)</td>
+</tr>
+<tr>
+<td><strong>CI</strong></td>
+<td>GitHub Actions: lint, tip kontrolü, test, build</td>
+<td>GitHub Actions: 4 paralel parça, birleşik rapor, gece koşusu</td>
+<td>GitHub Actions: PR'da smoke, gece regresyon</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Üçünde ortak olan yaklaşım</h2>
+<ul>
+<li><strong>Her test bir gereksinime bağlı.</strong> Test case'lerin kimliği (<code>TC-001</code>, <code>LOGIN-01</code>, <code>TC-UI-047</code> gibi) ve neyi kanıtladığı bir katalogda yazıyor.</li>
+<li><strong>Pozitif, negatif ve uç durumlar birlikte.</strong> Boş alan, tek karakter, büyük/küçük harf, sınır değerler, SQL injection gibi girdiler de test ediliyor.</li>
+<li><strong>Kanıtlı hata raporları.</strong> Bulunan her hata yeniden üretilebilir adımlar, beklenen/gerçekleşen sonuç ve önem derecesiyle belgelendi; bilinen hatalar etiketli testlerle sabitlendi.</li>
+<li><strong>Sıfırdan başlayana göre dokümantasyon.</strong> Her klasörde ne işe yaradığını ve içindeki her sınıf/fonksiyonun ne yaptığını anlatan bir README var.</li>
+<li><strong>Gizli bilgi yok.</strong> Test kullanıcıları çalışma anında üretilip siliniyor; CI hiçbir şifre veya API anahtarı kullanmıyor.</li>
+</ul>
+<h2 class="d-h2" data-reveal>Kurulması gereken programlar</h2>
+<p>Projeleri kendi bilgisayarınızda çalıştırmak için aşağıdaki programlar gerekiyor. Hepsi ücretsiz; sadece AI projesinin canlı modu için ücretli bir API anahtarı gerekir.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Ne işe yarar?</th>
+<th>AI Generator</th>
+<th>Playwright</th>
+<th>Java BDD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>Kodu indirir, değişiklik geçmişini tutar</td>
+<td>Gerekli</td>
+<td>Gerekli</td>
+<td>Gerekli</td>
+</tr>
+<tr>
+<td><strong>Node.js</strong> (npm ile gelir)</td>
+<td>JavaScript/TypeScript kodunu çalıştırır, kütüphaneleri kurar</td>
+<td>22.12 veya üstü</td>
+<td>24 LTS</td>
+<td>Gerekmez</td>
+</tr>
+<tr>
+<td><strong>Java JDK 21</strong></td>
+<td>Java kodunu derler ve çalıştırır</td>
+<td>–</td>
+<td>–</td>
+<td>Gerekli</td>
+</tr>
+<tr>
+<td><strong>Maven 3.9+</strong></td>
+<td>Java kütüphanelerini indirir, testleri çalıştırır</td>
+<td>–</td>
+<td>–</td>
+<td>Gerekli</td>
+</tr>
+<tr>
+<td><strong>Tarayıcı</strong></td>
+<td>UI testleri gerçek bir tarayıcıda çalışır</td>
+<td>–</td>
+<td>Playwright kendi Chromium, Firefox ve WebKit sürümlerini indirir</td>
+<td>Chrome, Firefox veya Edge (biri yeterli)</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>Kod editörü</td>
+<td>Önerilir</td>
+<td>Önerilir (Playwright eklentisiyle)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>IntelliJ IDEA Community</strong></td>
+<td>Java IDE'si</td>
+<td>–</td>
+<td>–</td>
+<td>Önerilir (Cucumber eklentisiyle)</td>
+</tr>
+<tr>
+<td><strong>GitHub Desktop</strong></td>
+<td>Git'in görsel arayüzü</td>
+<td>İsteğe bağlı</td>
+<td>İsteğe bağlı</td>
+<td>İsteğe bağlı</td>
+</tr>
+<tr>
+<td><strong>Docker Desktop</strong></td>
+<td>Yerel Selenium Grid</td>
+<td>–</td>
+<td>–</td>
+<td>İsteğe bağlı</td>
+</tr>
+<tr>
+<td><strong>Claude API anahtarı</strong></td>
+<td>Yapay zekâya gerçek istek gönderir</td>
+<td>Sadece canlı mod için</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kurulum adımları (kısa)</strong></p>
+<ol>
+<li><strong>Git:</strong> Windows'ta git-scm.com/download/win adresinden indirip varsayılan ayarlarla kurun. Kontrol: <code>git --version</code></li>
+<li><strong>Node.js:</strong> nodejs.org adresinden LTS sürümünü indirip kurun ("Add to PATH" işaretli kalsın). Terminali kapatıp yeniden açın. Kontrol: <code>node -v</code> ve <code>npm -v</code></li>
+<li><strong>Java JDK 21</strong> (sadece Java projesi): adoptium.net adresinden Temurin 21'i kurun; "Set JAVA_HOME" ve "Add to PATH" seçeneklerini işaretleyin. Kontrol: <code>java -version</code></li>
+<li><strong>Maven</strong> (sadece Java projesi): maven.apache.org adresinden zip'i indirip açın, <code>bin</code> klasörünü PATH'e ekleyin. Kontrol: <code>mvn -v</code></li>
+<li><strong>Projeyi indirin:</strong> <code>git clone https://github.com/nihattekiner/&lt;proje-adı&gt;.git</code> veya GitHub Desktop'ta File → Clone repository.</li>
+<li><strong>Kütüphaneleri kurun:</strong> TypeScript projelerinde <code>npm install</code> (veya <code>npm ci</code>), Playwright'ta ek olarak <code>npx playwright install</code>. Java projesinde ilk <code>mvn test</code> komutu her şeyi kendisi indirir.</li>
+</ol>
+<p>Her projenin GitHub sayfasındaki README, Windows, macOS ve Linux için bu adımların tam açıklamasını ve sık karşılaşılan hataların çözümlerini içeriyor.</p>
+<h2 class="d-h2" data-reveal>Terimler sözlüğü</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User story</strong></td>
+<td>Kısa gereksinim: "Bir ... olarak ... istiyorum, böylece ..."</td>
+</tr>
+<tr>
+<td><strong>Kabul kriteri (AC)</strong></td>
+<td>Hikâyenin test edilebilir tek bir kuralı: AC-1, AC-2…</td>
+</tr>
+<tr>
+<td><strong>Test case (TC)</strong></td>
+<td>Bir testerin çalıştırdığı tek kontrol: ön koşul, adımlar, beklenen sonuç</td>
+</tr>
+<tr>
+<td><strong>İzlenebilirlik</strong></td>
+<td>Her testin hangi gereksinimi kontrol ettiğini ve her gereksinimi hangi testlerin kapsadığını gösterebilmek</td>
+</tr>
+<tr>
+<td><strong>Pozitif / negatif / uç durum testi</strong></td>
+<td>Geçerli girdi / geçersiz girdi / sınırlar ve alışılmadık durumlar</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Rol tabanlı erişim: örneğin öğretmenin yapabildiğini öğrencinin yapamaması</td>
+</tr>
+<tr>
+<td><strong>Sınır değer analizi</strong></td>
+<td>Bir sınırın hemen altını, üzerini ve hemen üstünü test etmek (şifre 7, 8, 64, 65 karakter)</td>
+</tr>
+<tr>
+<td><strong>Eşdeğer bölümleme</strong></td>
+<td>Aynı davranan girdileri gruplayıp her gruptan bir örnek test etmek</td>
+</tr>
+<tr>
+<td><strong>BDD / Gherkin</strong></td>
+<td>Testleri Given / When / Then cümleleriyle, iş birimlerinin okuyabileceği dille yazmak</td>
+</tr>
+<tr>
+<td><strong>Page Object Model</strong></td>
+<td>Her sayfanın elemanlarını ve işlemlerini tek bir sınıfta toplamak</td>
+</tr>
+<tr>
+<td><strong>Hibrit test (UI + API)</strong></td>
+<td>Veriyi hızlı API ile hazırlayıp davranışı arayüzden test etmek</td>
+</tr>
+<tr>
+<td><strong>Smoke / regresyon</strong></td>
+<td>En kritik kısa test seti / tüm fonksiyonel test seti</td>
+</tr>
+<tr>
+<td><strong>CI (sürekli entegrasyon)</strong></td>
+<td>Her kod değişikliğinde testlerin otomatik çalışması (burada GitHub Actions)</td>
+</tr>
+<tr>
+<td><strong>Mock mod</strong></td>
+<td>Gerçek servis yerine hazır cevaplarla, ücretsiz ve internetsiz çalışma</td>
+</tr>
+<tr>
+<td><strong>Jira Xray</strong></td>
+<td>Jira içinde test case'leri yöneten eklenti</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap">
+          <div class="outro card" data-reveal>
+            <p>Projelerle ilgili sorularınız veya iş birliği teklifleriniz için bana LinkedIn veya e-posta üzerinden ulaşabilirsiniz.</p>
+            <div class="hero-cta">
+              <a href="../index.html#contact" class="btn btn-primary">İletişime geç <i class="fas fa-arrow-right"></i></a>
+              <a href="https://github.com/nihattekiner" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub profilim</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-lang-block="en">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Home</a>
+          <p class="eyebrow"><span class="dot"></span> GitHub · Open source</p>
+          <h1 class="d-title">My Test Automation Projects</h1>
+          <p class="d-intro">On this page I walk through the three test automation projects I have published openly on GitHub. All three are built the way a real QA team would use them: each has continuous integration (CI), reporting, documented test cases and a step-by-step setup guide.</p>
+          <p class="d-intro muted">The three projects cover three different layers of test automation: test design (with AI), modern TypeScript automation and enterprise Java BDD automation.</p>
+        </div>
+      </section>
+      <section class="d-cards">
+        <div class="wrap pgrid">
+          <a href="ai-test-case-generator.html" class="pcard card" data-reveal style="--d:0">
+            <span class="pc-eyebrow">TypeScript · Claude API · CLI</span>
+            <h2 class="pc-title">AI Test Case Generator</h2>
+            <p class="pc-text">A command-line tool that turns a user story into reviewed, traceable test cases with Claude.</p>
+            <div class="pc-stats"><span class="pc-stat"><strong>160</strong> generated test cases (6 sample stories)</span><span class="pc-stat"><strong>115</strong> unit tests, all passing</span><span class="pc-stat"><strong>6</strong> sample user stories</span></div>
+            <div class="tags"><span>TypeScript</span><span>Node.js 22+</span><span>Claude API</span><span>zod</span><span>commander</span></div>
+            <span class="pc-more">See details <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="playwright-e2e-framework.html" class="pcard card" data-reveal style="--d:1">
+            <span class="pc-eyebrow">TypeScript · Playwright · UI + API</span>
+            <h2 class="pc-title">Playwright E2E Framework</h2>
+            <p class="pc-text">A TypeScript project that tests an e-commerce site through the browser and its REST API together.</p>
+            <div class="pc-stats"><span class="pc-stat"><strong>107</strong> test cases</span><span class="pc-stat"><strong>9</strong> real defects found</span><span class="pc-stat"><strong>4</strong> browsers / devices</span></div>
+            <div class="tags"><span>Playwright 1.65</span><span>TypeScript (strict)</span><span>Node.js 24</span><span>zod</span><span>faker</span></div>
+            <span class="pc-more">See details <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="java-bdd-hybrid-framework.html" class="pcard card" data-reveal style="--d:2">
+            <span class="pc-eyebrow">Java · BDD · UI + API</span>
+            <h2 class="pc-title">Java BDD Hybrid Framework</h2>
+            <p class="pc-text">A Java project that combines web UI and REST API tests in a single BDD suite with Selenium, Cucumber and RestAssured.</p>
+            <div class="pc-stats"><span class="pc-stat"><strong>79</strong> test scenarios (Gherkin)</span><span class="pc-stat"><strong>19</strong> documented defects (10 UI, 9 API)</span><span class="pc-stat"><strong>118</strong> tests in the default run, all passing</span></div>
+            <div class="tags"><span>Java 21</span><span>Maven</span><span>Selenium 4</span><span>Cucumber</span><span>TestNG</span></div>
+            <span class="pc-more">See details <i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Projects at a glance</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th></th>
+<th>AI Test Case Generator</th>
+<th>Playwright E2E Framework</th>
+<th>Java BDD Hybrid Framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What it does</strong></td>
+<td>Generates test cases from a user story</td>
+<td>Tests an e-commerce site through the browser + API</td>
+<td>Tests a web UI + REST API with BDD scenarios</td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>TypeScript</td>
+<td>TypeScript</td>
+<td>Java 21</td>
+</tr>
+<tr>
+<td><strong>Main tools</strong></td>
+<td>Claude API, zod, commander, vitest</td>
+<td>Playwright, zod, faker</td>
+<td>Selenium, Cucumber, TestNG, RestAssured, Allure</td>
+</tr>
+<tr>
+<td><strong>System under test</strong></td>
+<td>Its own code (unit tests)</td>
+<td>automationexercise.com (site + REST API)</td>
+<td>saucedemo.com (site), restful-booker (API)</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>160 generated TCs (6 sample stories) + 115 unit tests</td>
+<td>107 test cases, 170 executions per run</td>
+<td>79 scenarios, 138 executions</td>
+</tr>
+<tr>
+<td><strong>Defects found</strong></td>
+<td>The tool doesn't find defects; it flags missing requirements</td>
+<td>9 real defects</td>
+<td>19 real defects</td>
+</tr>
+<tr>
+<td><strong>Report</strong></td>
+<td>Terminal coverage summary + 5 output formats</td>
+<td>Playwright HTML report (GitHub Pages)</td>
+<td>Allure report (GitHub Pages)</td>
+</tr>
+<tr>
+<td><strong>CI</strong></td>
+<td>GitHub Actions: lint, type check, tests, build</td>
+<td>GitHub Actions: 4 parallel shards, merged report, nightly run</td>
+<td>GitHub Actions: smoke on PRs, nightly regression</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>What all three have in common</h2>
+<ul>
+<li><strong>Every test traces to a requirement.</strong> Each test case's ID (such as <code>TC-001</code>, <code>LOGIN-01</code>, <code>TC-UI-047</code>) and what it proves are listed in a catalogue.</li>
+<li><strong>Positive, negative and edge cases together.</strong> Inputs such as empty fields, a single character, letter case, boundary values and SQL injection are tested too.</li>
+<li><strong>Defect reports with evidence.</strong> Every defect found is documented with reproducible steps, expected/actual results and severity; known defects are pinned with tagged tests.</li>
+<li><strong>Documentation for someone starting from zero.</strong> Every folder has a README explaining what it is for and what each class/function in it does.</li>
+<li><strong>No secrets.</strong> Test users are created and deleted at runtime; CI uses no passwords or API keys.</li>
+</ul>
+<h2 class="d-h2" data-reveal>Software you need</h2>
+<p>To run the projects on your own computer you need the programs below. All are free; only the AI project's live mode needs a paid API key.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>What it does</th>
+<th>AI Generator</th>
+<th>Playwright</th>
+<th>Java BDD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>Downloads the code and keeps its history</td>
+<td>Required</td>
+<td>Required</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><strong>Node.js</strong> (includes npm)</td>
+<td>Runs JavaScript/TypeScript code, installs libraries</td>
+<td>22.12 or newer</td>
+<td>24 LTS</td>
+<td>Not needed</td>
+</tr>
+<tr>
+<td><strong>Java JDK 21</strong></td>
+<td>Compiles and runs Java code</td>
+<td>–</td>
+<td>–</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><strong>Maven 3.9+</strong></td>
+<td>Downloads Java libraries, runs the tests</td>
+<td>–</td>
+<td>–</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><strong>Browser</strong></td>
+<td>UI tests run in a real browser</td>
+<td>–</td>
+<td>Playwright downloads its own Chromium, Firefox and WebKit</td>
+<td>Chrome, Firefox or Edge (one is enough)</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>Code editor</td>
+<td>Recommended</td>
+<td>Recommended (with the Playwright extension)</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>IntelliJ IDEA Community</strong></td>
+<td>Java IDE</td>
+<td>–</td>
+<td>–</td>
+<td>Recommended (with the Cucumber plugin)</td>
+</tr>
+<tr>
+<td><strong>GitHub Desktop</strong></td>
+<td>Graphical interface for Git</td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><strong>Docker Desktop</strong></td>
+<td>Local Selenium Grid</td>
+<td>–</td>
+<td>–</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><strong>Claude API key</strong></td>
+<td>Sends real requests to the AI</td>
+<td>Live mode only</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Setup steps (short)</strong></p>
+<ol>
+<li><strong>Git:</strong> on Windows, download from git-scm.com/download/win and install with the default options. Check: <code>git --version</code></li>
+<li><strong>Node.js:</strong> download the LTS version from nodejs.org and install it (keep "Add to PATH" checked). Close and reopen the terminal. Check: <code>node -v</code> and <code>npm -v</code></li>
+<li><strong>Java JDK 21</strong> (Java project only): install Temurin 21 from adoptium.net and tick "Set JAVA_HOME" and "Add to PATH". Check: <code>java -version</code></li>
+<li><strong>Maven</strong> (Java project only): download and extract the zip from maven.apache.org, add the <code>bin</code> folder to PATH. Check: <code>mvn -v</code></li>
+<li><strong>Get the project:</strong> <code>git clone https://github.com/nihattekiner/&lt;project-name&gt;.git</code> or File → Clone repository in GitHub Desktop.</li>
+<li><strong>Install the libraries:</strong> <code>npm install</code> (or <code>npm ci</code>) in the TypeScript projects, plus <code>npx playwright install</code> for Playwright. In the Java project the first <code>mvn test</code> downloads everything itself.</li>
+</ol>
+<p>Each project's README on GitHub explains these steps in full for Windows, macOS and Linux, with fixes for common errors.</p>
+<h2 class="d-h2" data-reveal>Glossary</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User story</strong></td>
+<td>A short requirement: "As a ..., I want ..., so that ..."</td>
+</tr>
+<tr>
+<td><strong>Acceptance criterion (AC)</strong></td>
+<td>A single testable rule of the story: AC-1, AC-2…</td>
+</tr>
+<tr>
+<td><strong>Test case (TC)</strong></td>
+<td>A single check a tester runs: precondition, steps, expected result</td>
+</tr>
+<tr>
+<td><strong>Traceability</strong></td>
+<td>Being able to show which requirement each test checks and which tests cover each requirement</td>
+</tr>
+<tr>
+<td><strong>Positive / negative / edge test</strong></td>
+<td>Valid input / invalid input / limits and unusual situations</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-based access: for example, a student can't do what a teacher can</td>
+</tr>
+<tr>
+<td><strong>Boundary value analysis</strong></td>
+<td>Testing just below, at and just above a limit (password of 7, 8, 64, 65 characters)</td>
+</tr>
+<tr>
+<td><strong>Equivalence partitioning</strong></td>
+<td>Grouping inputs that behave the same and testing one example from each group</td>
+</tr>
+<tr>
+<td><strong>BDD / Gherkin</strong></td>
+<td>Writing tests as Given / When / Then sentences in language the business can read</td>
+</tr>
+<tr>
+<td><strong>Page Object Model</strong></td>
+<td>Keeping each page's elements and actions in a single class</td>
+</tr>
+<tr>
+<td><strong>Hybrid test (UI + API)</strong></td>
+<td>Preparing data through the fast API and testing the behaviour through the UI</td>
+</tr>
+<tr>
+<td><strong>Smoke / regression</strong></td>
+<td>The short set of most critical tests / the full functional set</td>
+</tr>
+<tr>
+<td><strong>CI (continuous integration)</strong></td>
+<td>Tests run automatically on every code change (here, GitHub Actions)</td>
+</tr>
+<tr>
+<td><strong>Mock mode</strong></td>
+<td>Running with pre-written answers instead of the real service, free and offline</td>
+</tr>
+<tr>
+<td><strong>Jira Xray</strong></td>
+<td>A Jira add-on for managing test cases</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap">
+          <div class="outro card" data-reveal>
+            <p>For questions about the projects or collaboration offers, you can reach me on LinkedIn or by email.</p>
+            <div class="hero-cta">
+              <a href="../index.html#contact" class="btn btn-primary">Get in touch <i class="fas fa-arrow-right"></i></a>
+              <a href="https://github.com/nihattekiner" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> My GitHub profile</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Kazım Nihat Tekiner</span>
+      <a href="#top" class="to-top"><span data-i18n="footer.top">Başa dön</span> <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </footer>
+  <div class="bug-holder" hidden>
+      <div class="bug" id="bug" aria-hidden="true" title="Bug!">
+        <svg viewBox="0 0 40 56" width="38" height="53">
+          <g class="legs-a" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M12 21 L5 15 L2 9"/><path d="M29 31 L37 30 L40 33"/><path d="M13 40 L6 47 L4 54"/>
+          </g>
+          <g class="legs-b" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M28 21 L35 15 L38 9"/><path d="M11 31 L3 30 L0 33"/><path d="M27 40 L34 47 L36 54"/>
+          </g>
+          <g class="antennae" stroke="#3a1f0e" stroke-width="1.2" stroke-linecap="round" fill="none">
+            <path d="M18 7 Q12 -1 5 1"/><path d="M22 7 Q28 -1 35 1"/>
+          </g>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="#5c2f15"/>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="url(#bugShine)"/>
+          <path d="M20 21 L20 47" stroke="#3a1c0b" stroke-width="1"/>
+          <ellipse cx="20" cy="17" rx="8" ry="5.5" fill="#7a4120"/>
+          <circle cx="20" cy="10.5" r="3.6" fill="#2e170a"/>
+          <defs><radialGradient id="bugShine" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#b8723f" stop-opacity="0.7"/><stop offset="1" stop-color="#5c2f15" stop-opacity="0"/></radialGradient></defs>
+        </svg>
+      </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="hero-char" id="hero-char">
+      <div class="char-bubble" id="char-bubble"></div>
+      <svg viewBox="0 0 80 130" width="110" height="179">
+        <ellipse class="char-shadow" cx="40" cy="125" rx="22" ry="4" fill="rgba(0,0,0,.45)"/>
+        <g class="leg leg-l"><rect x="27" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="31" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="leg leg-r"><rect x="42" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="49" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="char-body">
+          <g class="arm arm-l"><rect x="12" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="17" cy="86" r="5" fill="#f0d2bc"/></g>
+          <path d="M20 58 Q20 50 30 48 L50 48 Q60 50 60 58 L62 93 L18 93 Z" fill="#1c2024"/>
+          <path d="M33 48 L40 64 L47 48 Z" fill="#f4f4f2"/>
+          <path d="M38.6 50 L41.4 50 L42.6 72 L40 76 L37.4 72 Z" fill="#070707"/>
+          <path d="M33 48 L38.5 67 M47 48 L41.5 67" stroke="#2f363c" stroke-width="1.4" fill="none"/>
+          <g class="arm arm-r"><rect x="58" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="63" cy="86" r="5" fill="#f0d2bc"/><rect x="58.5" y="74" width="9" height="4" rx="1.5" fill="#c9ccd0"/></g>
+          <g class="char-head">
+            <rect x="35" y="41" width="10" height="9" fill="#e6c3aa"/>
+            <ellipse cx="19.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/><ellipse cx="60.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/>
+            <ellipse cx="40" cy="28" rx="20" ry="21" fill="#f0d2bc"/>
+            <path d="M20.5 29 Q21 49 40 51 Q59 49 59.5 29 Q57 39 49 40.5 Q40 43.5 31 40.5 Q23 39 20.5 29 Z" fill="#2a2420"/>
+            <path d="M33 37.5 Q40 34.5 47 37.5 Q40 36.5 33 37.5 Z" fill="#2a2420" stroke="#2a2420" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M37 41 Q40 42.3 43 41" stroke="#b07c6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <path d="M19 27 Q16 5 38 4 Q60 3 61.5 24 Q60 15 50 13 Q44 11.5 38 14 Q28 12 23 17 Q20 21 19 27 Z" fill="#1b1714"/>
+            <path d="M26 19.5 L33 18.5 M47 18.5 L54 19.5" stroke="#1b1714" stroke-width="2" stroke-linecap="round"/>
+            <circle class="eye" cx="30.5" cy="26.5" r="1.7" fill="#1a1a1a"/><circle class="eye" cx="49.5" cy="26.5" r="1.7" fill="#1a1a1a"/>
+            <path d="M24.5 23 L27 21 L34 21 L36.5 23 L36.5 30 L34 32 L27 32 L24.5 30 Z M43.5 23 L46 21 L53 21 L55.5 23 L55.5 30 L53 32 L46 32 L43.5 30 Z" fill="rgba(255,255,255,.12)" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36.5 25 Q40 23.5 43.5 25 M24.5 24 L20 23 M55.5 24 L60 23" stroke="#0b0b0b" stroke-width="1.8" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="fixed-badge" id="fixed-badge"></div>
+  </div>
+
+  <script src="../script.js?v=4"></script>
+</body>
+</html>

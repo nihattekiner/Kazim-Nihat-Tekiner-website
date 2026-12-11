@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java BDD Hybrid Framework — Kazım Nihat Tekiner</title>
+  <meta name="description" content="UI and API tests in one framework: Selenium, Cucumber, RestAssured and Java 21.">
+  <meta name="theme-color" content="#0b0d0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f560'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%230b0d0e' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('preferred-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
+</head>
+<body class="subpage">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <button class="fix-btn" id="fix-btn" type="button">
+        <span class="fix-dot"></span>
+        <svg class="fix-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M9 6l-2-2M15 6l2-2M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2"/></g></svg>
+        <span data-i18n="fix.btn">Bug çöz</span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="../index.html#home" data-i18n="nav.home">Giriş</a>
+        <a href="../index.html#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="../index.html#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="../index.html#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="../index.html#education" data-i18n="nav.education">Eğitim</a>
+        <a href="../projects/index.html" class="nav-repos active"><i class="fab fa-github"></i> <span data-i18n="nav.repos">Otomasyon Projeleri</span></a>
+        <a href="../index.html#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div data-lang-block="tr">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Tüm projeler</a>
+          <p class="eyebrow"><span class="dot"></span> Java · BDD · UI + API</p>
+          <h1 class="d-title">Java BDD Hybrid Framework</h1>
+          <p class="d-sub">Tek bir framework içinde UI ve API testleri: Selenium, Cucumber, RestAssured ve Java 21.</p>
+          <p class="d-intro">Bu proje, gerçek bir ekipte kullanılabilecek bir test otomasyon framework&#x27;ünün nasıl kurulduğunu göstermek için hazırladığım açık kaynak bir portfolyo çalışması. Bir demo e-ticaret sitesinin arayüzünü ve bir demo otel rezervasyon API&#x27;sini aynı yapı içinde test ediyor. Testler sadece &quot;geçti&quot; demekle kalmıyor; bulduğu 19 hatayı belgeliyor ve her birini tekrar üretebilen bir senaryoyla destekliyor.</p>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/java-bdd-hybrid-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub'da incele</a><a href="https://nihattekiner.github.io/java-bdd-hybrid-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Canlı test raporu <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          <div class="tags"><span>Java 21</span><span>Maven</span><span>Selenium 4</span><span>Cucumber</span><span>TestNG</span><span>RestAssured</span><span>AssertJ</span><span>Allure</span><span>Docker</span><span>GitHub Actions</span></div>
+        </div>
+      </section>
+      <section class="d-metrics">
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">79</span><span class="metric-label">test senaryosu (Gherkin)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">138</span><span class="metric-label">test çalıştırması (Scenario Outline satırları dahil)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">118</span><span class="metric-label">varsayılan koşuda çalışan test, hepsi geçiyor</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">19</span><span class="metric-label">belgelenmiş hata (10 UI, 9 API)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">2</span><span class="metric-label">tarayıcı CI&#x27;da paralel: Chrome ve Firefox</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">~5 dk</span><span class="metric-label">GitHub Actions&#x27;ta tam koşu + raporun yayınlanması</span></div></div></div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Bu proje neden var?</h2>
+<p>Önceki işlerimde kurumsal web uygulamaları için Java, Selenium, Cucumber ve RestAssured ile BDD hibrit framework'ler kurdum ve testleri Azure DevOps pipeline'larında çalıştırdım. O kodlar şirkete ait olduğu için paylaşılamaz; bu repo aynı mimariyi herkese açık olarak yeniden kuruyor.</p>
+<h2 class="d-h2" data-reveal>Neyi test ediyor?</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Hedef</th>
+<th>Ne olduğu</th>
+<th>Test edilen akışlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>saucedemo.com (Swag Labs)</strong></td>
+<td>Test pratiği için yapılmış demo e-ticaret sitesi</td>
+<td>Giriş, ürün listesi ve sıralama, ürün detayı, sepet, ödeme (checkout), oturum yönetimi</td>
+</tr>
+<tr>
+<td><strong>restful-booker API</strong></td>
+<td>Test pratiği için yapılmış demo otel rezervasyon REST API'si</td>
+<td>Token alma (auth), rezervasyon oluşturma, okuma, listeleme, filtreleme, güncelleme (PUT/PATCH), silme</td>
+</tr>
+</tbody>
+</table></div>
+<p>İki sitede de bilerek bırakılmış hatalar var. Framework'ün bir görevi de bunları bulmak ve düzgün bir hata raporuyla belgelemek.</p>
+<h2 class="d-h2" data-reveal>Kullanılan teknolojiler</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Araç</th>
+<th>Sürüm</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Java</strong></td>
+<td>21</td>
+<td>Programlama dili</td>
+</tr>
+<tr>
+<td><strong>Maven</strong></td>
+<td>3.9+</td>
+<td>Bağımlılık yönetimi, derleme ve testleri çalıştırma</td>
+</tr>
+<tr>
+<td><strong>Selenium WebDriver</strong></td>
+<td>4.46</td>
+<td>Tarayıcıyı kontrol eder. Dahili <strong>Selenium Manager</strong> tarayıcı sürücülerini otomatik indirir</td>
+</tr>
+<tr>
+<td><strong>Cucumber</strong></td>
+<td>7.34</td>
+<td>Senaryoları sade İngilizce (Gherkin) ile yazmayı sağlar (BDD)</td>
+</tr>
+<tr>
+<td><strong>TestNG</strong></td>
+<td>7.11</td>
+<td>Test motoru; senaryoları paralel çalıştırır</td>
+</tr>
+<tr>
+<td><strong>PicoContainer</strong></td>
+<td>–</td>
+<td>Aynı senaryodaki adım sınıfları arasında veriyi paylaşır (dependency injection)</td>
+</tr>
+<tr>
+<td><strong>RestAssured</strong></td>
+<td>5.5.6</td>
+<td>API isteklerini gönderir ve yanıtları doğrular</td>
+</tr>
+<tr>
+<td><strong>JSON Schema Validator</strong></td>
+<td>5.5.6</td>
+<td>API yanıtının yapısını JSON şemasına göre kontrol eder</td>
+</tr>
+<tr>
+<td><strong>Jackson + Lombok</strong></td>
+<td>2.19 / 1.18</td>
+<td>JSON ⇄ Java nesnesi dönüşümü; tekrar eden kodu azaltır</td>
+</tr>
+<tr>
+<td><strong>AssertJ</strong></td>
+<td>3.27</td>
+<td>Okunabilir doğrulamalar, soft assertion</td>
+</tr>
+<tr>
+<td><strong>DataFaker</strong></td>
+<td>2.4</td>
+<td>Her koşuda gerçekçi ve farklı test verisi üretir</td>
+</tr>
+<tr>
+<td><strong>Allure</strong></td>
+<td>2.35</td>
+<td>Adımlar, ekran görüntüleri ve geçmişle zengin HTML rapor</td>
+</tr>
+<tr>
+<td><strong>SLF4J + Logback</strong></td>
+<td>2.0 / 1.5</td>
+<td>Loglama (paralel koşuda thread adıyla)</td>
+</tr>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>–</td>
+<td>İsteğe bağlı yerel Selenium Grid (Chrome + Firefox)</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>–</td>
+<td>CI/CD: PR'da smoke, gece regresyon, raporu GitHub Pages'te yayınlama</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Mimari</h2>
+<p>Framework katmanlara ayrılmış durumda. Her katmanın tek bir işi var:</p>
+<ul>
+<li><strong>Feature dosyaları (Gherkin):</strong> Test senaryoları sade İngilizce cümlelerle yazılı. Teknik olmayan biri de ne test edildiğini okuyabilir.</li>
+<li><strong>Step definition sınıfları:</strong> Her Gherkin cümlesini Java koduna bağlar. İş mantığı içermez; sayfa ve servis sınıflarını çağırır.</li>
+<li><strong>Page Object Model (UI):</strong> Her sayfa bir sınıf. Locator'lar <code>By</code> ile tanımlı; sadece explicit wait kullanılıyor, <code>Thread.sleep</code> yok.</li>
+<li><strong>Servis katmanı (API):</strong> Her endpoint grubu bir servis sınıfı (<code>AuthService</code>, <code>BookingService</code>). İstek ve yanıt modelleri Java sınıfı olarak tanımlı.</li>
+<li><strong>Altyapı:</strong> Thread'e özel tarayıcı yönetimi (<code>ThreadLocal DriverManager</code>), token önbelleği (<code>TokenManager</code>), katmanlı konfigürasyon (<code>-D</code> parametresi → ortam değişkeni → ortam dosyası → varsayılan dosya).</li>
+<li><strong>Hook'lar:</strong> UI testi başarısız olursa ekran görüntüsü ve sayfa adresi rapora otomatik eklenir. API testi başarısız olursa tüm istek ve yanıtlar eklenir (token ve şifre maskelenir).</li>
+</ul>
+<h2 class="d-h2" data-reveal>Kurulum: gerekli programlar</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Gerekli mi?</th>
+<th>Neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>Evet</td>
+<td>Kodu indirmek için (GitHub Desktop da olur)</td>
+</tr>
+<tr>
+<td><strong>JDK 21</strong></td>
+<td>Evet</td>
+<td>Java kodunu derleyip çalıştırmak için (Temurin 21 önerilir, <code>JAVA_HOME</code> ayarlanmalı)</td>
+</tr>
+<tr>
+<td><strong>Maven 3.9+</strong></td>
+<td>Evet</td>
+<td>Kütüphaneleri indirir ve testleri çalıştırır</td>
+</tr>
+<tr>
+<td><strong>Chrome, Firefox veya Edge</strong></td>
+<td>Evet (biri yeter)</td>
+<td>UI testleri gerçek tarayıcıda çalışır</td>
+</tr>
+<tr>
+<td><strong>IntelliJ IDEA Community</strong></td>
+<td>Önerilir</td>
+<td>Kodu okumak ve testleri IDE'den çalıştırmak için (Cucumber for Java eklentisiyle)</td>
+</tr>
+<tr>
+<td><strong>Docker Desktop</strong></td>
+<td>İsteğe bağlı</td>
+<td>Testleri yerel Selenium Grid üzerinde koşmak için</td>
+</tr>
+<tr>
+<td><strong>Node.js</strong></td>
+<td>Gerekmez</td>
+<td>Sadece Allure komut satırı aracını kurmanın alternatif yolu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tarayıcı sürücüsü (chromedriver vb.) indirmeye gerek yok; Selenium Manager bunu otomatik yapıyor.</p>
+<h2 class="d-h2" data-reveal>Çalıştırma</h2>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/java-bdd-hybrid-framework.git
+cd java-bdd-hybrid-framework
+
+mvn clean test -Dcucumber.filter.tags=&quot;@api and @smoke&quot;   # 3 API testi, tarayıcı açılmaz
+mvn clean test -Dcucumber.filter.tags=&quot;@ui and @smoke&quot;    # 3 UI testi, Chrome açılır
+mvn clean test                                            # varsayılan koşu: 118 test
+mvn clean test -Dcucumber.filter.tags=&quot;@known-bug&quot;        # 19 hatayı yeniden üretir (bilerek başarısız olur)
+mvn clean test -Dbrowser=firefox -Dheadless=true          # Firefox, pencere açmadan
+mvn clean test -Dthreads=8                                # 8 paralel thread (varsayılan 4)
+mvn allure:serve                                          # Allure raporunu tarayıcıda açar
+</code></pre></div>
+<p>Windows cmd/PowerShell'de parametreyi tırnak içine almak gerekiyor: <code>mvn clean test "-Dcucumber.filter.tags=@smoke"</code></p>
+<h2 class="d-h2" data-reveal>Test senaryoları</h2>
+<p>Her senaryonun bir ID'si var (<code>@TC-UI-001</code>, <code>@TC-API-020</code>). Bu sayede tek bir test ID ile çalıştırılabiliyor ve bir test yönetim aracıyla (Jira/Xray gibi) eşleştirilebiliyor.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th style="text-align: right;">Senaryo</th>
+<th style="text-align: right;">Çalıştırma</th>
+<th>Neleri kapsıyor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UI · Giriş</strong></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">32</td>
+<td>6 farklı kullanıcı tipi; boş kullanıcı adı, boş şifre, tek karakter, büyük/küçük harf, baştaki/sondaki boşluk, SQL injection, script etiketi, 300 karakter, Türkçe karakter dahil 17 geçersiz giriş; hata mesajını kapatma; şifre maskeleme; Enter ile giriş; giriş yapmadan korunan 6 sayfaya erişim</td>
+</tr>
+<tr>
+<td><strong>UI · Ürün listesi</strong></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td>Ürün bilgileri, varsayılan ve 4 sıralama, sepet rozeti (0/1/3/6), buton durumları, ürün detayı, sayfa yenilemede durumun korunması</td>
+</tr>
+<tr>
+<td><strong>UI · Sepet</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>İçerik ve fiyatlar, adet, sıfıra kadar ürün çıkarma, alışverişe devam, boş sepet</td>
+</tr>
+<tr>
+<td><strong>UI · Ödeme</strong></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">17</td>
+<td>Zorunlu alanlar; Türkçe karakter, kesme işareti, 50 karakterlik isim gibi sıra dışı ama geçerli girişler; iki adımda da iptal; %8 vergi ve toplam hesabı; uçtan uca satın alma; tüm ürünleri birden satın alma</td>
+</tr>
+<tr>
+<td><strong>UI · Oturum</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>Çıkıştan sonra koruma, geri tuşu, Reset App State, menü linkleri</td>
+</tr>
+<tr>
+<td><strong>UI · Bilinen hatalar</strong></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td>problem_user, error_user, visual_user, performance_glitch_user, boş sepetle ödeme, sadece boşluktan oluşan isim</td>
+</tr>
+<tr>
+<td><strong>API · Sağlık</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Servisin ayakta olması</td>
+</tr>
+<tr>
+<td><strong>API · Auth</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">11</td>
+<td>Token + JSON şema kontrolü; token verilmemesi gereken 9 durum</td>
+</tr>
+<tr>
+<td><strong>API · Rezervasyon</strong></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">25</td>
+<td>7 farklı oluşturma senaryosu, JSON ve XML okuma, listeleme, 6 filtre, boş sonuç, token ve Basic Auth ile PUT, 5 PATCH senaryosu, silme</td>
+</tr>
+<tr>
+<td><strong>API · Negatif</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td>Yetkisiz 6 yazma denemesinin hiçbir şeyi değiştirmemesi, olmayan ve sayısal olmayan ID, aynı kaydı iki kez silme</td>
+</tr>
+<tr>
+<td><strong>API · Bilinen hatalar</strong></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td>Yanlış durum kodları, eksik girdi doğrulaması</td>
+</tr>
+<tr>
+<td><strong>Toplam</strong></td>
+<td style="text-align: right;"><strong>79</strong></td>
+<td style="text-align: right;"><strong>138</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Etiketler:</strong> <code>@smoke</code> (en kritik 6 test), <code>@regression</code> (tam fonksiyonel set), <code>@ui</code>, <code>@api</code>, <code>@known-bug</code> (bilinen hatalar; varsayılan koşudan hariç tutuluyor ama tek komutla çalıştırılabiliyor).</p>
+<h2 class="d-h2" data-reveal>Sonuçlar</h2>
+<p><strong>Yerel doğrulama (Windows 10, Chrome):</strong></p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Koşu</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API testleri</td>
+<td>45 / 45 geçti</td>
+</tr>
+<tr>
+<td>UI testleri</td>
+<td>73 / 73 geçti</td>
+</tr>
+<tr>
+<td>Bilinen hata senaryoları (<code>@known-bug</code>)</td>
+<td>20 / 20 başarısız oldu; hepsi belgelenen sebepten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CI (GitHub Actions):</strong> Chrome işi yaklaşık 100 sn, Firefox işi yaklaşık 245 sn, rapor yayınlama yaklaşık 50 sn. Toplamda 5 dakika civarında tüm testler iki tarayıcıda koşup Allure raporu GitHub Pages'e geçmişiyle birlikte yayınlanıyor.</p>
+<h2 class="d-h2" data-reveal>Bulunan hatalar (19)</h2>
+<p>Her hata için ayrıntılı bir rapor var: adımlar, beklenen ve gerçekleşen sonuç, önem derecesi (severity), öncelik (priority) ve kanıt. Raporlar repodaki <code>docs/BUG_REPORTS.md</code> dosyasında.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hata</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-UI-001</td>
+<td>problem_user'da tüm ürünler aynı resmi gösteriyor</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-UI-002</td>
+<td>problem_user'da sıralama hiçbir şeyi değiştirmiyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-003</td>
+<td>problem_user'da Soyad alanı yazılanı tutmuyor, ödeme tamamlanamıyor</td>
+<td><span class="sev sev-crit">Critical</span></td>
+</tr>
+<tr>
+<td>BUG-UI-004</td>
+<td>error_user sipariş tamamlayamıyor</td>
+<td><span class="sev sev-crit">Critical</span></td>
+</tr>
+<tr>
+<td>BUG-UI-005</td>
+<td>visual_user'da ürün fiyatları yanlış görünüyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-006</td>
+<td>performance_glitch_user'da giriş 5 saniyeyi aşıyor (bütçe 2,5 sn)</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-UI-007</td>
+<td>Boş sepetle ödeme adımına geçilebiliyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-008</td>
+<td>Sadece boşluklardan oluşan isim kabul ediliyor</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-UI-009</td>
+<td>error_user'da sıralama hata veriyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-010</td>
+<td>Bazı ürünler sepete eklenemiyor (problem_user, error_user)</td>
+<td><span class="sev sev-crit">Critical</span></td>
+</tr>
+<tr>
+<td>BUG-API-001</td>
+<td>Hatalı kullanıcı bilgisiyle /auth 200 OK dönüyor</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-API-002</td>
+<td>/ping 200 yerine 201 dönüyor</td>
+<td><span class="sev sev-triv">Trivial</span></td>
+</tr>
+<tr>
+<td>BUG-API-003</td>
+<td>Silme işlemi 201 Created dönüyor</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-API-004</td>
+<td>Olmayan kaydı silme 404 yerine 405 dönüyor</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-API-005</td>
+<td>Zorunlu alan eksikse 500 Internal Server Error</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-006</td>
+<td>Çıkış tarihi giriş tarihinden önce olan rezervasyon kabul ediliyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-007</td>
+<td>Negatif toplam fiyat kabul ediliyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-008</td>
+<td>Takvimde olmayan bir tarih 400 ile reddedilmiyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-009</td>
+<td>Fiyat alanına metin yazılınca 400 ile reddedilmiyor</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Geliştirirken çözdüğüm sorunlar</h2>
+<ul>
+<li><strong>Türkçe "ı" hatası:</strong> Türkçe dil ayarlı bir bilgisayarda tüm 4xx yanıtlar beklenmedik bir exception'a dönüşüyordu. RestAssured kütüphanesinin içine inince sebebi buldum: <code>"FAILURE".toLowerCase()</code> Türkçe ayarda <code>"faılure"</code> oluyor ve kütüphanenin içindeki eşleştirme bozuluyordu. Testleri <code>en_US</code> locale ile çalıştırarak çözdüm ve kararı <code>DECISIONS.md</code>'ye yazdım.</li>
+<li><strong>418 I'm a Teapot:</strong> API, <code>Accept</code> başlığında birden fazla değer görünce 418 dönüyordu. İsteklerde <code>Accept: application/json</code> başlığını tek değer olarak sabitledim.</li>
+<li><strong>Belgeyle davranışın farkı:</strong> Check-out filtresi belgelenenden farklı çalışıyordu (verilen tarih ve öncesini döndürüyordu). Testi belgeye göre değil, ölçülen davranışa göre düzenledim ve not düştüm.</li>
+<li><strong>Paralel çalışma:</strong> Her thread'in kendi tarayıcısı ve kendi senaryo verisi var. Bu yüzden testler birbirini etkilemeden 4–8 thread'le paralel koşabiliyor.</li>
+</ul>
+<p>Tüm mimari kararlar gerekçeleriyle <code>docs/DECISIONS.md</code> dosyasında 14 kayıt (ADR) olarak duruyor.</p>
+<h2 class="d-h2" data-reveal>CI/CD ve raporlama</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Tetikleyici</th>
+<th>Ne çalışıyor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pull request</td>
+<td>Chrome'da <code>@smoke</code> (UI + API), Firefox'ta <code>@smoke</code> (UI)</td>
+</tr>
+<tr>
+<td><code>main</code> branch'ine push</td>
+<td>İki tarayıcıda <code>@regression</code>; rapor yayınlanıyor</td>
+</tr>
+<tr>
+<td>Her gece</td>
+<td>Tam regresyon koşusu</td>
+</tr>
+<tr>
+<td>Manuel</td>
+<td>İstenen etiket ve tarayıcıyla</td>
+</tr>
+</tbody>
+</table></div>
+<p>Allure raporunda her senaryonun adımları, süreleri, geçmiş koşularla karşılaştırma ve başarısız testlerde ekran görüntüsü ya da HTTP logu var.</p>
+<h2 class="d-h2" data-reveal>Ekran görüntüleri</h2>
+<figure class="shot" data-reveal><a href="../assets/img/projects/allure-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-overview.png" alt="Allure özeti: CI'daki son Chrome koşusunda 118 testin tamamı geçti." loading="lazy"></a><figcaption>Allure özeti: CI'daki son Chrome koşusunda 118 testin tamamı geçti.</figcaption></figure>
+<figure class="shot" data-reveal><a href="../assets/img/projects/allure-failed-scenario.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-failed-scenario.png" alt="Bilerek başarısız olan bir senaryo: BUG-UI-001. Hata mesajı tekrarlanan resmi gösteriyor; altta hook'un otomatik çektiği ekran görüntüsü var." loading="lazy"></a><figcaption>Bilerek başarısız olan bir senaryo: BUG-UI-001. Hata mesajı tekrarlanan resmi gösteriyor; altta hook'un otomatik çektiği ekran görüntüsü var.</figcaption></figure>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap d-next-grid">
+          <a href="ai-test-case-generator.html" class="next-card card" data-reveal>
+            <span class="next-label">Sıradaki proje <i class="fas fa-arrow-right"></i></span>
+            <span class="next-title">AI Test Case Generator</span>
+            <span class="next-text">Kullanıcı hikâyesinden, Claude ile denetlenebilir test case&#x27;ler üreten komut satırı aracı.</span>
+          </a>
+          <div class="next-card card cta-mini" data-reveal>
+            <span class="next-title">Bu projeyi birlikte konuşalım</span>
+            <span class="next-text">Sorularınız veya iş birliği teklifleriniz için bana ulaşabilirsiniz.</span>
+            <a href="../index.html#contact" class="btn btn-ghost">İletişime geç <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-lang-block="en">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+          <p class="eyebrow"><span class="dot"></span> Java · BDD · UI + API</p>
+          <h1 class="d-title">Java BDD Hybrid Framework</h1>
+          <p class="d-sub">UI and API tests in one framework: Selenium, Cucumber, RestAssured and Java 21.</p>
+          <p class="d-intro">This is an open-source portfolio project that shows how I build a test automation framework a real team could use. It tests the UI of a demo e-commerce site and a demo hotel-booking API with the same structure. The suite does more than report pass or fail: it documents 19 defects and backs each one with a scenario that reproduces it.</p>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/java-bdd-hybrid-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a><a href="https://nihattekiner.github.io/java-bdd-hybrid-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Live test report <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          <div class="tags"><span>Java 21</span><span>Maven</span><span>Selenium 4</span><span>Cucumber</span><span>TestNG</span><span>RestAssured</span><span>AssertJ</span><span>Allure</span><span>Docker</span><span>GitHub Actions</span></div>
+        </div>
+      </section>
+      <section class="d-metrics">
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">79</span><span class="metric-label">test scenarios (Gherkin)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">138</span><span class="metric-label">test executions (including Scenario Outline rows)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">118</span><span class="metric-label">tests in the default run, all passing</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">19</span><span class="metric-label">documented defects (10 UI, 9 API)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">2</span><span class="metric-label">browsers in parallel on CI: Chrome and Firefox</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">~5 min</span><span class="metric-label">full run on GitHub Actions, report included</span></div></div></div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Why this project exists</h2>
+<p>In my previous roles I built BDD hybrid frameworks for enterprise web applications with Java, Selenium, Cucumber and RestAssured, and ran the tests in Azure DevOps pipelines. That code belongs to the companies and cannot be shared; this repository rebuilds the same architecture in the open.</p>
+<h2 class="d-h2" data-reveal>What it tests</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>What it is</th>
+<th>Flows covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>saucedemo.com (Swag Labs)</strong></td>
+<td>A demo e-commerce site built for test practice</td>
+<td>Sign-in, catalogue and sorting, product details, cart, checkout, session handling</td>
+</tr>
+<tr>
+<td><strong>restful-booker API</strong></td>
+<td>A demo hotel-booking REST API built for test practice</td>
+<td>Auth token, create, read, list, filter, update (PUT/PATCH) and delete bookings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both targets ship with deliberate defects. Finding them and writing proper bug reports is part of the framework's job.</p>
+<h2 class="d-h2" data-reveal>Tech stack</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Java</strong></td>
+<td>21</td>
+<td>Programming language</td>
+</tr>
+<tr>
+<td><strong>Maven</strong></td>
+<td>3.9+</td>
+<td>Dependencies, build and test execution</td>
+</tr>
+<tr>
+<td><strong>Selenium WebDriver</strong></td>
+<td>4.46</td>
+<td>Drives the browser. Built-in <strong>Selenium Manager</strong> downloads drivers automatically</td>
+</tr>
+<tr>
+<td><strong>Cucumber</strong></td>
+<td>7.34</td>
+<td>Scenarios in plain English (Gherkin), BDD</td>
+</tr>
+<tr>
+<td><strong>TestNG</strong></td>
+<td>7.11</td>
+<td>Test engine; runs scenarios in parallel</td>
+</tr>
+<tr>
+<td><strong>PicoContainer</strong></td>
+<td>–</td>
+<td>Shares state between step classes within a scenario (dependency injection)</td>
+</tr>
+<tr>
+<td><strong>RestAssured</strong></td>
+<td>5.5.6</td>
+<td>Sends API requests and validates responses</td>
+</tr>
+<tr>
+<td><strong>JSON Schema Validator</strong></td>
+<td>5.5.6</td>
+<td>Checks response structure against JSON Schemas</td>
+</tr>
+<tr>
+<td><strong>Jackson + Lombok</strong></td>
+<td>2.19 / 1.18</td>
+<td>JSON ⇄ Java objects; less boilerplate</td>
+</tr>
+<tr>
+<td><strong>AssertJ</strong></td>
+<td>3.27</td>
+<td>Readable assertions, soft assertions</td>
+</tr>
+<tr>
+<td><strong>DataFaker</strong></td>
+<td>2.4</td>
+<td>Realistic, different test data on every run</td>
+</tr>
+<tr>
+<td><strong>Allure</strong></td>
+<td>2.35</td>
+<td>Rich HTML report with steps, screenshots and history</td>
+</tr>
+<tr>
+<td><strong>SLF4J + Logback</strong></td>
+<td>2.0 / 1.5</td>
+<td>Logging, with thread names for parallel runs</td>
+</tr>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>–</td>
+<td>Optional local Selenium Grid (Chrome + Firefox)</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>–</td>
+<td>CI/CD: smoke on PRs, nightly regression, report on GitHub Pages</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Architecture</h2>
+<p>The framework is split into layers, each with a single job:</p>
+<ul>
+<li><strong>Feature files (Gherkin):</strong> Scenarios written as plain English sentences, readable by non-technical people.</li>
+<li><strong>Step definitions:</strong> Bind each Gherkin sentence to Java code. No business logic; they call pages and services.</li>
+<li><strong>Page Object Model (UI):</strong> One class per page. <code>By</code> locators, explicit waits only, no <code>Thread.sleep</code>.</li>
+<li><strong>Service layer (API):</strong> One class per endpoint group (<code>AuthService</code>, <code>BookingService</code>). Requests and responses are typed Java models.</li>
+<li><strong>Infrastructure:</strong> Per-thread browser handling (<code>ThreadLocal DriverManager</code>), a token cache (<code>TokenManager</code>), layered configuration (<code>-D</code> property → environment variable → environment file → default file).</li>
+<li><strong>Hooks:</strong> A failed UI test attaches a screenshot and the page URL to the report automatically. A failed API test attaches every request and response, with tokens and passwords masked.</li>
+</ul>
+<h2 class="d-h2" data-reveal>Setup: what to install</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Required?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>Yes</td>
+<td>To get the code (GitHub Desktop works too)</td>
+</tr>
+<tr>
+<td><strong>JDK 21</strong></td>
+<td>Yes</td>
+<td>To compile and run Java (Temurin 21 recommended, with <code>JAVA_HOME</code> set)</td>
+</tr>
+<tr>
+<td><strong>Maven 3.9+</strong></td>
+<td>Yes</td>
+<td>Downloads libraries and runs the tests</td>
+</tr>
+<tr>
+<td><strong>Chrome, Firefox or Edge</strong></td>
+<td>Yes (one is enough)</td>
+<td>UI tests run in a real browser</td>
+</tr>
+<tr>
+<td><strong>IntelliJ IDEA Community</strong></td>
+<td>Recommended</td>
+<td>Read the code and run tests from the IDE (with the Cucumber for Java plugin)</td>
+</tr>
+<tr>
+<td><strong>Docker Desktop</strong></td>
+<td>Optional</td>
+<td>Run tests on a local Selenium Grid</td>
+</tr>
+<tr>
+<td><strong>Node.js</strong></td>
+<td>Not required</td>
+<td>Only an alternative way to install the Allure CLI</td>
+</tr>
+</tbody>
+</table></div>
+<p>No manual driver download is needed; Selenium Manager handles it.</p>
+<h2 class="d-h2" data-reveal>Running the tests</h2>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/java-bdd-hybrid-framework.git
+cd java-bdd-hybrid-framework
+
+mvn clean test -Dcucumber.filter.tags=&quot;@api and @smoke&quot;   # 3 API tests, no browser
+mvn clean test -Dcucumber.filter.tags=&quot;@ui and @smoke&quot;    # 3 UI tests, Chrome opens
+mvn clean test                                            # default run: 118 tests
+mvn clean test -Dcucumber.filter.tags=&quot;@known-bug&quot;        # reproduces the 19 defects (fails by design)
+mvn clean test -Dbrowser=firefox -Dheadless=true          # Firefox without a window
+mvn clean test -Dthreads=8                                # 8 parallel threads (default 4)
+mvn allure:serve                                          # opens the Allure report
+</code></pre></div>
+<p>On Windows cmd/PowerShell, quote the whole property: <code>mvn clean test "-Dcucumber.filter.tags=@smoke"</code></p>
+<h2 class="d-h2" data-reveal>Test cases</h2>
+<p>Every scenario has an ID (<code>@TC-UI-001</code>, <code>@TC-API-020</code>), so a single test can be run by its ID and mapped to a test management tool such as Jira/Xray.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Area</th>
+<th style="text-align: right;">Scenarios</th>
+<th style="text-align: right;">Executions</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UI · Sign-in</strong></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">32</td>
+<td>6 account types; 17 invalid inputs (empty username, empty password, one character, wrong case, leading/trailing spaces, SQL injection, script tag, 300 characters, non-ASCII); dismissing the error; password masking; Enter key; 6 protected pages without sign-in</td>
+</tr>
+<tr>
+<td><strong>UI · Catalogue</strong></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td>Product data, default and 4 sort orders, cart badge 0/1/3/6, button state, product details, state kept after refresh</td>
+</tr>
+<tr>
+<td><strong>UI · Cart</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>Contents and prices, quantity, removing down to zero, Continue Shopping, empty cart</td>
+</tr>
+<tr>
+<td><strong>UI · Checkout</strong></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">17</td>
+<td>Required fields; unusual but valid input (Turkish characters, apostrophes, 50-character names); Cancel on both steps; 8% tax and totals; end-to-end purchase; buying every product</td>
+</tr>
+<tr>
+<td><strong>UI · Session</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>Protection after sign-out, Back button, Reset App State, menu links</td>
+</tr>
+<tr>
+<td><strong>UI · Known defects</strong></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td>problem_user, error_user, visual_user, performance_glitch_user, empty-cart checkout, whitespace-only names</td>
+</tr>
+<tr>
+<td><strong>API · Health</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Service availability</td>
+</tr>
+<tr>
+<td><strong>API · Auth</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">11</td>
+<td>Token + JSON schema; 9 cases where no token must be issued</td>
+</tr>
+<tr>
+<td><strong>API · Booking</strong></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">25</td>
+<td>7 create variants, read as JSON and XML, list, 6 filters, empty result, PUT with token and Basic auth, 5 PATCH variants, delete</td>
+</tr>
+<tr>
+<td><strong>API · Negative</strong></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td>6 unauthorised writes change nothing, unknown and non-numeric id, double delete</td>
+</tr>
+<tr>
+<td><strong>API · Known defects</strong></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td>Wrong status codes, missing input validation</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>79</strong></td>
+<td style="text-align: right;"><strong>138</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tags:</strong> <code>@smoke</code> (6 most critical tests), <code>@regression</code> (full functional suite), <code>@ui</code>, <code>@api</code>, <code>@known-bug</code> (documented defects; excluded from the default run, runnable with one command).</p>
+<h2 class="d-h2" data-reveal>Results</h2>
+<p><strong>Local verification (Windows 10, Chrome):</strong></p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API tests</td>
+<td>45 / 45 passed</td>
+</tr>
+<tr>
+<td>UI tests</td>
+<td>73 / 73 passed</td>
+</tr>
+<tr>
+<td>Known-defect scenarios (<code>@known-bug</code>)</td>
+<td>20 / 20 failed, each for its documented reason</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CI (GitHub Actions):</strong> the Chrome job takes about 100 s, the Firefox job about 245 s and report publishing about 50 s. In roughly 5 minutes every test runs on both browsers and the Allure report goes to GitHub Pages with its history.</p>
+<h2 class="d-h2" data-reveal>Defects found (19)</h2>
+<p>Each defect has a full report with steps, expected and actual results, severity, priority and evidence, in <code>docs/BUG_REPORTS.md</code>.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Defect</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-UI-001</td>
+<td>All products show the same image for problem_user</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-UI-002</td>
+<td>Sorting has no effect for problem_user</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-003</td>
+<td>Last Name field loses its input for problem_user, blocking checkout</td>
+<td><span class="sev sev-crit">Critical</span></td>
+</tr>
+<tr>
+<td>BUG-UI-004</td>
+<td>error_user cannot complete an order</td>
+<td><span class="sev sev-crit">Critical</span></td>
+</tr>
+<tr>
+<td>BUG-UI-005</td>
+<td>Wrong prices in the catalogue for visual_user</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-006</td>
+<td>Sign-in takes over 5 s for performance_glitch_user (budget 2.5 s)</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-UI-007</td>
+<td>Checkout can be started with an empty cart</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-008</td>
+<td>A first name made only of spaces is accepted</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-UI-009</td>
+<td>Sorting fails for error_user</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-UI-010</td>
+<td>Some products cannot be added to the cart (problem_user, error_user)</td>
+<td><span class="sev sev-crit">Critical</span></td>
+</tr>
+<tr>
+<td>BUG-API-001</td>
+<td>POST /auth answers 200 OK for invalid credentials</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-API-002</td>
+<td>GET /ping answers 201 instead of 200</td>
+<td><span class="sev sev-triv">Trivial</span></td>
+</tr>
+<tr>
+<td>BUG-API-003</td>
+<td>DELETE answers 201 Created</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-API-004</td>
+<td>Deleting a non-existent booking answers 405 instead of 404</td>
+<td><span class="sev sev-low">Minor</span></td>
+</tr>
+<tr>
+<td>BUG-API-005</td>
+<td>A missing required field causes 500 Internal Server Error</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-006</td>
+<td>A booking with check-out before check-in is accepted</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-007</td>
+<td>A negative total price is accepted</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-008</td>
+<td>An impossible calendar date is not rejected with 400</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+<tr>
+<td>BUG-API-009</td>
+<td>Text as total price is not rejected with 400</td>
+<td><span class="sev sev-major">Major</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Problems I solved along the way</h2>
+<ul>
+<li><strong>The Turkish "ı" bug:</strong> On a machine with a Turkish locale, every 4xx response turned into an unexpected exception. Digging into RestAssured showed why: <code>"FAILURE".toLowerCase()</code> becomes <code>"faılure"</code> under the Turkish locale, which broke a lookup inside the library. I fixed it by running the tests with an <code>en_US</code> locale and recorded the decision in <code>DECISIONS.md</code>.</li>
+<li><strong>418 I'm a Teapot:</strong> The API answered 418 when the <code>Accept</code> header carried several values. I pinned it to a single <code>Accept: application/json</code>.</li>
+<li><strong>Docs vs behaviour:</strong> The check-out filter behaved differently from its documentation (it returns the given date and earlier). I aligned the test with the measured behaviour and noted it.</li>
+<li><strong>Parallel runs:</strong> Each thread has its own browser and its own scenario state, so tests run on 4–8 threads without affecting each other.</li>
+</ul>
+<p>All architecture decisions and their reasons are recorded as 14 ADRs in <code>docs/DECISIONS.md</code>.</p>
+<h2 class="d-h2" data-reveal>CI/CD and reporting</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>What runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pull request</td>
+<td><code>@smoke</code> on Chrome (UI + API) and Firefox (UI)</td>
+</tr>
+<tr>
+<td>Push to <code>main</code></td>
+<td><code>@regression</code> on both browsers; report published</td>
+</tr>
+<tr>
+<td>Nightly</td>
+<td>Full regression</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td>Any tag and browser</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Allure report shows each scenario's steps, durations, trends across runs, and a screenshot or HTTP log for every failure.</p>
+<h2 class="d-h2" data-reveal>Screenshots</h2>
+<figure class="shot" data-reveal><a href="../assets/img/projects/allure-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-overview.png" alt="Allure overview: all 118 tests passed in the latest Chrome run on CI." loading="lazy"></a><figcaption>Allure overview: all 118 tests passed in the latest Chrome run on CI.</figcaption></figure>
+<figure class="shot" data-reveal><a href="../assets/img/projects/allure-failed-scenario.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-failed-scenario.png" alt="A scenario that fails by design: BUG-UI-001. The message lists the duplicated image; below it is the screenshot the hook took automatically." loading="lazy"></a><figcaption>A scenario that fails by design: BUG-UI-001. The message lists the duplicated image; below it is the screenshot the hook took automatically.</figcaption></figure>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap d-next-grid">
+          <a href="ai-test-case-generator.html" class="next-card card" data-reveal>
+            <span class="next-label">Next project <i class="fas fa-arrow-right"></i></span>
+            <span class="next-title">AI Test Case Generator</span>
+            <span class="next-text">A command-line tool that turns a user story into reviewed, traceable test cases with Claude.</span>
+          </a>
+          <div class="next-card card cta-mini" data-reveal>
+            <span class="next-title">Let's talk about this project</span>
+            <span class="next-text">Reach out with questions or collaboration offers.</span>
+            <a href="../index.html#contact" class="btn btn-ghost">Get in touch <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Kazım Nihat Tekiner</span>
+      <a href="#top" class="to-top"><span data-i18n="footer.top">Başa dön</span> <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </footer>
+  <div class="bug-holder" hidden>
+      <div class="bug" id="bug" aria-hidden="true" title="Bug!">
+        <svg viewBox="0 0 40 56" width="38" height="53">
+          <g class="legs-a" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M12 21 L5 15 L2 9"/><path d="M29 31 L37 30 L40 33"/><path d="M13 40 L6 47 L4 54"/>
+          </g>
+          <g class="legs-b" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M28 21 L35 15 L38 9"/><path d="M11 31 L3 30 L0 33"/><path d="M27 40 L34 47 L36 54"/>
+          </g>
+          <g class="antennae" stroke="#3a1f0e" stroke-width="1.2" stroke-linecap="round" fill="none">
+            <path d="M18 7 Q12 -1 5 1"/><path d="M22 7 Q28 -1 35 1"/>
+          </g>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="#5c2f15"/>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="url(#bugShine)"/>
+          <path d="M20 21 L20 47" stroke="#3a1c0b" stroke-width="1"/>
+          <ellipse cx="20" cy="17" rx="8" ry="5.5" fill="#7a4120"/>
+          <circle cx="20" cy="10.5" r="3.6" fill="#2e170a"/>
+          <defs><radialGradient id="bugShine" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#b8723f" stop-opacity="0.7"/><stop offset="1" stop-color="#5c2f15" stop-opacity="0"/></radialGradient></defs>
+        </svg>
+      </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="hero-char" id="hero-char">
+      <div class="char-bubble" id="char-bubble"></div>
+      <svg viewBox="0 0 80 130" width="110" height="179">
+        <ellipse class="char-shadow" cx="40" cy="125" rx="22" ry="4" fill="rgba(0,0,0,.45)"/>
+        <g class="leg leg-l"><rect x="27" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="31" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="leg leg-r"><rect x="42" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="49" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="char-body">
+          <g class="arm arm-l"><rect x="12" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="17" cy="86" r="5" fill="#f0d2bc"/></g>
+          <path d="M20 58 Q20 50 30 48 L50 48 Q60 50 60 58 L62 93 L18 93 Z" fill="#1c2024"/>
+          <path d="M33 48 L40 64 L47 48 Z" fill="#f4f4f2"/>
+          <path d="M38.6 50 L41.4 50 L42.6 72 L40 76 L37.4 72 Z" fill="#070707"/>
+          <path d="M33 48 L38.5 67 M47 48 L41.5 67" stroke="#2f363c" stroke-width="1.4" fill="none"/>
+          <g class="arm arm-r"><rect x="58" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="63" cy="86" r="5" fill="#f0d2bc"/><rect x="58.5" y="74" width="9" height="4" rx="1.5" fill="#c9ccd0"/></g>
+          <g class="char-head">
+            <rect x="35" y="41" width="10" height="9" fill="#e6c3aa"/>
+            <ellipse cx="19.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/><ellipse cx="60.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/>
+            <ellipse cx="40" cy="28" rx="20" ry="21" fill="#f0d2bc"/>
+            <path d="M20.5 29 Q21 49 40 51 Q59 49 59.5 29 Q57 39 49 40.5 Q40 43.5 31 40.5 Q23 39 20.5 29 Z" fill="#2a2420"/>
+            <path d="M33 37.5 Q40 34.5 47 37.5 Q40 36.5 33 37.5 Z" fill="#2a2420" stroke="#2a2420" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M37 41 Q40 42.3 43 41" stroke="#b07c6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <path d="M19 27 Q16 5 38 4 Q60 3 61.5 24 Q60 15 50 13 Q44 11.5 38 14 Q28 12 23 17 Q20 21 19 27 Z" fill="#1b1714"/>
+            <path d="M26 19.5 L33 18.5 M47 18.5 L54 19.5" stroke="#1b1714" stroke-width="2" stroke-linecap="round"/>
+            <circle class="eye" cx="30.5" cy="26.5" r="1.7" fill="#1a1a1a"/><circle class="eye" cx="49.5" cy="26.5" r="1.7" fill="#1a1a1a"/>
+            <path d="M24.5 23 L27 21 L34 21 L36.5 23 L36.5 30 L34 32 L27 32 L24.5 30 Z M43.5 23 L46 21 L53 21 L55.5 23 L55.5 30 L53 32 L46 32 L43.5 30 Z" fill="rgba(255,255,255,.12)" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36.5 25 Q40 23.5 43.5 25 M24.5 24 L20 23 M55.5 24 L60 23" stroke="#0b0b0b" stroke-width="1.8" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="fixed-badge" id="fixed-badge"></div>
+  </div>
+
+  <script src="../script.js?v=4"></script>
+</body>
+</html>

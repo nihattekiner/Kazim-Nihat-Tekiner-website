@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playwright E2E Framework — Kazım Nihat Tekiner</title>
+  <meta name="description" content="An end-to-end test framework that combines UI and API testing, built with Playwright and TypeScript.">
+  <meta name="theme-color" content="#0b0d0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f560'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%230b0d0e' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('preferred-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
+</head>
+<body class="subpage">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <button class="fix-btn" id="fix-btn" type="button">
+        <span class="fix-dot"></span>
+        <svg class="fix-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8v12M9 6l-2-2M15 6l2-2M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2"/></g></svg>
+        <span data-i18n="fix.btn">Bug çöz</span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="../index.html#home" data-i18n="nav.home">Giriş</a>
+        <a href="../index.html#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="../index.html#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="../index.html#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="../index.html#education" data-i18n="nav.education">Eğitim</a>
+        <a href="../projects/index.html" class="nav-repos active"><i class="fab fa-github"></i> <span data-i18n="nav.repos">Otomasyon Projeleri</span></a>
+        <a href="../index.html#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div data-lang-block="tr">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Tüm projeler</a>
+          <p class="eyebrow"><span class="dot"></span> TypeScript · Playwright · UI + API</p>
+          <h1 class="d-title">Playwright E2E Framework</h1>
+          <p class="d-sub">Playwright ve TypeScript ile kurulmuş, UI ve API testlerini birleştiren uçtan uca bir test framework&#x27;ü.</p>
+          <p class="d-intro">Gerçek bir tarayıcıyı açıp bir e-ticaret sitesini müşteri gibi kullanan (giriş, arama, sepet, ödeme, fatura) ve aynı zamanda sitenin REST API&#x27;sini doğrudan test eden bir otomasyon projesi. Test verisi hızlı olan API ile hazırlanıyor, test edilen davranış ise arayüzden çalıştırılıyor.</p>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/playwright-e2e-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub'da incele</a><a href="https://nihattekiner.github.io/playwright-e2e-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Canlı test raporu <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          <div class="tags"><span>Playwright 1.65</span><span>TypeScript (strict)</span><span>Node.js 24</span><span>zod</span><span>faker</span><span>ESLint</span><span>Prettier</span><span>GitHub Actions</span><span>GitHub Pages</span></div>
+        </div>
+      </section>
+      <section class="d-metrics">
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">107</span><span class="metric-label">test senaryosu</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">170</span><span class="metric-label">çalıştırma (tam koşu başına)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">4</span><span class="metric-label">tarayıcı / cihaz</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">~5 dk</span><span class="metric-label">CI süresi (4 paralel makine)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">9</span><span class="metric-label">gerçek hata bulundu</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">0</span><span class="metric-label">kalıcı hata, tüm tarayıcılarda</span></div></div></div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>Proje ne yapıyor?</h2>
+<p>Bu proje, gerçek bir e-ticaret sitesini bir müşteri gibi kullanan otomatik testlerden oluşuyor. Testler tarayıcıyı açıyor, giriş yapıyor, ürün arıyor, sepete ekliyor, ödeme yapıyor ve faturayı indiriyor. Her adımda sitenin doğru çalışıp çalışmadığını kontrol ediyor. Aynı zamanda sitenin REST API'sine doğrudan istek gönderip yanıtlarını doğruluyor.</p>
+<p>Test edilen site <a href="https://automationexercise.com" target="_blank" rel="noopener noreferrer">automationexercise.com</a>: test otomasyonu pratiği için herkese açık bir e-ticaret sitesi. Herkese açık olduğu için sık sık aşırı yükleniyor; projenin en öğretici kısmı da bu dengesiz siteye karşı testleri güvenilir hale getirmek oldu.</p>
+<p>Proje bir öğretici örneği gibi değil, bir QA ekibinin gerçekten kullanacağı bir framework gibi kuruldu: katmanlı mimari, otomatik CI/CD, karar kayıtları, hata raporları ve her klasörde açıklama dosyaları var.</p>
+<h2 class="d-h2" data-reveal>Neler test ediliyor?</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th style="text-align: center;">Test sayısı</th>
+<th>Kapsam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giriş ve çıkış</td>
+<td style="text-align: center;">13</td>
+<td>Geçerli giriş, yanlış veya kayıtsız bilgiler, boş alanlar, hatalı e-posta formatı, tek karakterli şifre, büyük/küçük harf, SQL injection denemesi, oturumun sayfa yenilenince korunması</td>
+</tr>
+<tr>
+<td>Kayıt</td>
+<td style="text-align: center;">10</td>
+<td>Tam kayıt, sadece zorunlu alanlarla kayıt, kayıtlı e-posta, boş ve hatalı alanlar, zorunlu alan kuralları, şifre politikası eksikliği</td>
+</tr>
+<tr>
+<td>Hesap</td>
+<td style="text-align: center;">1</td>
+<td>Hesabı arayüzden silme ve API ile doğrulama</td>
+</tr>
+<tr>
+<td>Ürünler, arama, filtreler, yorumlar</td>
+<td style="text-align: center;">16</td>
+<td>Ürün listesi ve detayların API ile karşılaştırılması, arama (sonuç, sonuçsuz, büyük/küçük harf, boş, script denemesi), 3 kategori, 3 marka, ürün yorumu</td>
+</tr>
+<tr>
+<td>Sepet</td>
+<td style="text-align: center;">9</td>
+<td>Ekleme, adet, toplam, aynı ürünü iki kez ekleme, yüksek adet, silme, misafir sepetinin girişten sonra korunması</td>
+</tr>
+<tr>
+<td>Ödeme</td>
+<td style="text-align: center;">7</td>
+<td>Sipariş, misafir yönlendirmesi, adresler, toplam tutar, zorunlu kart alanları, siparişten sonra boş sepet, geçersiz kart bilgisi</td>
+</tr>
+<tr>
+<td>İletişim ve bülten</td>
+<td style="text-align: center;">6</td>
+<td>Dosya ekli form gönderimi, boş ve geçersiz e-posta</td>
+</tr>
+<tr>
+<td>Uçtan uca senaryolar</td>
+<td style="text-align: center;">2</td>
+<td>Kayıtlı müşterinin alışverişi ve fatura indirmesi; misafirin ödeme sırasında kayıt olup alışverişi tamamlaması</td>
+</tr>
+<tr>
+<td>REST API</td>
+<td style="text-align: center;">43</td>
+<td>8 endpoint'in tamamı: şema doğrulama, veri tutarlılığı, tüm hata mesajları, eksik parametreler, desteklenmeyen 11 HTTP metodu</td>
+</tr>
+<tr>
+<td><strong>Toplam</strong></td>
+<td style="text-align: center;"><strong>107</strong></td>
+<td>Bir tam koşuda <strong>170 çalıştırma</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Testler etiketlerle gruplanıyor:</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Etiket</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@smoke</code></td>
+<td>Kritik akışlar: giriş, kayıt, ürün görüntüleme, sepet, satın alma</td>
+</tr>
+<tr>
+<td><code>@regression</code></td>
+<td>Tam regresyon seti (tüm testler)</td>
+</tr>
+<tr>
+<td><code>@negative</code></td>
+<td>Hatalı girdi ve yasak işlemler: sitenin bunları doğru şekilde reddetmesi beklenir</td>
+</tr>
+<tr>
+<td><code>@edge</code></td>
+<td>Sınır değerler ve olağandışı ama geçerli durumlar</td>
+</tr>
+<tr>
+<td><code>@security</code></td>
+<td>SQL injection, script injection, zayıf şifre gibi güvenlik açılı kontroller</td>
+</tr>
+<tr>
+<td><code>@api</code></td>
+<td>Sadece API testleri, tarayıcı açılmaz</td>
+</tr>
+<tr>
+<td><code>@e2e</code></td>
+<td>Birden çok sayfayı kapsayan tam müşteri yolculukları</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Kullanılan araçlar ve teknolojiler</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Araç</th>
+<th>Ne için kullanıldı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Playwright 1.65</strong></td>
+<td>Tarayıcı ve API testleri, paralel koşum, trace kaydı, HTML rapor</td>
+</tr>
+<tr>
+<td><strong>TypeScript 6 (strict)</strong></td>
+<td>Tip güvenliği; hataları test koşmadan önce yakalamak</td>
+</tr>
+<tr>
+<td><strong>Node.js 24 LTS</strong></td>
+<td>Çalışma ortamı</td>
+</tr>
+<tr>
+<td><strong>zod</strong></td>
+<td>API yanıtlarının ve test verisi dosyalarının şema doğrulaması</td>
+</tr>
+<tr>
+<td><strong>faker</strong></td>
+<td>Her test için benzersiz, gerçekçi sahte kullanıcı verisi</td>
+</tr>
+<tr>
+<td><strong>dotenv</strong></td>
+<td>Ortam ayarları (<code>.env</code>)</td>
+</tr>
+<tr>
+<td><strong>ESLint + Prettier</strong></td>
+<td>Kod kalitesi ve biçimlendirme; eksik <code>await</code> ve sabit beklemeler gibi Playwright hatalarını yakalama</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>CI/CD: her push'ta otomatik test, 4 paralel makine, her gece zamanlanmış koşu</td>
+</tr>
+<tr>
+<td><strong>GitHub Pages</strong></td>
+<td>Birleştirilmiş test raporunun yayınlanması</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Mimari</h2>
+<p>Proje katmanlı bir yapıda. Testler kısa ve okunabilir kalıyor; "bir butona nasıl tıklanır" ya da "API'ye nasıl istek atılır" gibi detaylar ayrı katmanlarda tek bir yerde duruyor.</p>
+<ul>
+<li><strong>Page Object Model:</strong> Sitenin her sayfası için bir sınıf var. Sayfadaki elemanların nerede olduğunu ve nasıl kullanılacağını bu sınıflar biliyor. Site değişirse sadece ilgili sınıf güncelleniyor.</li>
+<li><strong>Fixture'lar:</strong> Her testten önce gereken her şeyi hazırlıyor, test bitince temizliyor. Örneğin <code>loggedInUser</code> fixture'ı API ile yeni bir kullanıcı oluşturup arayüzden giriş yapıyor; test bitince kullanıcıyı siliyor.</li>
+<li><strong>Hibrit UI + API:</strong> Test verisi hızlı olan API ile oluşturuluyor, test edilen davranış ise arayüzden kullanılıyor.</li>
+<li><strong>API istemcisi:</strong> Siteye uygun formatta (form data) istek gönderiyor; sunucu aşırı yüklendiğinde (5xx) bekleyip tekrar deniyor.</li>
+</ul>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code>playwright-e2e-framework/
+├── .github/workflows/   # CI: lint → 4 paralel test → birleşik rapor → GitHub Pages
+├── docs/                # Mimari kararlar, hata raporları, Playwright sözlüğü
+├── src/
+│   ├── api/             # API istemcisi, endpoint'ler, zod şemaları
+│   ├── components/      # Header, Footer, sepet penceresi, kategori menüsü
+│   ├── fixtures/        # Test hazırlığı ve temizliği
+│   ├── pages/           # Her sayfa için bir Page Object
+│   ├── data/            # JSON test verisi
+│   └── utils/           # Yardımcı fonksiyonlar
+└── tests/
+    ├── ui/              # 62 arayüz testi
+    ├── api/             # 43 API testi
+    └── e2e/             # 2 müşteri yolculuğu
+</code></pre></div>
+<h2 class="d-h2" data-reveal>Kurulum</h2>
+<p><strong>Gereken programlar</strong></p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Neden gerekli</th>
+<th>Nereden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>Kodu indirmek</td>
+<td><a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">git-scm.com</a></td>
+</tr>
+<tr>
+<td><strong>Node.js 24 LTS</strong></td>
+<td>Playwright'ı çalıştırmak</td>
+<td><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">nodejs.org</a></td>
+</tr>
+<tr>
+<td><strong>Visual Studio Code</strong> (önerilen)</td>
+<td>Kodu okumak ve testleri editörden çalıştırmak</td>
+<td><a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a></td>
+</tr>
+<tr>
+<td>VS Code eklentileri (önerilen)</td>
+<td>Playwright Test for VSCode, ESLint, Prettier</td>
+<td>VS Code → Extensions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Adımlar</strong></p>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash"># 1. Kodu indir
+git clone https://github.com/nihattekiner/playwright-e2e-framework.git
+cd playwright-e2e-framework
+
+# 2. Bağımlılıkları kur
+npm ci
+
+# 3. Tarayıcıları kur
+npx playwright install
+
+# 4. Kurulumu doğrula (yaklaşık 1 dakika, &quot;43 passed&quot; görmelisin)
+npm run test:api
+</code></pre></div>
+<h2 class="d-h2" data-reveal>Testleri çalıştırma</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Amaç</th>
+<th>Komut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tüm testler</td>
+<td><code>npm test</code></td>
+</tr>
+<tr>
+<td>Sadece Chromium</td>
+<td><code>npx playwright test --project=chromium</code></td>
+</tr>
+<tr>
+<td>Sadece kritik testler</td>
+<td><code>npm run test:smoke</code></td>
+</tr>
+<tr>
+<td>Sadece API testleri</td>
+<td><code>npm run test:api</code></td>
+</tr>
+<tr>
+<td>Etikete göre</td>
+<td><code>npx playwright test --grep @negative</code></td>
+</tr>
+<tr>
+<td>Tek bir test (ID ile)</td>
+<td><code>npx playwright test --grep "CART-05"</code></td>
+</tr>
+<tr>
+<td>Tarayıcıyı izleyerek</td>
+<td><code>npm run test:headed</code></td>
+</tr>
+<tr>
+<td>İnteraktif UI Mode</td>
+<td><code>npx playwright test --ui --project=chromium</code></td>
+</tr>
+<tr>
+<td>Son raporu aç</td>
+<td><code>npm run report</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Sonuçlar</h2>
+<ul>
+<li><strong>170 çalıştırma</strong>, tüm tarayıcılarda <strong>0 kalıcı hata</strong>.</li>
+<li><strong>GitHub Actions'ta yaklaşık 5 dakika</strong>: testler 4 paralel makineye bölünüyor.</li>
+<li>Her push'ta, her pull request'te ve her gece otomatik çalışıyor.</li>
+<li>Rapor her koşudan sonra otomatik yayınlanıyor: <a href="https://nihattekiner.github.io/playwright-e2e-framework/" target="_blank" rel="noopener noreferrer">canlı rapor</a>.</li>
+</ul>
+<figure class="shot" data-reveal><a href="../assets/img/projects/report-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/report-overview.png" alt="Test raporu özeti" loading="lazy"></a><figcaption>HTML test raporu: geçen, flaky ve atlanan testler; etiket ve tarayıcıya göre filtreleme.</figcaption></figure>
+<figure class="shot" data-reveal><a href="../assets/img/projects/trace-viewer.png" target="_blank" rel="noopener"><img src="../assets/img/projects/trace-viewer.png" alt="Trace Viewer" loading="lazy"></a><figcaption>Trace Viewer: uçtan uca satın alma testinin adım adım kaydı. Her adımda sayfanın o anki görüntüsü, ağ istekleri ve konsol çıktısı görülebiliyor.</figcaption></figure>
+<h2 class="d-h2" data-reveal>Bulunan gerçek hatalar</h2>
+<p>Testleri yazarken ve test kayıtlarını incelerken sitede <strong>9 gerçek hata</strong> buldum. Her biri adımları, beklenen ve gerçekleşen sonuçları ve kanıtıyla <a href="https://github.com/nihattekiner/playwright-e2e-framework/blob/main/docs/BUG_REPORTS.md" target="_blank" rel="noopener noreferrer">repoda raporlandı</a>.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Hata</th>
+<th>Önem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kayıtta şifre kuralı yok: tek karakterli şifre kabul ediliyor; telefon alanına harf yazılabiliyor</td>
+<td><span class="sev sev-high">Yüksek</span></td>
+</tr>
+<tr>
+<td>Ödemede kart doğrulaması yok: harfli kart numarası, 13. ay ve geçmiş yıl kabul ediliyor</td>
+<td><span class="sev sev-high">Yüksek</span></td>
+</tr>
+<tr>
+<td>API hatalarda bile HTTP 200 dönüyor</td>
+<td><span class="sev sev-mid">Orta</span></td>
+</tr>
+<tr>
+<td>API, JSON'u <code>text/html</code> olarak gönderiyor</td>
+<td><span class="sev sev-low">Düşük</span></td>
+</tr>
+<tr>
+<td>Desteklenmeyen HTTP metotları iki farklı formatta reddediliyor</td>
+<td><span class="sev sev-low">Düşük</span></td>
+</tr>
+<tr>
+<td>E-posta araması büyük/küçük harfe duyarlı</td>
+<td><span class="sev sev-low">Düşük</span></td>
+</tr>
+<tr>
+<td>İstek ve yanıtta aynı alan için farklı isimler kullanılıyor</td>
+<td><span class="sev sev-low">Düşük</span></td>
+</tr>
+<tr>
+<td>Yazı tipleri güvensiz HTTP üzerinden yükleniyor ve tarayıcı tarafından engelleniyor</td>
+<td><span class="sev sev-low">Düşük</span></td>
+</tr>
+<tr>
+<td>Sepet ve ödeme sayfalarının stil dosyası 404 dönüyor</td>
+<td><span class="sev sev-low">Düşük</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Çözdüğüm en ilginç 3 problem</h2>
+<p><strong>1. Hatada bile HTTP 200 dönen API</strong>
+API yanlış şifreye bile "200 OK" dönüyor; gerçek sonuç JSON'daki <code>responseCode</code> alanında. Sadece HTTP durumunu kontrol eden bir negatif test her zaman geçerdi. API istemcisi iki değeri birlikte döndürüyor ve her test ikisini de kontrol ediyor.</p>
+<p><strong>2. Sessizce kaybolan tıklamalar</strong>
+Bazı butonlar gerçek link değil; davranışları sayfa yüklendikten sonra JavaScript ile bağlanıyor. Test sayfa açılır açılmaz tıklayınca tıklama boşa gidiyor ve test rastgele başarısız oluyordu. Test kayıtlarını (trace) inceleyerek sebebi buldum; sayfanın tamamen yüklenmesi bekleniyor ve sepet işlemleri arka plandaki istekle eşleştiriliyor.</p>
+<p><strong>3. Çöken bir siteye karşı güvenilir test</strong>
+Site yoğunken 503 veya 520 hatası veriyor. Sadece sunucu hatalarını bekleyip tekrar deneyen bir yapı kurdum; gerçek hatalar asla tekrar denenmiyor ve gizlenmiyor. Kesinti yüzünden düşen testler raporda otomatik olarak işaretleniyor, böylece site kesintisi bir yazılım hatasıyla karışmıyor.</p>
+<h2 class="d-h2" data-reveal>Öğrendiklerim</h2>
+<ul>
+<li>Rol tabanlı locator'lar sayfanın HTML'inin doğru olmasına bağlı. HTML bozuksa bir sonraki kullanıcı odaklı yönteme geçmek gerekiyor.</li>
+<li>Tekrar deneme (retry) bir çözüm değil, bir güvenlik ağı. Önce testin neden düştüğünü anlamak gerekiyor.</li>
+<li>Test kayıtları (trace) sadece başarısız testler için değil. Geçen bir testin kaydı bile iki gerçek hata gösterdi.</li>
+</ul>
+<h2 class="d-h2" data-reveal>Sonraki adımlar</h2>
+<ul>
+<li><code>toHaveScreenshot()</code> ile görsel regresyon testleri</li>
+<li><code>@axe-core/playwright</code> ile erişilebilirlik testleri</li>
+<li>Tekrarlanabilir yerel koşum için Docker imajı</li>
+</ul>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap d-next-grid">
+          <a href="java-bdd-hybrid-framework.html" class="next-card card" data-reveal>
+            <span class="next-label">Sıradaki proje <i class="fas fa-arrow-right"></i></span>
+            <span class="next-title">Java BDD Hybrid Framework</span>
+            <span class="next-text">Selenium, Cucumber ve RestAssured ile web arayüzü ve REST API testlerini tek bir BDD paketinde birleştiren Java projesi.</span>
+          </a>
+          <div class="next-card card cta-mini" data-reveal>
+            <span class="next-title">Bu projeyi birlikte konuşalım</span>
+            <span class="next-text">Sorularınız veya iş birliği teklifleriniz için bana ulaşabilirsiniz.</span>
+            <a href="../index.html#contact" class="btn btn-ghost">İletişime geç <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-lang-block="en">
+      <section class="d-hero">
+        <div class="wrap">
+          <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+          <p class="eyebrow"><span class="dot"></span> TypeScript · Playwright · UI + API</p>
+          <h1 class="d-title">Playwright E2E Framework</h1>
+          <p class="d-sub">An end-to-end test framework that combines UI and API testing, built with Playwright and TypeScript.</p>
+          <p class="d-intro">An automation project that opens a real browser and uses an e-commerce site the way a customer would (login, search, cart, checkout, invoice), while also testing the site&#x27;s REST API directly. Test data is prepared through the fast API; the behaviour under test is exercised through the UI.</p>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/playwright-e2e-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a><a href="https://nihattekiner.github.io/playwright-e2e-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Live test report <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          <div class="tags"><span>Playwright 1.65</span><span>TypeScript (strict)</span><span>Node.js 24</span><span>zod</span><span>faker</span><span>ESLint</span><span>Prettier</span><span>GitHub Actions</span><span>GitHub Pages</span></div>
+        </div>
+      </section>
+      <section class="d-metrics">
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">107</span><span class="metric-label">test cases</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">170</span><span class="metric-label">executions per full run</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">4</span><span class="metric-label">browsers / devices</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">~5 min</span><span class="metric-label">CI duration (4 parallel machines)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">9</span><span class="metric-label">real defects found</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">0</span><span class="metric-label">permanent failures across all browsers</span></div></div></div>
+      </section>
+      <section class="d-body">
+        <div class="wrap prose">
+<h2 class="d-h2" data-reveal>What the project does</h2>
+<p>The project is a set of automated tests that use a real e-commerce site the way a customer would. The tests open a browser, log in, search for products, add them to the cart, pay and download the invoice, and check at every step that the site behaves correctly. They also call the site's REST API directly and verify its responses.</p>
+<p>The system under test is <a href="https://automationexercise.com" target="_blank" rel="noopener noreferrer">automationexercise.com</a>, a public e-commerce site built for test automation practice. Because it is public, it is often overloaded, and making the tests reliable against that unstable site was the most instructive part of the project.</p>
+<p>The project is built like a framework a QA team would actually use, not like a tutorial: a layered architecture, automated CI/CD, architecture decision records, bug reports and an explanation file in every folder.</p>
+<h2 class="d-h2" data-reveal>What is tested</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Area</th>
+<th style="text-align: center;">Tests</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login and logout</td>
+<td style="text-align: center;">13</td>
+<td>Valid login, wrong or unknown credentials, empty fields, malformed email, one-character password, letter case, SQL-injection attempt, session after reload</td>
+</tr>
+<tr>
+<td>Signup</td>
+<td style="text-align: center;">10</td>
+<td>Full registration, mandatory-only registration, duplicate email, empty and malformed fields, required-field rules, missing password policy</td>
+</tr>
+<tr>
+<td>Account</td>
+<td style="text-align: center;">1</td>
+<td>Delete the account from the UI, verified through the API</td>
+</tr>
+<tr>
+<td>Products, search, filters, reviews</td>
+<td style="text-align: center;">16</td>
+<td>Product list and details compared with the API, search (match, no match, letter case, empty, script injection), 3 categories, 3 brands, product reviews</td>
+</tr>
+<tr>
+<td>Cart</td>
+<td style="text-align: center;">9</td>
+<td>Add, quantity, totals, same product twice, large quantity, remove, guest cart kept after login</td>
+</tr>
+<tr>
+<td>Checkout and payment</td>
+<td style="text-align: center;">7</td>
+<td>Order placement, guest prompt, addresses, total amount, required card fields, cart emptied after order, invalid card data</td>
+</tr>
+<tr>
+<td>Contact form and newsletter</td>
+<td style="text-align: center;">6</td>
+<td>Form submission with file upload, empty and invalid email</td>
+</tr>
+<tr>
+<td>End-to-end journeys</td>
+<td style="text-align: center;">2</td>
+<td>Existing customer buys and downloads the invoice; a guest registers during checkout and completes the order</td>
+</tr>
+<tr>
+<td>REST API</td>
+<td style="text-align: center;">43</td>
+<td>All 8 endpoints: schema validation, data consistency, every error message, missing parameters, 11 unsupported HTTP methods</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: center;"><strong>107</strong></td>
+<td><strong>170 executions</strong> per full run</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tests are grouped with tags:</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@smoke</code></td>
+<td>Critical paths: login, signup, product view, cart, purchase</td>
+</tr>
+<tr>
+<td><code>@regression</code></td>
+<td>The full regression set (every test)</td>
+</tr>
+<tr>
+<td><code>@negative</code></td>
+<td>Invalid input and forbidden actions that the site must reject</td>
+</tr>
+<tr>
+<td><code>@edge</code></td>
+<td>Boundary values and unusual but valid situations</td>
+</tr>
+<tr>
+<td><code>@security</code></td>
+<td>Security-minded checks: SQL injection, script injection, weak passwords</td>
+</tr>
+<tr>
+<td><code>@api</code></td>
+<td>API-only tests, no browser</td>
+</tr>
+<tr>
+<td><code>@e2e</code></td>
+<td>Complete customer journeys across several pages</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Tools and technologies</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Playwright 1.65</strong></td>
+<td>Browser and API testing, parallel runs, trace recording, HTML report</td>
+</tr>
+<tr>
+<td><strong>TypeScript 6 (strict)</strong></td>
+<td>Type safety; catching mistakes before tests run</td>
+</tr>
+<tr>
+<td><strong>Node.js 24 LTS</strong></td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td><strong>zod</strong></td>
+<td>Schema validation of API responses and test-data files</td>
+</tr>
+<tr>
+<td><strong>faker</strong></td>
+<td>Unique, realistic fake user data for every test</td>
+</tr>
+<tr>
+<td><strong>dotenv</strong></td>
+<td>Environment settings (<code>.env</code>)</td>
+</tr>
+<tr>
+<td><strong>ESLint + Prettier</strong></td>
+<td>Code quality and formatting; catches Playwright mistakes such as a missing <code>await</code> or fixed waits</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>CI/CD: tests on every push, 4 parallel machines, a scheduled nightly run</td>
+</tr>
+<tr>
+<td><strong>GitHub Pages</strong></td>
+<td>Publishing the merged test report</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Architecture</h2>
+<p>The project is layered. Tests stay short and readable, while details such as how to click a button or how to call the API live in one place in a separate layer.</p>
+<ul>
+<li><strong>Page Object Model:</strong> one class per page of the site. The classes know where the elements are and how to use them. When the site changes, only the matching class changes.</li>
+<li><strong>Fixtures:</strong> prepare everything a test needs and clean up afterwards. For example, <code>loggedInUser</code> creates a new user through the API and logs in through the UI; the user is deleted when the test ends.</li>
+<li><strong>Hybrid UI + API:</strong> test data is created through the fast API; the behaviour under test is exercised through the UI.</li>
+<li><strong>API client:</strong> sends requests in the format the server expects (form data) and waits and retries when the server is overloaded (5xx).</li>
+</ul>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code>playwright-e2e-framework/
+├── .github/workflows/   # CI: lint → 4 parallel test jobs → merged report → GitHub Pages
+├── docs/                # Architecture decisions, bug reports, Playwright glossary
+├── src/
+│   ├── api/             # API client, endpoints, zod schemas
+│   ├── components/      # Header, footer, cart pop-up, category menu
+│   ├── fixtures/        # Test setup and cleanup
+│   ├── pages/           # One page object per page
+│   ├── data/            # JSON test data
+│   └── utils/           # Helper functions
+└── tests/
+    ├── ui/              # 62 UI tests
+    ├── api/             # 43 API tests
+    └── e2e/             # 2 customer journeys
+</code></pre></div>
+<h2 class="d-h2" data-reveal>Installation</h2>
+<p><strong>Required software</strong></p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Why</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git</strong></td>
+<td>Download the code</td>
+<td><a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">git-scm.com</a></td>
+</tr>
+<tr>
+<td><strong>Node.js 24 LTS</strong></td>
+<td>Run Playwright</td>
+<td><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">nodejs.org</a></td>
+</tr>
+<tr>
+<td><strong>Visual Studio Code</strong> (recommended)</td>
+<td>Read the code and run tests from the editor</td>
+<td><a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a></td>
+</tr>
+<tr>
+<td>VS Code extensions (recommended)</td>
+<td>Playwright Test for VSCode, ESLint, Prettier</td>
+<td>VS Code → Extensions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steps</strong></p>
+<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash"># 1. Get the code
+git clone https://github.com/nihattekiner/playwright-e2e-framework.git
+cd playwright-e2e-framework
+
+# 2. Install dependencies
+npm ci
+
+# 3. Install the browsers
+npx playwright install
+
+# 4. Check the setup (about 1 minute, you should see &quot;43 passed&quot;)
+npm run test:api
+</code></pre></div>
+<h2 class="d-h2" data-reveal>Running the tests</h2>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All tests</td>
+<td><code>npm test</code></td>
+</tr>
+<tr>
+<td>Chromium only</td>
+<td><code>npx playwright test --project=chromium</code></td>
+</tr>
+<tr>
+<td>Critical tests only</td>
+<td><code>npm run test:smoke</code></td>
+</tr>
+<tr>
+<td>API tests only</td>
+<td><code>npm run test:api</code></td>
+</tr>
+<tr>
+<td>By tag</td>
+<td><code>npx playwright test --grep @negative</code></td>
+</tr>
+<tr>
+<td>One test by ID</td>
+<td><code>npx playwright test --grep "CART-05"</code></td>
+</tr>
+<tr>
+<td>Watch the browser</td>
+<td><code>npm run test:headed</code></td>
+</tr>
+<tr>
+<td>Interactive UI mode</td>
+<td><code>npx playwright test --ui --project=chromium</code></td>
+</tr>
+<tr>
+<td>Open the last report</td>
+<td><code>npm run report</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>Results</h2>
+<ul>
+<li><strong>170 executions</strong> with <strong>0 permanent failures</strong> across all browsers.</li>
+<li><strong>About 5 minutes on GitHub Actions</strong>, with the suite split across 4 parallel machines.</li>
+<li>Runs automatically on every push, every pull request and every night.</li>
+<li>The report is published after every run: <a href="https://nihattekiner.github.io/playwright-e2e-framework/" target="_blank" rel="noopener noreferrer">live report</a>.</li>
+</ul>
+<figure class="shot" data-reveal><a href="../assets/img/projects/report-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/report-overview.png" alt="Test report overview" loading="lazy"></a><figcaption>The HTML test report: passed, flaky and skipped tests, filterable by tag and browser.</figcaption></figure>
+<figure class="shot" data-reveal><a href="../assets/img/projects/trace-viewer.png" target="_blank" rel="noopener"><img src="../assets/img/projects/trace-viewer.png" alt="Trace Viewer" loading="lazy"></a><figcaption>The Trace Viewer: a step-by-step recording of the end-to-end purchase test, with the page, network requests and console output at every step.</figcaption></figure>
+<h2 class="d-h2" data-reveal>Real defects found</h2>
+<p>While writing the tests and reading the test recordings, I found <strong>9 real defects</strong> on the site. Each one is <a href="https://github.com/nihattekiner/playwright-e2e-framework/blob/main/docs/BUG_REPORTS.md" target="_blank" rel="noopener noreferrer">documented in the repository</a> with steps, expected and actual results, and evidence.</p>
+<div class="table-wrap" data-reveal><table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No password policy at signup: a one-character password is accepted; letters accepted as a phone number</td>
+<td><span class="sev sev-high">High</span></td>
+</tr>
+<tr>
+<td>No card validation at payment: letters as card number, month 13 and an expired year are accepted</td>
+<td><span class="sev sev-high">High</span></td>
+</tr>
+<tr>
+<td>The API returns HTTP 200 even for errors</td>
+<td><span class="sev sev-mid">Medium</span></td>
+</tr>
+<tr>
+<td>The API serves JSON as <code>text/html</code></td>
+<td><span class="sev sev-low">Low</span></td>
+</tr>
+<tr>
+<td>Unsupported HTTP methods are rejected in two different formats</td>
+<td><span class="sev sev-low">Low</span></td>
+</tr>
+<tr>
+<td>Email lookup is case-sensitive</td>
+<td><span class="sev sev-low">Low</span></td>
+</tr>
+<tr>
+<td>Request and response use different names for the same field</td>
+<td><span class="sev sev-low">Low</span></td>
+</tr>
+<tr>
+<td>Web fonts are loaded over insecure HTTP and blocked by the browser</td>
+<td><span class="sev sev-low">Low</span></td>
+</tr>
+<tr>
+<td>The cart and checkout stylesheet returns 404</td>
+<td><span class="sev sev-low">Low</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="d-h2" data-reveal>The 3 most interesting problems I solved</h2>
+<p><strong>1. An API that returns HTTP 200 for errors</strong>
+The API answers "200 OK" even for a wrong password; the real result is in a <code>responseCode</code> field of the JSON body. A negative test that only checked the HTTP status would always pass. The API client returns both values and every test checks both.</p>
+<p><strong>2. Clicks that were silently lost</strong>
+Some buttons are not real links; their behaviour is wired up by JavaScript after the page loads. When a test clicked as soon as the page appeared, the click did nothing and the test failed at random. I found the cause by reading the test recordings (traces). Navigation now waits until the page has fully loaded, and cart actions are paired with the background request they trigger.</p>
+<p><strong>3. Reliable tests against a site that goes down</strong>
+Under load, the site answers with a 503 or 520 error. I built a retry that waits for and repeats server errors only; real failures are never retried and never hidden. Tests that fail because of an outage are flagged automatically in the report, so an outage is never mistaken for a software defect.</p>
+<h2 class="d-h2" data-reveal>What I learned</h2>
+<ul>
+<li>Role-based locators depend on correct HTML. When the HTML is wrong, fall back to the next user-facing method.</li>
+<li>Retries are a safety net, not a fix. First understand why a test failed.</li>
+<li>Traces are not only for failed tests. The recording of a passing test revealed two real defects.</li>
+</ul>
+<h2 class="d-h2" data-reveal>Next steps</h2>
+<ul>
+<li>Visual regression testing with <code>toHaveScreenshot()</code></li>
+<li>Accessibility testing with <code>@axe-core/playwright</code></li>
+<li>A Docker image for reproducible local runs</li>
+</ul>
+        </div>
+      </section>
+      <section class="d-next">
+        <div class="wrap d-next-grid">
+          <a href="java-bdd-hybrid-framework.html" class="next-card card" data-reveal>
+            <span class="next-label">Next project <i class="fas fa-arrow-right"></i></span>
+            <span class="next-title">Java BDD Hybrid Framework</span>
+            <span class="next-text">A Java project that combines web UI and REST API tests in a single BDD suite with Selenium, Cucumber and RestAssured.</span>
+          </a>
+          <div class="next-card card cta-mini" data-reveal>
+            <span class="next-title">Let's talk about this project</span>
+            <span class="next-text">Reach out with questions or collaboration offers.</span>
+            <a href="../index.html#contact" class="btn btn-ghost">Get in touch <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Kazım Nihat Tekiner</span>
+      <a href="#top" class="to-top"><span data-i18n="footer.top">Başa dön</span> <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </footer>
+  <div class="bug-holder" hidden>
+      <div class="bug" id="bug" aria-hidden="true" title="Bug!">
+        <svg viewBox="0 0 40 56" width="38" height="53">
+          <g class="legs-a" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M12 21 L5 15 L2 9"/><path d="M29 31 L37 30 L40 33"/><path d="M13 40 L6 47 L4 54"/>
+          </g>
+          <g class="legs-b" stroke="#2a160a" stroke-width="2" stroke-linecap="round" fill="none">
+            <path d="M28 21 L35 15 L38 9"/><path d="M11 31 L3 30 L0 33"/><path d="M27 40 L34 47 L36 54"/>
+          </g>
+          <g class="antennae" stroke="#3a1f0e" stroke-width="1.2" stroke-linecap="round" fill="none">
+            <path d="M18 7 Q12 -1 5 1"/><path d="M22 7 Q28 -1 35 1"/>
+          </g>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="#5c2f15"/>
+          <ellipse cx="20" cy="33" rx="9.5" ry="15" fill="url(#bugShine)"/>
+          <path d="M20 21 L20 47" stroke="#3a1c0b" stroke-width="1"/>
+          <ellipse cx="20" cy="17" rx="8" ry="5.5" fill="#7a4120"/>
+          <circle cx="20" cy="10.5" r="3.6" fill="#2e170a"/>
+          <defs><radialGradient id="bugShine" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#b8723f" stop-opacity="0.7"/><stop offset="1" stop-color="#5c2f15" stop-opacity="0"/></radialGradient></defs>
+        </svg>
+      </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="hero-char" id="hero-char">
+      <div class="char-bubble" id="char-bubble"></div>
+      <svg viewBox="0 0 80 130" width="110" height="179">
+        <ellipse class="char-shadow" cx="40" cy="125" rx="22" ry="4" fill="rgba(0,0,0,.45)"/>
+        <g class="leg leg-l"><rect x="27" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="31" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="leg leg-r"><rect x="42" y="86" width="11" height="34" rx="4" fill="#15181b"/><ellipse cx="49" cy="121" rx="8" ry="4" fill="#050505"/></g>
+        <g class="char-body">
+          <g class="arm arm-l"><rect x="12" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="17" cy="86" r="5" fill="#f0d2bc"/></g>
+          <path d="M20 58 Q20 50 30 48 L50 48 Q60 50 60 58 L62 93 L18 93 Z" fill="#1c2024"/>
+          <path d="M33 48 L40 64 L47 48 Z" fill="#f4f4f2"/>
+          <path d="M38.6 50 L41.4 50 L42.6 72 L40 76 L37.4 72 Z" fill="#070707"/>
+          <path d="M33 48 L38.5 67 M47 48 L41.5 67" stroke="#2f363c" stroke-width="1.4" fill="none"/>
+          <g class="arm arm-r"><rect x="58" y="52" width="10" height="32" rx="5" fill="#1c2024"/><circle cx="63" cy="86" r="5" fill="#f0d2bc"/><rect x="58.5" y="74" width="9" height="4" rx="1.5" fill="#c9ccd0"/></g>
+          <g class="char-head">
+            <rect x="35" y="41" width="10" height="9" fill="#e6c3aa"/>
+            <ellipse cx="19.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/><ellipse cx="60.5" cy="29" rx="3.5" ry="5" fill="#e9c7ae"/>
+            <ellipse cx="40" cy="28" rx="20" ry="21" fill="#f0d2bc"/>
+            <path d="M20.5 29 Q21 49 40 51 Q59 49 59.5 29 Q57 39 49 40.5 Q40 43.5 31 40.5 Q23 39 20.5 29 Z" fill="#2a2420"/>
+            <path d="M33 37.5 Q40 34.5 47 37.5 Q40 36.5 33 37.5 Z" fill="#2a2420" stroke="#2a2420" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M37 41 Q40 42.3 43 41" stroke="#b07c6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <path d="M19 27 Q16 5 38 4 Q60 3 61.5 24 Q60 15 50 13 Q44 11.5 38 14 Q28 12 23 17 Q20 21 19 27 Z" fill="#1b1714"/>
+            <path d="M26 19.5 L33 18.5 M47 18.5 L54 19.5" stroke="#1b1714" stroke-width="2" stroke-linecap="round"/>
+            <circle class="eye" cx="30.5" cy="26.5" r="1.7" fill="#1a1a1a"/><circle class="eye" cx="49.5" cy="26.5" r="1.7" fill="#1a1a1a"/>
+            <path d="M24.5 23 L27 21 L34 21 L36.5 23 L36.5 30 L34 32 L27 32 L24.5 30 Z M43.5 23 L46 21 L53 21 L55.5 23 L55.5 30 L53 32 L46 32 L43.5 30 Z" fill="rgba(255,255,255,.12)" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M36.5 25 Q40 23.5 43.5 25 M24.5 24 L20 23 M55.5 24 L60 23" stroke="#0b0b0b" stroke-width="1.8" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="fixed-badge" id="fixed-badge"></div>
+  </div>
+
+  <script src="../script.js?v=4"></script>
+</body>
+</html>

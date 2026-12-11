@@ -6,6 +6,7 @@
 const EN = {
   'nav.home': 'Home',
   'nav.about': 'About',
+  'nav.repos': 'Automation Projects',
   'nav.experience': 'Experience',
   'nav.skills': 'Skills',
   'nav.education': 'Education',
@@ -17,6 +18,7 @@ const EN = {
   'hero.summary': 'Results-oriented QA Engineer with 4+ years of experience architecting end-to-end hybrid automation frameworks with Java, Selenium, Cucumber and RestAssured. I run full-cycle manual, API and mobile testing in Agile teams and keep CI/CD pipelines reliable.',
   'hero.cv': 'Download CV',
   'hero.contact': 'Get in touch',
+  'hero.repos': 'My Automation Projects',
 
   'term.running': 'Running 6 tests using 1 worker',
   'term.t1': '4+ years of enterprise QA experience',
@@ -35,7 +37,7 @@ const EN = {
 
   'about.title': 'About me',
   'about.p1': 'I believe quality is built in from the start, not bolted on at the end. My career began at aMVG and continued under GroupM (WPP) after the acquisition, where I ran end-to-end QA for the web and mobile products of brands like P&amp;G, Digiturk, Vodafone, Turkcell, Türk Telekom, Shell and Opet.',
-  'about.p2': 'Today at FMSS Bilişim I test a complex EdTech platform with role-based access control across web, mobile and API. I trace root causes through Kubernetes pod logs, run the regression and sanity strategy across Staging → Pre-Prod → Prod, and I am building a web automation framework from scratch with Playwright.',
+  'about.p2': 'Most recently at FMSS Bilişim I tested a complex EdTech platform with role-based access control across web, mobile and API. I traced root causes through Kubernetes pod logs, ran the regression and sanity strategy across Staging → Pre-Prod → Prod, and built a web automation framework from scratch with Playwright.',
   'focus.f1.title': 'Test Automation',
   'focus.f1.text': 'Scalable hybrid frameworks built on POM and BDD principles.',
   'focus.f2.title': 'API &amp; Backend',
@@ -90,9 +92,10 @@ const EN = {
   'apps.pay': 'Monthly Payments Tracker',
   'apps.soon': 'Coming soon',
   'apps.note': "Projects I'm actively building. They'll be available soon.",
-  'proj.status': 'Active development · Private repo',
-  'proj.heading': 'Next-generation test automation frameworks',
-  'proj.text': 'I am actively researching Playwright, AI-driven testing and LLM-based test case generation. The frameworks and projects I am building in this space are currently kept in private repositories.',
+  'proj.status': '3 open-source repos · Public on GitHub',
+  'proj.heading': 'My test automation projects',
+  'proj.text': 'AI-assisted test case generation, end-to-end automation with Playwright + TypeScript, and a BDD hybrid framework with Java + Cucumber. Each one has CI, reporting, documented test cases and the real defects it found.',
+  'proj.more': 'Explore the projects',
   'proj.github': 'My GitHub profile',
 
   'contact.title': "Let's work together",
@@ -237,6 +240,7 @@ function setupActiveNav() {
 /* ---------- Mobile menu ---------- */
 function setupMenu() {
   const btn = document.getElementById('menu-btn');
+  if (!btn) return;
   const close = () => { document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false'); };
   btn.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
@@ -296,6 +300,7 @@ async function copyEmail() {
 
 function setupEmail() {
   const btn = document.getElementById('copy-email');
+  if (!btn) return;
   btn.addEventListener('click', async () => {
     await copyEmail();
     btn.classList.add('copied');
@@ -561,9 +566,32 @@ function setupFixer() {
   });
 }
 
+/* ---------- Copy buttons on code blocks (project pages) ---------- */
+function setupCodeCopy() {
+  document.querySelectorAll('.code-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const code = btn.parentElement.querySelector('code');
+      const text = code ? code.innerText : '';
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+        ta.remove();
+      }
+      const icon = btn.querySelector('i');
+      icon.className = 'fas fa-check'; btn.classList.add('copied');
+      showToast(lang === 'en' ? 'Copied!' : 'Kopyalandı!');
+      setTimeout(() => { icon.className = 'far fa-copy'; btn.classList.remove('copied'); }, 1600);
+    });
+  });
+}
+
 /* ---------- Init ---------- */
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
   captureTurkish();
   let saved = 'tr';
   try { saved = localStorage.getItem('preferred-language') || 'tr'; } catch (e) { /* storage unavailable */ }
@@ -584,4 +612,5 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMarquee();
   setupBug();
   setupFixer();
+  setupCodeCopy();
 });

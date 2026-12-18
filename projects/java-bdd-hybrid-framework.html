@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="../style.css?v=4">
+  <link rel="stylesheet" href="../style.css?v=6">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('preferred-language')==='en')document.documentElement.lang='en'}catch(e){}</script>
 </head>
 <body class="subpage">
@@ -57,19 +57,35 @@
           <h1 class="d-title">Java BDD Hybrid Framework</h1>
           <p class="d-sub">Tek bir framework içinde UI ve API testleri: Selenium, Cucumber, RestAssured ve Java 21.</p>
           <p class="d-intro">Bu proje, gerçek bir ekipte kullanılabilecek bir test otomasyon framework&#x27;ünün nasıl kurulduğunu göstermek için hazırladığım açık kaynak bir portfolyo çalışması. Bir demo e-ticaret sitesinin arayüzünü ve bir demo otel rezervasyon API&#x27;sini aynı yapı içinde test ediyor. Testler sadece &quot;geçti&quot; demekle kalmıyor; bulduğu 19 hatayı belgeliyor ve her birini tekrar üretebilen bir senaryoyla destekliyor.</p>
-          <div class="hero-cta"><a href="https://github.com/nihattekiner/java-bdd-hybrid-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub'da incele</a><a href="https://nihattekiner.github.io/java-bdd-hybrid-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Canlı test raporu <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/java-bdd-hybrid-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub'da incele</a><a href="https://nihattekiner.github.io/java-bdd-hybrid-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Canlı test raporu <i class="fas fa-arrow-up-right-from-square"></i></a><a href="https://kazimnihattekiner.medium.com/i-built-a-java-bdd-framework-that-found-19-bugs-and-one-of-them-was-hiding-in-my-locale-a9f368f652da" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium"></i> Medium'da İngilizce oku</a></div>
           <div class="tags"><span>Java 21</span><span>Maven</span><span>Selenium 4</span><span>Cucumber</span><span>TestNG</span><span>RestAssured</span><span>AssertJ</span><span>Allure</span><span>Docker</span><span>GitHub Actions</span></div>
         </div>
       </section>
       <section class="d-metrics">
-        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">79</span><span class="metric-label">test senaryosu (Gherkin)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">138</span><span class="metric-label">test çalıştırması (Scenario Outline satırları dahil)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">118</span><span class="metric-label">varsayılan koşuda çalışan test, hepsi geçiyor</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">19</span><span class="metric-label">belgelenmiş hata (10 UI, 9 API)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">2</span><span class="metric-label">tarayıcı CI&#x27;da paralel: Chrome ve Firefox</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">~5 dk</span><span class="metric-label">GitHub Actions&#x27;ta tam koşu + raporun yayınlanması</span></div></div></div>
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">79</span><span class="metric-label">test senaryosu (Gherkin)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">138</span><span class="metric-label">test çalıştırması (Scenario Outline satırları dahil)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">118</span><span class="metric-label">varsayılan koşuda çalışan test, hepsi geçiyor</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">19</span><span class="metric-label">belgelenmiş hata (10 UI, 9 API)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">2</span><span class="metric-label">tarayıcı CI&#x27;da paralel: Chrome ve Firefox</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">&lt; 4 dk</span><span class="metric-label">GitHub Actions&#x27;ta tam koşu + raporun yayınlanması</span></div></div></div>
       </section>
       <section class="d-body">
         <div class="wrap prose">
 <h2 class="d-h2" data-reveal>Bu proje neden var?</h2>
-<p>Önceki işlerimde kurumsal web uygulamaları için Java, Selenium, Cucumber ve RestAssured ile BDD hibrit framework'ler kurdum ve testleri Azure DevOps pipeline'larında çalıştırdım. O kodlar şirkete ait olduğu için paylaşılamaz; bu repo aynı mimariyi herkese açık olarak yeniden kuruyor.</p>
-<h2 class="d-h2" data-reveal>Neyi test ediyor?</h2>
-<div class="table-wrap" data-reveal><table>
+<p>Önceki işlerimde kurumsal web uygulamaları için Java, Selenium, Cucumber ve RestAssured ile BDD hibrit framework'ler kurdum ve testleri Azure DevOps pipeline'larında çalıştırdım. O kodlar şirkete ait olduğu için paylaşılamaz; bu repo aynı mimariyi herkese açık olarak yeniden kuruyor.</p><article class="article"><p class="article-note"><i class="fab fa-medium"></i> Bu yazının İngilizcesi Medium'da: <a href="https://kazimnihattekiner.medium.com/i-built-a-java-bdd-framework-that-found-19-bugs-and-one-of-them-was-hiding-in-my-locale-a9f368f652da" target="_blank" rel="noopener noreferrer">I Built a Java BDD Framework That Found 19 Bugs and One of Them Was Hiding in My Locale</a></p><p>Bilgisayarımda 4xx yanıt bekleyen bütün API testleri başarısız oluyordu. Yanlış durum koduyla da değil: her biri, benim doğrulamama daha sıra gelmeden <code>HttpResponseException</code> fırlatıyordu. İstekler doğru görünüyordu, API de belgelendiği gibi yanıt veriyordu. Sebep, Türk alfabesinin tek bir harfi çıktı.</p>
+<p>O hikayeye geleceğim. Önce neyi, neden yaptığımı anlatayım.</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/allure-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/allure-overview.png" alt="Son CI koşusunun Allure özeti: 118 test, hepsi geçti." loading="lazy"></a><figcaption>Son CI koşusunun Allure özeti: 118 test, hepsi geçti.</figcaption></figure>
+<h2 class="d-h2">Bu proje ne?</h2>
+<p><strong>java-bdd-hybrid-framework</strong>, portfolyo çalışması olarak hazırladığım açık kaynak bir test otomasyon framework'ü. "Hybrid" kelimesi, iki farklı türde sistemi tek bir kod tabanı, tek bir runner ve tek bir raporla test ettiği anlamına geliyor:</p>
+<ul>
+<li><strong>Bir web arayüzü:</strong> <a href="https://www.saucedemo.com" target="_blank" rel="noopener noreferrer">Swag Labs (saucedemo.com)</a>. Giriş, ürün kataloğu, sepet ve ödeme adımları olan demo bir e-ticaret sitesi.</li>
+<li><strong>Bir REST API:</strong> <a href="https://restful-booker.herokuapp.com/apidoc/index.html" target="_blank" rel="noopener noreferrer">restful-booker</a>. Token ile kimlik doğrulama ve rezervasyon için tam CRUD sunan demo bir otel rezervasyon API'si.</li>
+</ul>
+<p>İki sistem de test pratiği yapanlar için hazırlanmış ve ikisinde de bilerek bırakılmış hatalar var. Bu da onları iyi bir hedef yapıyor: sadece "yeşil" raporlayan bir framework pek bir şey kanıtlamaz. Ben hataları bulan, düzgün belgeleyen ve tekrar üretilebilir tutan bir framework istedim.</p>
+<p>Hedefim "testleri geçirmek" değildi. Gerçek bir ekibin pazartesi sabahı devralıp kullanabileceği bir şey kurmaktı:</p>
+<ul>
+<li>Ürün sahibinin Java açmadan okuyabileceği senaryolar.</li>
+<li>Birbirini etkilemeden paralel koşan testler.</li>
+<li>Her hataya otomatik eklenen kanıt; kimse ne olduğunu görmek için testi tekrar çalıştırmak zorunda kalmasın.</li>
+<li>Her değişiklikte çalışan ve herkesin açabileceği bir rapor yayınlayan bir pipeline.</li>
+<li>Her mimari kararın gerekçesiyle yazılı olması.</li>
+</ul>
+<details class="acc"><summary><span>Neyi test ediyor?</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Hedef</th>
@@ -90,9 +106,27 @@
 </tr>
 </tbody>
 </table></div>
-<p>İki sitede de bilerek bırakılmış hatalar var. Framework'ün bir görevi de bunları bulmak ve düzgün bir hata raporuyla belgelemek.</p>
-<h2 class="d-h2" data-reveal>Kullanılan teknolojiler</h2>
-<div class="table-wrap" data-reveal><table>
+<p>İki sitede de bilerek bırakılmış hatalar var. Framework'ün bir görevi de bunları bulmak ve düzgün bir hata raporuyla belgelemek.</p></div></details>
+<h2 class="d-h2">Teknoloji seçimleri ve her birinin neden orada olduğu</h2>
+<p>Her aracı, iş ilanlarında geçtiği için değil, bir sebebi olduğu için seçmeye çalıştım.</p>
+<ul>
+<li><strong>Java 21:</strong> güncel bir LTS sürümü. Text block, <code>formatted()</code> ve record gibi modern özellikler kodu kısa tutuyor.</li>
+<li><strong>Maven:</strong> bağımlılıkları indirir, derler ve testleri çalıştırır. Bütün sürümler tek bir <code>pom.xml</code> dosyasında.</li>
+<li><strong>Selenium WebDriver 4.46:</strong> gerçek bir tarayıcıyı yönetir. İçindeki <strong>Selenium Manager</strong>, kurulu tarayıcıya uygun sürücüyü kendisi indirir; elle chromedriver yönetmek yok.</li>
+<li><strong>Cucumber 7:</strong> senaryoları sade İngilizce cümlelerle (Gherkin) yazmamı sağlıyor. İşin BDD kısmı bu.</li>
+<li><strong>TestNG:</strong> Cucumber'ın altındaki motor. JUnit yerine bunu tek bir sebeple seçtim: <code>@DataProvider(parallel = true)</code> sayesinde senaryo seviyesinde paralelliği üç satır kodla elde ediyorum.</li>
+<li><strong>PicoContainer:</strong> Cucumber'ın doğrudan desteklediği küçük bir dependency injection container'ı. Step sınıflarının bir senaryo içinde static alan kullanmadan veri paylaşmasını sağlıyor.</li>
+<li><strong>RestAssured:</strong> API testleri için HTTP istemcisi ve doğrulama kütüphanesi.</li>
+<li><strong>JSON Schema Validator:</strong> API yanıtının sadece durum kodunu değil, <em>yapısını</em> da kontrol ediyor.</li>
+<li><strong>Jackson + Lombok:</strong> JSON'u tipli Java nesnelerine ve geri çeviriyor; sayfalarca getter/setter yazmadan.</li>
+<li><strong>AssertJ:</strong> okunabilir doğrulamalar; tüm uyumsuzlukları bir kerede görmek istediğimde soft assertion.</li>
+<li><strong>DataFaker:</strong> gerçekçi rastgele isimler ve tarihler; her koşu taze veriyle çalışıyor.</li>
+<li><strong>Allure:</strong> adımlar, süreler, geçmiş ve eklerle zengin bir HTML rapor.</li>
+<li><strong>SLF4J + Logback:</strong> loglama; her satırda thread adı olduğu için paralel koşular okunabilir kalıyor.</li>
+<li><strong>Docker Compose:</strong> Chrome ve Firefox node'larıyla isteğe bağlı yerel bir Selenium Grid.</li>
+<li><strong>GitHub Actions:</strong> CI; rapor için de GitHub Pages.</li>
+</ul>
+<details class="acc"><summary><span>Kullanılan teknolojiler</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Araç</th>
@@ -177,19 +211,10 @@
 <td>CI/CD: PR'da smoke, gece regresyon, raporu GitHub Pages'te yayınlama</td>
 </tr>
 </tbody>
-</table></div>
-<h2 class="d-h2" data-reveal>Mimari</h2>
-<p>Framework katmanlara ayrılmış durumda. Her katmanın tek bir işi var:</p>
-<ul>
-<li><strong>Feature dosyaları (Gherkin):</strong> Test senaryoları sade İngilizce cümlelerle yazılı. Teknik olmayan biri de ne test edildiğini okuyabilir.</li>
-<li><strong>Step definition sınıfları:</strong> Her Gherkin cümlesini Java koduna bağlar. İş mantığı içermez; sayfa ve servis sınıflarını çağırır.</li>
-<li><strong>Page Object Model (UI):</strong> Her sayfa bir sınıf. Locator'lar <code>By</code> ile tanımlı; sadece explicit wait kullanılıyor, <code>Thread.sleep</code> yok.</li>
-<li><strong>Servis katmanı (API):</strong> Her endpoint grubu bir servis sınıfı (<code>AuthService</code>, <code>BookingService</code>). İstek ve yanıt modelleri Java sınıfı olarak tanımlı.</li>
-<li><strong>Altyapı:</strong> Thread'e özel tarayıcı yönetimi (<code>ThreadLocal DriverManager</code>), token önbelleği (<code>TokenManager</code>), katmanlı konfigürasyon (<code>-D</code> parametresi → ortam değişkeni → ortam dosyası → varsayılan dosya).</li>
-<li><strong>Hook'lar:</strong> UI testi başarısız olursa ekran görüntüsü ve sayfa adresi rapora otomatik eklenir. API testi başarısız olursa tüm istek ve yanıtlar eklenir (token ve şifre maskelenir).</li>
-</ul>
-<h2 class="d-h2" data-reveal>Kurulum: gerekli programlar</h2>
-<div class="table-wrap" data-reveal><table>
+</table></div></div></details>
+<h2 class="d-h2">Projeyi çalıştırmak</h2>
+<p>Maven bütün kütüphaneleri kendisi indirdiği için, proje teknoloji listesinin düşündürdüğünden daha az kurulum istiyor. Gerekli programları ve komutları aşağıdaki iki bölümde adım adım bulabilirsiniz.</p>
+<details class="acc"><summary><span>Kurulum: gerekli programlar</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Program</th>
@@ -235,9 +260,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Tarayıcı sürücüsü (chromedriver vb.) indirmeye gerek yok; Selenium Manager bunu otomatik yapıyor.</p>
-<h2 class="d-h2" data-reveal>Çalıştırma</h2>
-<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/java-bdd-hybrid-framework.git
+<p>Tarayıcı sürücüsü (chromedriver vb.) indirmeye gerek yok; Selenium Manager bunu otomatik yapıyor.</p></div></details>
+<details class="acc"><summary><span>Çalıştırma</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/java-bdd-hybrid-framework.git
 cd java-bdd-hybrid-framework
 
 mvn clean test -Dcucumber.filter.tags=&quot;@api and @smoke&quot;   # 3 API testi, tarayıcı açılmaz
@@ -249,9 +273,186 @@ mvn clean test -Dthreads=8                                # 8 paralel thread (va
 mvn allure:serve                                          # Allure raporunu tarayıcıda açar
 </code></pre></div>
 <p>Windows cmd/PowerShell'de parametreyi tırnak içine almak gerekiyor: <code>mvn clean test "-Dcucumber.filter.tags=@smoke"</code></p>
-<h2 class="d-h2" data-reveal>Test senaryoları</h2>
-<p>Her senaryonun bir ID'si var (<code>@TC-UI-001</code>, <code>@TC-API-020</code>). Bu sayede tek bir test ID ile çalıştırılabiliyor ve bir test yönetim aracıyla (Jira/Xray gibi) eşleştirilebiliyor.</p>
-<div class="table-wrap" data-reveal><table>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">mvn clean test -Dbrowser=firefox          # chrome (varsayılan) | firefox | edge
+mvn clean test -Dheadless=true            # tarayıcı penceresi açılmaz
+mvn clean test -Dthreads=1                # tek tek, izlemesi en kolay
+mvn clean test -Denv=ci                   # config-ci.properties dosyasını yükler
+mvn clean test -Dcucumber.filter.tags=&quot;@TC-UI-003&quot;   # ID'siyle tek bir test
+</code></pre></div></div></details>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/cmd.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/cmd.png" alt="Bilgisayarımdaki tam varsayılan koşu: 118 test, sıfır hata." loading="lazy"></a><figcaption>Bilgisayarımdaki tam varsayılan koşu: 118 test, sıfır hata.</figcaption></figure>
+<h2 class="d-h2">İskelet: projenin düzeni</h2>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/project-tree.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/project-tree.png" alt="Projenin yapısı. Her paketin tek bir sorumluluğu var." loading="lazy"></a><figcaption>Projenin yapısı. Her paketin tek bir sorumluluğu var.</figcaption></figure>
+<p>Projenin tamamı test kodu olduğu için her şey <code>src/test</code> altında duruyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code>src/test/java/io/github/nihattekiner/framework/
+├── runners/      TestRunner: Maven'ın başlattığı giriş noktası
+├── config/       ConfigManager: ayarları dört katmandan okur
+├── context/      UiContext, ApiContext: senaryoya özel durum
+├── hooks/        UiHooks, ApiHooks: hazırlık, temizlik, hatada kanıt
+├── support/      Küçük yardımcılar (fiyat okuma, girdi yer tutucuları)
+├── ui/
+│   ├── driver/       DriverFactory, DriverManager (thread başına bir tarayıcı)
+│   ├── pages/        Page object'ler: LoginPage, InventoryPage, CartPage...
+│   ├── components/   HeaderComponent (her sayfadaki menü ve sepet ikonu)
+│   └── steps/        UI step definition'ları
+└── api/
+    ├── client/       SpecFactory, TokenManager, istek/yanıt loglama
+    ├── services/     AuthService, BookingService, HealthService
+    ├── models/       Booking, BookingDates, AuthRequest... (tipli JSON)
+    ├── data/         BookingDataFactory (rastgele test verisi)
+    └── steps/        API step definition'ları
+
+src/test/resources/
+├── features/ui/    login, inventory, cart, checkout, session, known_bugs_ui
+├── features/api/   health, auth, booking, booking_negative, known_bugs_api
+├── schemas/        API yanıtları için JSON şemaları
+└── config/         config.properties, config-local, config-ci
+</code></pre></div>
+<p>UI ve API tarafları bilerek birbirinin aynası. Bir page object ile bir API servisi aynı işi yapıyor: sistemle <em>nasıl</em> konuştuğumuzu, <em>ne</em> istediğimizi söyleyen metotların arkasına saklıyorlar. Step definition'lar ince kalıyor ve bu metotları çağırıyor.</p>
+<p>Her pakette ayrıca, sınıfların ve metotların ne yaptığını sade bir dille anlatan bir <code>README.md</code> ve bir <code>package-info.java</code> var. Bunları daha önce hiç test framework'ü görmemiş biri için yazdım.</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/architecture.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/architecture.png" alt="Bir senaryonun katmanlar arasındaki yolculuğu." loading="lazy"></a><figcaption>Bir senaryonun katmanlar arasındaki yolculuğu.</figcaption></figure>
+<p>Tek bir senaryo şöyle akıyor:</p>
+<ol>
+<li><strong>Feature dosyası:</strong> <code>When the customer signs in as "standard_user"</code> gibi bir cümle.</li>
+<li><strong>Step definition:</strong> o cümleye bağlı bir Java metodu. Kendi başına mantık içermiyor.</li>
+<li><strong>Page object veya servis:</strong> asıl işi yapıyor; elementleri buluyor, istekleri gönderiyor.</li>
+<li><strong>Driver veya HTTP istemcisi:</strong> Selenium tarayıcıyla, RestAssured API ile konuşuyor.</li>
+<li><strong>Hook'lar</strong> her şeyi sarıyor: önce tarayıcıyı açıyor, sonra kanıtı ekleyip tarayıcıyı kapatıyor.</li>
+</ol>
+<h2 class="d-h2">Projeyi baştan sona anlatayım</h2>
+<h3 class="a-h3">1. Giriş noktası: varsayılan olarak paralel</h3>
+<p>Maven'ın Surefire eklentisi tek bir sınıfı başlatıyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public class TestRunner extends AbstractTestNGCucumberTests {
+
+    @Override
+    @DataProvider(parallel = true)
+    public Object[][] scenarios() {
+        return super.scenarios();
+    }
+}
+</code></pre></div>
+<p>Cucumber her senaryoyu TestNG'ye bir veri satırı olarak veriyor; <code>parallel = true</code> de TestNG'ye bu satırları bir thread havuzunda koşmasını söylüyor. Havuzun boyutu <code>-Dthreads</code> parametresinden geliyor, varsayılanı 4. Sınıfın üzerindeki <code>@CucumberOptions</code> anotasyonu (yukarıda göstermedim) feature dosyalarının yolunu, glue paketini, rapor eklentilerini ve varsayılan bir etiket filtresini belirliyor: <code>not @known-bug</code>.</p>
+<h3 class="a-h3">2. Dört katmanlı konfigürasyon</h3>
+<p>Bir test suite'i dizüstü bilgisayardan CI'a taşındığında ilk kırılan şey, koda gömülmüş URL'ler ve zaman aşımı değerleri olur. <code>ConfigManager</code> bir anahtarı bu sırayla arıyor ve bulduğu ilk değeri kullanıyor:</p>
+<ol>
+<li>JVM parametresi: <code>-Dbrowser=firefox</code></li>
+<li>Ortam değişkeni: <code>BROWSER=firefox</code></li>
+<li>Ortam dosyası: <code>-Denv=ci</code> verildiğinde <code>config-ci.properties</code></li>
+<li><code>config.properties</code> içindeki varsayılanlar</li>
+</ol>
+<p>Böylece aynı kod benim bilgisayarımda pencereli, CI'da headless çalışıyor; tek fark bir parametre.</p>
+<h3 class="a-h3">3. Thread başına bir tarayıcı</h3>
+<p>İki senaryo aynı tarayıcıyı paylaşırsa paralel UI testleri tuhaf şekillerde patlar. Çözüm <code>ThreadLocal</code>: her thread kendi <code>WebDriver</code>'ını alıyor ve başka hiçbir şey ona erişemiyor.</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">private static final ThreadLocal&lt;WebDriver&gt; DRIVER = new ThreadLocal&lt;&gt;();
+
+public static void quitDriver() {
+    WebDriver driver = DRIVER.get();
+    if (driver == null) return;
+    try {
+        driver.quit();
+    } finally {
+        DRIVER.remove();   // TestNG reuses threads, so always clean up
+    }
+}
+</code></pre></div>
+<p><code>finally</code> içindeki <code>remove()</code> kolayca unutulur. TestNG havuzdaki thread'leri yeniden kullanıyor; bu satır olmasa o thread'deki bir sonraki senaryo ölü bir tarayıcı bulurdu.</p>
+<p><code>DriverFactory</code> Chrome, Firefox ya da Edge'i mantıklı ayarlarla oluşturuyor: pencere boyutu config'den geliyor, istenirse headless açılıyor, Chrome'un şifre sızıntısı uyarısı kapatılıyor (girişten sonra sayfanın üstünü kapatıyor), <code>-Dremote=true</code> verilince de Grid'e bağlanan bir <code>RemoteWebDriver</code> oluşturuluyor.</p>
+<h3 class="a-h3">4. Sleep kullanmayan page object'ler</h3>
+<p>Her sayfa, Selenium'u birkaç güvenli metotla saran <code>BasePage</code> sınıfından türüyor. Projenin hiçbir yerinde <code>Thread.sleep</code> ve <code>PageFactory</code> yok; locator'lar düz <code>By</code> sabitleri ve her etkileşim kendi elementini bekliyor.</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public class LoginPage extends BasePage {
+
+    private static final By USERNAME     = By.id(&quot;user-name&quot;);
+    private static final By PASSWORD     = By.id(&quot;password&quot;);
+    private static final By LOGIN_BUTTON = By.id(&quot;login-button&quot;);
+
+    public void signIn(String username, String password) {
+        type(USERNAME, username);
+        type(PASSWORD, password);
+        click(LOGIN_BUTTON);
+    }
+}
+</code></pre></div>
+<p><code>BasePage</code> içindeki <code>click</code> metodu tıklamayı bekleme süresi içinde tekrar deniyor. Bu da Swag Labs'teki kayan burger menü gibi kısa süreli katmanları sabit bir bekleme koymadan atlatıyor.</p>
+<p>Sepet ikonu ve yan menü gibi her sayfada görünen parçalar, her page object'e kopyalanmak yerine bir <code>HeaderComponent</code> sınıfında duruyor.</p>
+<h3 class="a-h3">5. PicoContainer ile veri paylaşımı</h3>
+<p>Bir senaryo çoğu zaman birden fazla step sınıfına yayılır: <code>LoginSteps</code> ile giriş yapılır, <code>InventorySteps</code> ile ürün eklenir, <code>CartCheckoutSteps</code> ile ödeme yapılır. Hepsi aynı page object'lere ve aynı veriye ihtiyaç duyar. Static alanlar paralel koşuda bozulur; bu yüzden her step sınıfı constructor'ında bir context nesnesi istiyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public class LoginSteps {
+
+    private final UiContext ui;
+
+    public LoginSteps(UiContext ui) {   // PicoContainer injects it
+        this.ui = ui;
+    }
+
+    @When(&quot;the customer signs in as {string}&quot;)
+    public void theCustomerSignsInAs(String username) {
+        ui.loginPage().signIn(username, ConfigManager.uiPassword());
+    }
+}
+</code></pre></div>
+<p>PicoContainer her senaryo için bir <code>UiContext</code> oluşturuyor ve o senaryodaki bütün step sınıflarına aynı nesneyi veriyor. <code>UiContext</code> page object'leri ihtiyaç anında oluşturuyor; böylece bir senaryo sadece kullandığı sayfaları yaratıyor. API tarafında <code>ApiContext</code> aynı işi yapıyor: son yanıt, mevcut rezervasyon ID'si ve geri okumayı beklediğimiz rezervasyon.</p>
+<h3 class="a-h3">6. Kanıt toplayan hook'lar</h3>
+<p>Ekran görüntüsü olmayan başarısız bir UI testi, birinin ne olduğunu görmek için testi tekrar çalıştırması demek. UI hook'u kanıtı otomatik ekliyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">@After(&quot;@ui&quot;)
+public void captureEvidenceAndQuit(Scenario scenario) {
+    try {
+        if (scenario.isFailed() &amp;&amp; DriverManager.hasDriver()) {
+            WebDriver driver = DriverManager.getDriver();
+            scenario.attach(((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES),
+                    &quot;image/png&quot;, &quot;Screenshot on failure&quot;);
+            scenario.attach(driver.getCurrentUrl(), &quot;text/plain&quot;, &quot;URL on failure&quot;);
+        }
+    } finally {
+        DriverManager.quitDriver();
+    }
+}
+</code></pre></div>
+<p>Tarayıcı <code>finally</code> içinde kapanıyor; ekran görüntüsü alınamasa bile arkada açık tarayıcı kalmıyor. API tarafında bir filtre her isteği ve yanıtı kaydediyor. Bir API senaryosu başarısız olursa hook bütün alışverişi rapora ekliyor; token ve şifreler maskeleniyor.</p>
+<h3 class="a-h3">7. API katmanı</h3>
+<p>API testleri de aynı katmanları izliyor. <code>SpecFactory</code> ortak isteği hazırlıyor: base URL, JSON content type, zaman aşımları ve loglama filtresi. Servisler her endpoint için bir metot sunuyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public Response create(Object body) {
+    return given().spec(SpecFactory.request()).body(body).post(BOOKINGS);
+}
+
+public CreatedBooking createValid(Booking booking) {
+    return create(booking).then()
+            .spec(SpecFactory.okJson())     // 200, JSON, under the time budget
+            .extract().as(CreatedBooking.class);
+}
+</code></pre></div>
+<p>İki metot olması bilinçli. <code>create</code> ham yanıtı döndürüyor, çünkü test o yanıtın <em>kendisiyle</em> ilgili olabilir; örneğin 400 bekleyen bir negatif test. <code>createValid</code> ise hazırlık için: bir testin sadece bir rezervasyonun var olmasına ihtiyacı varsa, API yanlış davrandığında hemen başarısız oluyor.</p>
+<p><code>TokenManager</code> auth token'ını bir kez alıp ayarlanabilir bir süre boyunca önbellekte tutuyor ve <code>synchronized</code> olduğu için dört paralel thread dört ayrı token istemiyor. İstek ve yanıt gövdeleri Lombok ile oluşturulan Java modelleri (<code>Booking</code>, <code>BookingDates</code>). Önemli yanıtların her biri ayrıca <code>src/test/resources/schemas</code> içindeki bir JSON şemasına göre kontrol ediliyor.</p>
+<p>Herkese açık restful-booker sunucusu paylaşımlı ve belli aralıklarla sıfırlanıyor; bu yüzden <strong>her senaryo ihtiyaç duyduğu rezervasyonu kendisi oluşturuyor.</strong> Hiçbir test, başka bir testin bıraktığı veriye bağlı değil.</p>
+<h3 class="a-h3">8. Gerçekten hata bulan test senaryoları yazmak</h3>
+<p>Giriş feature'ından bir parça. Tek bir Scenario Outline, on yedi farklı kötü girdiyi kapsıyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-gherkin">@regression @TC-UI-003
+Scenario Outline: Sign-in is rejected for &lt;case&gt;
+  When the customer signs in with username &quot;&lt;username&gt;&quot; and password &quot;&lt;password&gt;&quot;
+  Then the login error &quot;&lt;error&gt;&quot; is shown
+  And the login page is displayed
+
+  Examples: Missing input
+    | case           | username      | password     | error                              |
+    | empty username |               | secret_sauce | Epic sadface: Username is required |
+    | empty password | standard_user |              | Epic sadface: Password is required |
+
+  Examples: Hostile and unusual input
+    | case                   | username                  | password     | error |
+    | SQL injection          | ' OR '1'='1               | ' OR '1'='1  | ...   |
+    | script tag             | &lt;script&gt;alert(1)&lt;/script&gt; | secret_sauce | ...   |
+    | 300-character username | [ax300]                   | secret_sauce | ...   |
+</code></pre></div>
+<p>Outline'ın tamamında ayrıca yanlış kullanıcı bilgileri, tek karakterlik şifre, büyük harfli varyantlar, baştaki ve sondaki boşluklar ve Türkçe karakterli bir kullanıcı adı da var.</p>
+<p>İki küçük detay tabloları okunabilir kıldı. Gherkin tablosunda sondaki boşluk görünmez; bu yüzden <code>[space]</code> ifadesini boşluğa, <code>[ax300]</code> ifadesini de 300 tane "a" harfine çeviren küçük bir <code>TestText</code> yardımcısı yazdım. Tablolar tam olarak neyin yazıldığını gösteriyor.</p>
+<p>Gerisini <strong>etiketler</strong> düzenliyor:</p>
+<ul>
+<li><code>@smoke</code>: en önemli altı kontrol, her pull request'te koşuyor</li>
+<li><code>@regression</code>: tam fonksiyonel set</li>
+<li><code>@ui</code> ve <code>@api</code>: katman</li>
+<li><code>@known-bug</code>: belgelenmiş bir hatayı tekrar üreten senaryolar</li>
+<li><code>@TC-UI-001</code>, <code>@TC-API-020</code>: her test için benzersiz bir ID; Jira/Xray ile eşleştirmeye hazır</li>
+</ul>
+<details class="acc"><summary><span>Test senaryoları</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><p>Her senaryonun bir ID'si var (<code>@TC-UI-001</code>, <code>@TC-API-020</code>). Bu sayede tek bir test ID ile çalıştırılabiliyor ve bir test yönetim aracıyla (Jira/Xray gibi) eşleştirilebiliyor.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Alan</th>
@@ -335,35 +536,50 @@ mvn allure:serve                                          # Allure raporunu tara
 </tr>
 </tbody>
 </table></div>
-<p><strong>Etiketler:</strong> <code>@smoke</code> (en kritik 6 test), <code>@regression</code> (tam fonksiyonel set), <code>@ui</code>, <code>@api</code>, <code>@known-bug</code> (bilinen hatalar; varsayılan koşudan hariç tutuluyor ama tek komutla çalıştırılabiliyor).</p>
-<h2 class="d-h2" data-reveal>Sonuçlar</h2>
-<p><strong>Yerel doğrulama (Windows 10, Chrome):</strong></p>
-<div class="table-wrap" data-reveal><table>
-<thead>
-<tr>
-<th>Koşu</th>
-<th>Sonuç</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>API testleri</td>
-<td>45 / 45 geçti</td>
-</tr>
-<tr>
-<td>UI testleri</td>
-<td>73 / 73 geçti</td>
-</tr>
-<tr>
-<td>Bilinen hata senaryoları (<code>@known-bug</code>)</td>
-<td>20 / 20 başarısız oldu; hepsi belgelenen sebepten</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>CI (GitHub Actions):</strong> Chrome işi yaklaşık 100 sn, Firefox işi yaklaşık 245 sn, rapor yayınlama yaklaşık 50 sn. Toplamda 5 dakika civarında tüm testler iki tarayıcıda koşup Allure raporu GitHub Pages'e geçmişiyle birlikte yayınlanıyor.</p>
-<h2 class="d-h2" data-reveal>Bulunan hatalar (19)</h2>
-<p>Her hata için ayrıntılı bir rapor var: adımlar, beklenen ve gerçekleşen sonuç, önem derecesi (severity), öncelik (priority) ve kanıt. Raporlar repodaki <code>docs/BUG_REPORTS.md</code> dosyasında.</p>
-<div class="table-wrap" data-reveal><table>
+<p><strong>Etiketler:</strong> <code>@smoke</code> (en kritik 6 test), <code>@regression</code> (tam fonksiyonel set), <code>@ui</code>, <code>@api</code>, <code>@known-bug</code> (bilinen hatalar; varsayılan koşudan hariç tutuluyor ama tek komutla çalıştırılabiliyor).</p></div></details>
+<h2 class="d-h2">Framework'ümün içindeki hata: Türkçe I</h2>
+<p>Baştaki hikayeye dönelim.</p>
+<p>Türkçe dil ayarlı Windows bilgisayarımda 4xx durum kodu bekleyen her senaryo, doğrulamaya gelmeden <code>HttpResponseException</code> ile çöküyordu. 2xx bekleyen senaryolar ise geçiyordu; bu da durumu daha da kafa karıştırıcı yapıyordu.</p>
+<p><strong>İlk tahminim yanlıştı.</strong> Aynı dönemde API'den gelen bir 418 hatasıyla uğraşıyordum (aşağıda anlatacağım), bu yüzden yine <code>Accept</code> başlığından şüphelendim. Değiştirdim. Hiçbir şey değişmedi.</p>
+<p>Tahmin etmeyi bırakıp kütüphaneyi okudum. Yerel Maven deposundaki RestAssured sınıflarını decompile ettim ve durum kodu hata anlamına geldiğinde bir yanıtın izlediği yolu takip ettim. Yanıtı işleyecek handler bir durum adına bakılarak seçiliyor ve o ad şuradan geliyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public String toString() {
+    return name().toLowerCase();   // no Locale argument
+}
+</code></pre></div>
+<p><code>Locale</code> verilmeden çağrılan <code>toLowerCase()</code>, makinenin varsayılan dil ayarını kullanır. Türkçede büyük <strong>I</strong> harfi "i" değil, noktasız <strong>ı</strong> olur. Böylece <code>FAILURE</code> sabiti <code>"faılure"</code> haline geliyordu. "failure" araması boşa düşüyor, RestAssured varsayılan handler'ına dönüyor ve o handler da her hata kodunda exception fırlatıyordu.</p>
+<p>Çözüm, Surefire ayarlarında tek bir satır. Makinenin ayarı ne olursa olsun test JVM'ini İngilizce dil ayarına sabitliyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-xml">&lt;argLine&gt;-Duser.language=en -Duser.country=US&lt;/argLine&gt;
+</code></pre></div>
+<p>Bunu <code>docs/DECISIONS.md</code> dosyasına ADR-014 numaralı karar olarak yazdım; o satırı gören bir sonraki kişi neden orada olduğunu bilsin diye.</p>
+<p><strong>Buradan çıkardığım ders: suite'inizi en az bir kez İngilizce olmayan bir dil ayarında çalıştırın.</strong> Türkçe bu konuda klasik tuzaktır ama tek değildir. CI makineniz ile kullanıcılarınızın makineleri aynı makine değil.</p>
+<h2 class="d-h2">İki küçük sürpriz daha</h2>
+<p><strong>418 I'm a Teapot.</strong> Rezervasyon oluşturmak sürekli HTTP 418 döndürüyordu. RestAssured'ın <code>ContentType.JSON</code> ayarı dört medya tipini listeleyen bir <code>Accept</code> başlığı gönderiyor; restful-booker ise tam olarak <code>application/json</code> dışındaki her şeyi reddediyor. Çözüm, <code>SpecFactory</code> içine nedenini açıklayan bir yorumla eklenen tek bir <code>setAccept("application/json")</code> oldu.</p>
+<p><strong>Belge ile gerçeklik.</strong> Rezervasyon listesi check-out tarihine göre filtrelenebiliyor. Testim o tarihte <em>veya sonrasında</em> çıkış yapan rezervasyonları bekliyordu ve başarısız oldu. Gerçek davranışı ölçünce API'nin o tarihte <em>veya öncesinde</em> çıkış yapanları döndürdüğünü gördüm. Testi ölçülen davranışa göre değiştirdim ve farkı not ettim. Belge ile sistem birbirini tutmadığında test uzmanının işi bunu saklamak değil, kayda geçirmektir.</p>
+<h2 class="d-h2">19 hata ve neden onları suite'te tuttum</h2>
+<p>Bilinen bir hata yüzünden başarısız olan bir testi silmek ya da atlamak cazip gelir. Ben tersini yaptım: her hatanın <code>@known-bug</code> etiketli bir senaryosu var. Bu senaryolar varsayılan koşudan hariç tutuluyor, böylece pipeline yeşil kalıyor; ama tek bir komutla hepsi geri geliyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">mvn clean test -Dcucumber.filter.tags=&quot;@known-bug&quot;
+</code></pre></div>
+<p>Son kontrol ettiğimde 20 çalıştırmanın 20'si de, her biri belgelenen sebepten başarısız oldu. Bir geliştirici bu hatalardan birini düzelttiğinde o senaryo geçmeye başlar; bu da etiketi kaldırma işaretidir.</p>
+<p>Suite'in bulduklarından bazıları:</p>
+<ul>
+<li><strong>problem_user</strong> her üründe aynı resmi görüyor, sıralama hiçbir şey yapmıyor ve Last Name alanı yazılanı tutmuyor; bu yüzden ödeme asla tamamlanamıyor.</li>
+<li><strong>error_user</strong> siparişi bitiremiyor ve sıralama "Sorting is broken!" uyarısı veriyor.</li>
+<li><strong>visual_user</strong> katalogda yanlış fiyatlar görüyor.</li>
+<li><strong>performance_glitch_user</strong> 2,5 saniyelik hedefe karşı girişte 5 saniyeden fazla bekliyor.</li>
+<li>Ödeme <strong>boş bir sepetle</strong> başlatılabiliyor ve sadece boşluklardan oluşan bir ad kabul ediliyor.</li>
+<li>API, <strong>hatalı kullanıcı bilgilerine 200 OK</strong> ("Bad credentials" gövdesiyle), <strong>silme işlemine 201 Created</strong>, olmayan bir rezervasyon için <strong>404 yerine 405</strong> ve zorunlu bir alan eksik olduğunda <strong>500</strong> dönüyor.</li>
+<li><strong>Çıkışı girişten önce</strong> olan, <strong>negatif fiyatlı</strong> ve <strong>takvimde olmayan tarihli</strong> rezervasyonları kaydediyor.</li>
+</ul>
+<p>Her birinin <code>docs/BUG_REPORTS.md</code> içinde tam bir raporu var: tekrar üretme adımları, beklenen ve gerçekleşen sonuç, severity, priority ve kanıt. Raporda bilinen bir hata senaryosu şöyle görünüyor:</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/allure-failed-scenario.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/allure-failed-scenario.png" alt="Allure&#x27;da BUG-UI-001: doğrulama mesajı tekrarlanan resmi listeliyor, hook&#x27;un aldığı ekran görüntüsü de hatayı gösteriyor." loading="lazy"></a><figcaption>Allure&#x27;da BUG-UI-001: doğrulama mesajı tekrarlanan resmi listeliyor, hook&#x27;un aldığı ekran görüntüsü de hatayı gösteriyor.</figcaption></figure>
+<p>Biri de şöyle yazılmış. Senaryo doğru davranışı tarif ediyor; bu yüzden hata var olduğu sürece başarısız oluyor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-gherkin">@BUG-API-005
+Scenario: Creating a booking without a first name answers 400 Bad Request
+  When the client creates a booking without the &quot;firstname&quot; field
+  Then the response status is 400
+</code></pre></div>
+<details class="acc"><summary><span>Bulunan hatalar (19)</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><p>Her hata için ayrıntılı bir rapor var: adımlar, beklenen ve gerçekleşen sonuç, önem derecesi (severity), öncelik (priority) ve kanıt. Raporlar repodaki <code>docs/BUG_REPORTS.md</code> dosyasında.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -468,17 +684,20 @@ mvn allure:serve                                          # Allure raporunu tara
 <td><span class="sev sev-major">Major</span></td>
 </tr>
 </tbody>
-</table></div>
-<h2 class="d-h2" data-reveal>Geliştirirken çözdüğüm sorunlar</h2>
+</table></div></div></details>
+<h2 class="d-h2">CI/CD: her değişiklik, iki tarayıcı, tek rapor</h2>
+<p>GitHub Actions iş akışında iki iş var.</p>
+<p><strong>Test işi</strong> bir matris çalıştırıyor: Chrome hem UI hem API senaryolarını, Firefox ise UI senaryolarını koşuyor (API'yi iki kez çalıştırmak bir şey katmazdı). Neyin çalışacağı tetikleyiciye bağlı:</p>
 <ul>
-<li><strong>Türkçe "ı" hatası:</strong> Türkçe dil ayarlı bir bilgisayarda tüm 4xx yanıtlar beklenmedik bir exception'a dönüşüyordu. RestAssured kütüphanesinin içine inince sebebi buldum: <code>"FAILURE".toLowerCase()</code> Türkçe ayarda <code>"faılure"</code> oluyor ve kütüphanenin içindeki eşleştirme bozuluyordu. Testleri <code>en_US</code> locale ile çalıştırarak çözdüm ve kararı <code>DECISIONS.md</code>'ye yazdım.</li>
-<li><strong>418 I'm a Teapot:</strong> API, <code>Accept</code> başlığında birden fazla değer görünce 418 dönüyordu. İsteklerde <code>Accept: application/json</code> başlığını tek değer olarak sabitledim.</li>
-<li><strong>Belgeyle davranışın farkı:</strong> Check-out filtresi belgelenenden farklı çalışıyordu (verilen tarih ve öncesini döndürüyordu). Testi belgeye göre değil, ölçülen davranışa göre düzenledim ve not düştüm.</li>
-<li><strong>Paralel çalışma:</strong> Her thread'in kendi tarayıcısı ve kendi senaryo verisi var. Bu yüzden testler birbirini etkilemeden 4–8 thread'le paralel koşabiliyor.</li>
+<li><strong>Pull request:</strong> <code>@smoke</code>, review öncesi hızlı bir kontrol</li>
+<li><strong>main'e push:</strong> <code>@regression</code></li>
+<li><strong>Her gece 02:00 UTC'de:</strong> tam regresyon; benim kodum değişmese bile test edilen sistemlerdeki değişiklikleri yakalıyor</li>
+<li><strong>Elle:</strong> istenen herhangi bir etiket ifadesi; örneğin belgelenmiş hataları yeniden kontrol etmek için <code>@known-bug</code></li>
 </ul>
-<p>Tüm mimari kararlar gerekçeleriyle <code>docs/DECISIONS.md</code> dosyasında 14 kayıt (ADR) olarak duruyor.</p>
-<h2 class="d-h2" data-reveal>CI/CD ve raporlama</h2>
-<div class="table-wrap" data-reveal><table>
+<p><strong>Rapor işi</strong> iki tarayıcının sonuçlarını indiriyor, önceki raporun geçmişini <code>gh-pages</code> branch'inden geri yüklüyor, her tarayıcı için bir Allure raporu üretiyor ve ikisini de GitHub Pages'te yayınlıyor. Geçmiş korunduğu için rapor sadece son sonucu değil, koşular boyunca trendi de gösteriyor.</p>
+<p>Aşağıdaki koşuda Chrome işi 1 dakika 15 saniye, Firefox 3 dakika 18 saniye, yayınlama 23 saniye sürdü. Dört dakikanın altında her şey koşmuş ve rapor yayında oluyor.</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/ci-run.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/ci-run.png" alt="Eksiksiz bir pipeline koşusu: Chrome, Firefox ve rapor işi 3 dakika 51 saniyede bitti." loading="lazy"></a><figcaption>Eksiksiz bir pipeline koşusu: Chrome, Firefox ve rapor işi 3 dakika 51 saniyede bitti.</figcaption></figure>
+<details class="acc"><summary><span>CI/CD tetikleyicileri</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Tetikleyici</th>
@@ -504,10 +723,51 @@ mvn allure:serve                                          # Allure raporunu tara
 </tr>
 </tbody>
 </table></div>
-<p>Allure raporunda her senaryonun adımları, süreleri, geçmiş koşularla karşılaştırma ve başarısız testlerde ekran görüntüsü ya da HTTP logu var.</p>
-<h2 class="d-h2" data-reveal>Ekran görüntüleri</h2>
-<figure class="shot" data-reveal><a href="../assets/img/projects/allure-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-overview.png" alt="Allure özeti: CI'daki son Chrome koşusunda 118 testin tamamı geçti." loading="lazy"></a><figcaption>Allure özeti: CI'daki son Chrome koşusunda 118 testin tamamı geçti.</figcaption></figure>
-<figure class="shot" data-reveal><a href="../assets/img/projects/allure-failed-scenario.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-failed-scenario.png" alt="Bilerek başarısız olan bir senaryo: BUG-UI-001. Hata mesajı tekrarlanan resmi gösteriyor; altta hook'un otomatik çektiği ekran görüntüsü var." loading="lazy"></a><figcaption>Bilerek başarısız olan bir senaryo: BUG-UI-001. Hata mesajı tekrarlanan resmi gösteriyor; altta hook'un otomatik çektiği ekran görüntüsü var.</figcaption></figure>
+<p>Allure raporunda her senaryonun adımları, süreleri, geçmiş koşularla karşılaştırma ve başarısız testlerde ekran görüntüsü ya da HTTP logu var.</p></div></details>
+<details class="acc"><summary><span>Sonuçlar</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><p><strong>Yerel doğrulama (Windows 10, Chrome):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Koşu</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API testleri</td>
+<td>45 / 45 geçti</td>
+</tr>
+<tr>
+<td>UI testleri</td>
+<td>73 / 73 geçti</td>
+</tr>
+<tr>
+<td>Bilinen hata senaryoları (<code>@known-bug</code>)</td>
+<td>20 / 20 başarısız oldu; hepsi belgelenen sebepten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CI (GitHub Actions):</strong> Son koşuda Chrome işi 1 dk 15 sn, Firefox işi 3 dk 18 sn, rapor yayınlama 23 sn sürdü. Dört dakikanın altında tüm testler iki tarayıcıda koşup Allure raporu GitHub Pages'e geçmişiyle birlikte yayınlanıyor.</p></div></details>
+<h2 class="d-h2">Yazıya dökülmüş kararlar</h2>
+<p>Küçük seçimler kolayca unutulur ve altı ay sonra açıklaması zordur. Depoda 14 kısa mimari karar kaydının (ADR) bulunduğu bir <code>docs/DECISIONS.md</code> dosyası var. Her biri bağlamı, kararı ve sonuçlarını anlatıyor. Birkaçı:</p>
+<ul>
+<li>Runner olarak neden JUnit değil TestNG (tek bir DataProvider ile paralel senaryolar)</li>
+<li>Neden <code>PageFactory</code> yerine düz <code>By</code> locator'lar</li>
+<li>Neden sadece explicit wait ve neden implicit wait sıfır</li>
+<li>Neden her API senaryosu kendi verisini oluşturuyor</li>
+<li>Neden bilinen hatalar bir etiketle suite'te kalıyor</li>
+<li>Neden test JVM'inin dil ayarı sabitlendi (yukarıdaki hikaye)</li>
+</ul>
+<h2 class="d-h2">Sırada ne eklerdim</h2>
+<ul>
+<li>visual_user türündeki hatalar için <strong>görsel regresyon</strong>; piksel karşılaştırması bu tür hataları doğrulamalardan daha doğal yakalıyor.</li>
+<li>API için <strong>contract testleri</strong> (örneğin Pact); kırıcı bir değişiklik sağlayıcı tarafında yakalansın.</li>
+<li>Aynı konfigürasyonu, hook'ları ve raporlamayı kullanan Appium ile bir <strong>mobil katman</strong>.</li>
+<li><strong>Yapay zeka destekli test tasarımı:</strong> kullanıcı hikayelerinden aday senaryolar üretip suite'e girmeden önce bir insanın gözden geçirmesi. Bir sonraki projem bu.</li>
+</ul>
+<h2 class="d-h2">Toparlarken</h2>
+<p>Bu projenin bana öğrettiği en faydalı şey bir Selenium hilesi değildi. Bir framework güveni sıkıcı şeylerle kazanır: thread başına bir tarayıcı, sleep yok, her hatada kanıt, yazıya dökülmüş kararlar ve atlanmak yerine görünür kalan bilinen hatalar. Ve bazen aradığınız hata kendi kurulumunuzda, doğru dil ayarını bekliyordur.</p>
+<p>Projeyi indirip bilgisayarınızda bir şey bozulursa, özellikle benim denemediğim bir dil ayarında veya tarayıcıda, lütfen bir issue açın. Bilmek isterim.</p></article>
         </div>
       </section>
       <section class="d-next">
@@ -533,19 +793,35 @@ mvn allure:serve                                          # Allure raporunu tara
           <h1 class="d-title">Java BDD Hybrid Framework</h1>
           <p class="d-sub">UI and API tests in one framework: Selenium, Cucumber, RestAssured and Java 21.</p>
           <p class="d-intro">This is an open-source portfolio project that shows how I build a test automation framework a real team could use. It tests the UI of a demo e-commerce site and a demo hotel-booking API with the same structure. The suite does more than report pass or fail: it documents 19 defects and backs each one with a scenario that reproduces it.</p>
-          <div class="hero-cta"><a href="https://github.com/nihattekiner/java-bdd-hybrid-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a><a href="https://nihattekiner.github.io/java-bdd-hybrid-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Live test report <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          <div class="hero-cta"><a href="https://github.com/nihattekiner/java-bdd-hybrid-framework" class="btn btn-primary" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View on GitHub</a><a href="https://nihattekiner.github.io/java-bdd-hybrid-framework/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-column"></i> Live test report <i class="fas fa-arrow-up-right-from-square"></i></a><a href="https://kazimnihattekiner.medium.com/i-built-a-java-bdd-framework-that-found-19-bugs-and-one-of-them-was-hiding-in-my-locale-a9f368f652da" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><i class="fab fa-medium"></i> Read on Medium</a></div>
           <div class="tags"><span>Java 21</span><span>Maven</span><span>Selenium 4</span><span>Cucumber</span><span>TestNG</span><span>RestAssured</span><span>AssertJ</span><span>Allure</span><span>Docker</span><span>GitHub Actions</span></div>
         </div>
       </section>
       <section class="d-metrics">
-        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">79</span><span class="metric-label">test scenarios (Gherkin)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">138</span><span class="metric-label">test executions (including Scenario Outline rows)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">118</span><span class="metric-label">tests in the default run, all passing</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">19</span><span class="metric-label">documented defects (10 UI, 9 API)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">2</span><span class="metric-label">browsers in parallel on CI: Chrome and Firefox</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">~5 min</span><span class="metric-label">full run on GitHub Actions, report included</span></div></div></div>
+        <div class="wrap"><div class="metrics"><div class="metric" data-reveal style="--d:0"><span class="metric-num">79</span><span class="metric-label">test scenarios (Gherkin)</span></div><div class="metric" data-reveal style="--d:1"><span class="metric-num">138</span><span class="metric-label">test executions (including Scenario Outline rows)</span></div><div class="metric" data-reveal style="--d:2"><span class="metric-num">118</span><span class="metric-label">tests in the default run, all passing</span></div><div class="metric" data-reveal style="--d:3"><span class="metric-num">19</span><span class="metric-label">documented defects (10 UI, 9 API)</span></div><div class="metric" data-reveal style="--d:4"><span class="metric-num">2</span><span class="metric-label">browsers in parallel on CI: Chrome and Firefox</span></div><div class="metric" data-reveal style="--d:5"><span class="metric-num">&lt; 4 min</span><span class="metric-label">full run on GitHub Actions, report included</span></div></div></div>
       </section>
       <section class="d-body">
         <div class="wrap prose">
 <h2 class="d-h2" data-reveal>Why this project exists</h2>
-<p>In my previous roles I built BDD hybrid frameworks for enterprise web applications with Java, Selenium, Cucumber and RestAssured, and ran the tests in Azure DevOps pipelines. That code belongs to the companies and cannot be shared; this repository rebuilds the same architecture in the open.</p>
-<h2 class="d-h2" data-reveal>What it tests</h2>
-<div class="table-wrap" data-reveal><table>
+<p>In my previous roles I built BDD hybrid frameworks for enterprise web applications with Java, Selenium, Cucumber and RestAssured, and ran the tests in Azure DevOps pipelines. That code belongs to the companies and cannot be shared; this repository rebuilds the same architecture in the open.</p><article class="article"><p class="article-note"><i class="fab fa-medium"></i> This article was first published on Medium: <a href="https://kazimnihattekiner.medium.com/i-built-a-java-bdd-framework-that-found-19-bugs-and-one-of-them-was-hiding-in-my-locale-a9f368f652da" target="_blank" rel="noopener noreferrer">I Built a Java BDD Framework That Found 19 Bugs and One of Them Was Hiding in My Locale</a></p><p>On my laptop, every API test that expected a 4xx response was failing. Not with the wrong status code, either: each one threw an <code>HttpResponseException</code> before my assertion even got a turn. The requests looked right, and the API answered exactly as documented. The cause turned out to be a single letter of the Turkish alphabet.</p>
+<p>I'll get to that story. First, what I built and why.</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/allure-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/allure-overview.png" alt="Allure summary of the latest CI run: 118 tests, all passed." loading="lazy"></a><figcaption>Allure summary of the latest CI run: 118 tests, all passed.</figcaption></figure>
+<h2 class="d-h2">What is this project?</h2>
+<p><strong>java-bdd-hybrid-framework</strong> is an open-source test automation framework I built as a portfolio project. "Hybrid" means it tests two different kinds of system with one codebase, one runner and one report:</p>
+<ul>
+<li><strong>A web UI:</strong> <a href="https://www.saucedemo.com" target="_blank" rel="noopener noreferrer">Swag Labs (saucedemo.com)</a>. A demo e-commerce site with sign-in, a product catalogue, a cart and a checkout flow.</li>
+<li><strong>A REST API:</strong> <a href="https://restful-booker.herokuapp.com/apidoc/index.html" target="_blank" rel="noopener noreferrer">restful-booker</a>. A demo hotel-booking API with token authentication and full CRUD for bookings.</li>
+</ul>
+<p>Both systems are built for people practising testing, and both ship with deliberate defects. That makes them good targets: a framework that only ever reports green doesn't prove much. I wanted one that finds the defects, documents them properly and keeps them reproducible.</p>
+<p>My goal wasn't "make the tests pass". It was to build something a real team could take over on a Monday morning:</p>
+<ul>
+<li>Scenarios a product owner can read without opening Java.</li>
+<li>Tests that run in parallel without affecting each other.</li>
+<li>Evidence attached to every failure automatically, so nobody has to rerun a test to see what happened.</li>
+<li>A pipeline that runs on every change and publishes a report anyone can open.</li>
+<li>Every architecture decision written down with its reason.</li>
+</ul>
+<details class="acc"><summary><span>What it tests</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Target</th>
@@ -566,9 +842,27 @@ mvn allure:serve                                          # Allure raporunu tara
 </tr>
 </tbody>
 </table></div>
-<p>Both targets ship with deliberate defects. Finding them and writing proper bug reports is part of the framework's job.</p>
-<h2 class="d-h2" data-reveal>Tech stack</h2>
-<div class="table-wrap" data-reveal><table>
+<p>Both targets ship with deliberate defects. Finding them and writing proper bug reports is part of the framework's job.</p></div></details>
+<h2 class="d-h2">The tech choices, and why each one is there</h2>
+<p>I tried to pick every tool for a reason, not because it shows up in job ads.</p>
+<ul>
+<li><strong>Java 21:</strong> a current LTS release. Modern features such as text blocks, <code>formatted()</code> and records keep the code short.</li>
+<li><strong>Maven:</strong> downloads dependencies, compiles and runs the tests. Every version lives in a single <code>pom.xml</code>.</li>
+<li><strong>Selenium WebDriver 4.46:</strong> drives a real browser. Its built-in <strong>Selenium Manager</strong> downloads the right driver for the installed browser; no more managing chromedriver by hand.</li>
+<li><strong>Cucumber 7:</strong> lets me write scenarios as plain English sentences (Gherkin). This is the BDD part.</li>
+<li><strong>TestNG:</strong> the engine underneath Cucumber. I chose it over JUnit for one reason: <code>@DataProvider(parallel = true)</code> gives me scenario-level parallelism in three lines of code.</li>
+<li><strong>PicoContainer:</strong> a small dependency injection container that Cucumber supports directly. It lets step classes share state within a scenario without static fields.</li>
+<li><strong>RestAssured:</strong> the HTTP client and assertion library for the API tests.</li>
+<li><strong>JSON Schema Validator:</strong> checks not just the status code of an API response but its <em>structure</em>.</li>
+<li><strong>Jackson + Lombok:</strong> turn JSON into typed Java objects and back, without pages of getters and setters.</li>
+<li><strong>AssertJ:</strong> readable assertions, and soft assertions when I want to see every mismatch at once.</li>
+<li><strong>DataFaker:</strong> realistic random names and dates, so every run uses fresh data.</li>
+<li><strong>Allure:</strong> a rich HTML report with steps, durations, history and attachments.</li>
+<li><strong>SLF4J + Logback:</strong> logging; every line carries the thread name, so parallel runs stay readable.</li>
+<li><strong>Docker Compose:</strong> an optional local Selenium Grid with Chrome and Firefox nodes.</li>
+<li><strong>GitHub Actions:</strong> CI, plus GitHub Pages for the report.</li>
+</ul>
+<details class="acc"><summary><span>Tech stack</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Tool</th>
@@ -653,19 +947,10 @@ mvn allure:serve                                          # Allure raporunu tara
 <td>CI/CD: smoke on PRs, nightly regression, report on GitHub Pages</td>
 </tr>
 </tbody>
-</table></div>
-<h2 class="d-h2" data-reveal>Architecture</h2>
-<p>The framework is split into layers, each with a single job:</p>
-<ul>
-<li><strong>Feature files (Gherkin):</strong> Scenarios written as plain English sentences, readable by non-technical people.</li>
-<li><strong>Step definitions:</strong> Bind each Gherkin sentence to Java code. No business logic; they call pages and services.</li>
-<li><strong>Page Object Model (UI):</strong> One class per page. <code>By</code> locators, explicit waits only, no <code>Thread.sleep</code>.</li>
-<li><strong>Service layer (API):</strong> One class per endpoint group (<code>AuthService</code>, <code>BookingService</code>). Requests and responses are typed Java models.</li>
-<li><strong>Infrastructure:</strong> Per-thread browser handling (<code>ThreadLocal DriverManager</code>), a token cache (<code>TokenManager</code>), layered configuration (<code>-D</code> property → environment variable → environment file → default file).</li>
-<li><strong>Hooks:</strong> A failed UI test attaches a screenshot and the page URL to the report automatically. A failed API test attaches every request and response, with tokens and passwords masked.</li>
-</ul>
-<h2 class="d-h2" data-reveal>Setup: what to install</h2>
-<div class="table-wrap" data-reveal><table>
+</table></div></div></details>
+<h2 class="d-h2">Running the project</h2>
+<p>Because Maven downloads every library itself, the project needs less setup than the tech list suggests. The two sections below list the software you need and the commands, step by step.</p>
+<details class="acc"><summary><span>Setup: what to install</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Tool</th>
@@ -711,9 +996,8 @@ mvn allure:serve                                          # Allure raporunu tara
 </tr>
 </tbody>
 </table></div>
-<p>No manual driver download is needed; Selenium Manager handles it.</p>
-<h2 class="d-h2" data-reveal>Running the tests</h2>
-<div class="code" data-reveal><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/java-bdd-hybrid-framework.git
+<p>No manual driver download is needed; Selenium Manager handles it.</p></div></details>
+<details class="acc"><summary><span>Running the tests</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">git clone https://github.com/nihattekiner/java-bdd-hybrid-framework.git
 cd java-bdd-hybrid-framework
 
 mvn clean test -Dcucumber.filter.tags=&quot;@api and @smoke&quot;   # 3 API tests, no browser
@@ -725,9 +1009,186 @@ mvn clean test -Dthreads=8                                # 8 parallel threads (
 mvn allure:serve                                          # opens the Allure report
 </code></pre></div>
 <p>On Windows cmd/PowerShell, quote the whole property: <code>mvn clean test "-Dcucumber.filter.tags=@smoke"</code></p>
-<h2 class="d-h2" data-reveal>Test cases</h2>
-<p>Every scenario has an ID (<code>@TC-UI-001</code>, <code>@TC-API-020</code>), so a single test can be run by its ID and mapped to a test management tool such as Jira/Xray.</p>
-<div class="table-wrap" data-reveal><table>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">mvn clean test -Dbrowser=firefox          # chrome (default) | firefox | edge
+mvn clean test -Dheadless=true            # no browser window
+mvn clean test -Dthreads=1                # one at a time, easiest to watch
+mvn clean test -Denv=ci                   # load config-ci.properties
+mvn clean test -Dcucumber.filter.tags=&quot;@TC-UI-003&quot;   # a single test case by its ID
+</code></pre></div></div></details>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/cmd.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/cmd.png" alt="The full default run on my machine: 118 tests, zero failures." loading="lazy"></a><figcaption>The full default run on my machine: 118 tests, zero failures.</figcaption></figure>
+<h2 class="d-h2">The skeleton: how the project is laid out</h2>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/project-tree.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/project-tree.png" alt="The project structure. Each package has one responsibility." loading="lazy"></a><figcaption>The project structure. Each package has one responsibility.</figcaption></figure>
+<p>The whole project is test code, so everything lives under <code>src/test</code>:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code>src/test/java/io/github/nihattekiner/framework/
+├── runners/      TestRunner: the entry point Maven starts
+├── config/       ConfigManager: reads settings from four layers
+├── context/      UiContext, ApiContext: per-scenario state
+├── hooks/        UiHooks, ApiHooks: setup, teardown, evidence on failure
+├── support/      Small helpers (price parsing, input placeholders)
+├── ui/
+│   ├── driver/       DriverFactory, DriverManager (one browser per thread)
+│   ├── pages/        Page objects: LoginPage, InventoryPage, CartPage...
+│   ├── components/   HeaderComponent (the menu and cart icon on every page)
+│   └── steps/        UI step definitions
+└── api/
+    ├── client/       SpecFactory, TokenManager, request/response logging
+    ├── services/     AuthService, BookingService, HealthService
+    ├── models/       Booking, BookingDates, AuthRequest... (typed JSON)
+    ├── data/         BookingDataFactory (random test data)
+    └── steps/        API step definitions
+
+src/test/resources/
+├── features/ui/    login, inventory, cart, checkout, session, known_bugs_ui
+├── features/api/   health, auth, booking, booking_negative, known_bugs_api
+├── schemas/        JSON schemas for API responses
+└── config/         config.properties, config-local, config-ci
+</code></pre></div>
+<p>The UI and API sides deliberately mirror each other. A page object and an API service do the same job: they hide <em>how</em> we talk to the system behind methods that say <em>what</em> we want. The step definitions stay thin and call those methods.</p>
+<p>Every package also has a <code>README.md</code> and a <code>package-info.java</code> that explain in plain language what its classes and methods do. I wrote them for someone who has never seen a test framework before.</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/architecture.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/architecture.png" alt="How a scenario travels through the layers." loading="lazy"></a><figcaption>How a scenario travels through the layers.</figcaption></figure>
+<p>A single scenario flows like this:</p>
+<ol>
+<li><strong>Feature file:</strong> a sentence such as <code>When the customer signs in as "standard_user"</code>.</li>
+<li><strong>Step definition:</strong> a Java method bound to that sentence. It holds no logic of its own.</li>
+<li><strong>Page object or service:</strong> does the real work; finds elements, sends requests.</li>
+<li><strong>Driver or HTTP client:</strong> Selenium talks to the browser, RestAssured to the API.</li>
+<li><strong>Hooks</strong> wrap everything: they open the browser first, then attach evidence and close it.</li>
+</ol>
+<h2 class="d-h2">A walk through the project</h2>
+<h3 class="a-h3">1. The entry point: parallel by default</h3>
+<p>Maven's Surefire plugin starts a single class:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public class TestRunner extends AbstractTestNGCucumberTests {
+
+    @Override
+    @DataProvider(parallel = true)
+    public Object[][] scenarios() {
+        return super.scenarios();
+    }
+}
+</code></pre></div>
+<p>Cucumber hands each scenario to TestNG as a data row, and <code>parallel = true</code> tells TestNG to run those rows on a thread pool. The pool size comes from the <code>-Dthreads</code> property, 4 by default. The <code>@CucumberOptions</code> annotation on the class (not shown above) sets the feature path, the glue package, the report plugins and a default tag filter: <code>not @known-bug</code>.</p>
+<h3 class="a-h3">2. Configuration in four layers</h3>
+<p>When a test suite moves from a laptop to CI, the first things to break are hard-coded URLs and timeouts. <code>ConfigManager</code> looks a key up in this order and uses the first value it finds:</p>
+<ol>
+<li>JVM property: <code>-Dbrowser=firefox</code></li>
+<li>Environment variable: <code>BROWSER=firefox</code></li>
+<li>Environment file: <code>config-ci.properties</code> when <code>-Denv=ci</code> is given</li>
+<li>Defaults in <code>config.properties</code></li>
+</ol>
+<p>So the same code runs with a visible window on my laptop and headless on CI; the only difference is one property.</p>
+<h3 class="a-h3">3. One browser per thread</h3>
+<p>If two scenarios share a browser, parallel UI tests fail in strange ways. The answer is <code>ThreadLocal</code>: each thread gets its own <code>WebDriver</code> and nothing else can touch it.</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">private static final ThreadLocal&lt;WebDriver&gt; DRIVER = new ThreadLocal&lt;&gt;();
+
+public static void quitDriver() {
+    WebDriver driver = DRIVER.get();
+    if (driver == null) return;
+    try {
+        driver.quit();
+    } finally {
+        DRIVER.remove();   // TestNG reuses threads, so always clean up
+    }
+}
+</code></pre></div>
+<p>The <code>remove()</code> in <code>finally</code> is easy to forget. TestNG reuses pool threads; without that line, the next scenario on the thread would find a dead browser.</p>
+<p><code>DriverFactory</code> builds Chrome, Firefox or Edge with sensible settings: the window size comes from config, headless mode is optional, Chrome's password-leak warning is switched off (it covers the top of the page after sign-in), and <code>-Dremote=true</code> creates a <code>RemoteWebDriver</code> that connects to the Grid.</p>
+<h3 class="a-h3">4. Page objects without sleeps</h3>
+<p>Every page extends <code>BasePage</code>, which wraps Selenium in a few safe methods. There is no <code>Thread.sleep</code> and no <code>PageFactory</code> anywhere in the project; locators are plain <code>By</code> constants and every interaction waits for its own element.</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public class LoginPage extends BasePage {
+
+    private static final By USERNAME     = By.id(&quot;user-name&quot;);
+    private static final By PASSWORD     = By.id(&quot;password&quot;);
+    private static final By LOGIN_BUTTON = By.id(&quot;login-button&quot;);
+
+    public void signIn(String username, String password) {
+        type(USERNAME, username);
+        type(PASSWORD, password);
+        click(LOGIN_BUTTON);
+    }
+}
+</code></pre></div>
+<p>The <code>click</code> method in <code>BasePage</code> retries the click within the wait timeout. That gets past short-lived overlays, such as Swag Labs' sliding burger menu, without a fixed wait.</p>
+<p>Parts that appear on every page, such as the cart icon and the side menu, live in a <code>HeaderComponent</code> class instead of being copied into every page object.</p>
+<h3 class="a-h3">5. Sharing state with PicoContainer</h3>
+<p>A scenario often spans several step classes: <code>LoginSteps</code> signs in, <code>InventorySteps</code> adds a product, <code>CartCheckoutSteps</code> checks out. They all need the same page objects and the same data. Static fields break under parallel runs, so every step class asks for a context object in its constructor:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public class LoginSteps {
+
+    private final UiContext ui;
+
+    public LoginSteps(UiContext ui) {   // PicoContainer injects it
+        this.ui = ui;
+    }
+
+    @When(&quot;the customer signs in as {string}&quot;)
+    public void theCustomerSignsInAs(String username) {
+        ui.loginPage().signIn(username, ConfigManager.uiPassword());
+    }
+}
+</code></pre></div>
+<p>PicoContainer creates one <code>UiContext</code> per scenario and gives the same instance to every step class in that scenario. <code>UiContext</code> creates page objects on demand, so a scenario only builds the pages it uses. On the API side <code>ApiContext</code> does the same job: the last response, the current booking ID and the booking we expect to read back.</p>
+<h3 class="a-h3">6. Hooks that collect evidence</h3>
+<p>A failed UI test without a screenshot means someone has to rerun it to see what happened. The UI hook attaches the evidence automatically:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">@After(&quot;@ui&quot;)
+public void captureEvidenceAndQuit(Scenario scenario) {
+    try {
+        if (scenario.isFailed() &amp;&amp; DriverManager.hasDriver()) {
+            WebDriver driver = DriverManager.getDriver();
+            scenario.attach(((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES),
+                    &quot;image/png&quot;, &quot;Screenshot on failure&quot;);
+            scenario.attach(driver.getCurrentUrl(), &quot;text/plain&quot;, &quot;URL on failure&quot;);
+        }
+    } finally {
+        DriverManager.quitDriver();
+    }
+}
+</code></pre></div>
+<p>The browser closes in <code>finally</code>, so no browser is left running even if the screenshot fails. On the API side a filter records every request and response. When an API scenario fails, the hook attaches the whole exchange to the report, with tokens and passwords masked.</p>
+<h3 class="a-h3">7. The API layer</h3>
+<p>The API tests follow the same layers. <code>SpecFactory</code> prepares the shared request: base URL, JSON content type, timeouts and the logging filter. Services offer one method per endpoint:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public Response create(Object body) {
+    return given().spec(SpecFactory.request()).body(body).post(BOOKINGS);
+}
+
+public CreatedBooking createValid(Booking booking) {
+    return create(booking).then()
+            .spec(SpecFactory.okJson())     // 200, JSON, under the time budget
+            .extract().as(CreatedBooking.class);
+}
+</code></pre></div>
+<p>Having two methods is deliberate. <code>create</code> returns the raw response, because a test may care about the response <em>itself</em>; for example, a negative test that expects 400. <code>createValid</code> is for setup: when a test only needs a booking to exist, it fails right away if the API misbehaves.</p>
+<p><code>TokenManager</code> fetches the auth token once, caches it for a configurable time, and is <code>synchronized</code>, so four parallel threads don't request four separate tokens. Request and response bodies are Java models built with Lombok (<code>Booking</code>, <code>BookingDates</code>). Every important response is also checked against a JSON schema in <code>src/test/resources/schemas</code>.</p>
+<p>The public restful-booker server is shared and resets at intervals, so <strong>every scenario creates the booking it needs itself.</strong> No test depends on data another test left behind.</p>
+<h3 class="a-h3">8. Writing test scenarios that actually find bugs</h3>
+<p>Here is a slice of the login feature. A single Scenario Outline covers seventeen different bad inputs:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-gherkin">@regression @TC-UI-003
+Scenario Outline: Sign-in is rejected for &lt;case&gt;
+  When the customer signs in with username &quot;&lt;username&gt;&quot; and password &quot;&lt;password&gt;&quot;
+  Then the login error &quot;&lt;error&gt;&quot; is shown
+  And the login page is displayed
+
+  Examples: Missing input
+    | case           | username      | password     | error                              |
+    | empty username |               | secret_sauce | Epic sadface: Username is required |
+    | empty password | standard_user |              | Epic sadface: Password is required |
+
+  Examples: Hostile and unusual input
+    | case                   | username                  | password     | error |
+    | SQL injection          | ' OR '1'='1               | ' OR '1'='1  | ...   |
+    | script tag             | &lt;script&gt;alert(1)&lt;/script&gt; | secret_sauce | ...   |
+    | 300-character username | [ax300]                   | secret_sauce | ...   |
+</code></pre></div>
+<p>The full outline also covers wrong credentials, a one-character password, upper-case variants, leading and trailing spaces, and a username with Turkish characters.</p>
+<p>Two small details kept the tables readable. Trailing spaces are invisible in a Gherkin table, so I wrote a small <code>TestText</code> helper that turns <code>[space]</code> into a space and <code>[ax300]</code> into 300 letter "a"s. The tables show exactly what gets typed.</p>
+<p><strong>Tags</strong> organise the rest:</p>
+<ul>
+<li><code>@smoke</code>: the six most important checks, run on every pull request</li>
+<li><code>@regression</code>: the full functional set</li>
+<li><code>@ui</code> and <code>@api</code>: the layer</li>
+<li><code>@known-bug</code>: scenarios that reproduce a documented defect</li>
+<li><code>@TC-UI-001</code>, <code>@TC-API-020</code>: a unique ID for every test, ready to map to Jira/Xray</li>
+</ul>
+<details class="acc"><summary><span>Test cases</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><p>Every scenario has an ID (<code>@TC-UI-001</code>, <code>@TC-API-020</code>), so a single test can be run by its ID and mapped to a test management tool such as Jira/Xray.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Area</th>
@@ -811,35 +1272,50 @@ mvn allure:serve                                          # opens the Allure rep
 </tr>
 </tbody>
 </table></div>
-<p><strong>Tags:</strong> <code>@smoke</code> (6 most critical tests), <code>@regression</code> (full functional suite), <code>@ui</code>, <code>@api</code>, <code>@known-bug</code> (documented defects; excluded from the default run, runnable with one command).</p>
-<h2 class="d-h2" data-reveal>Results</h2>
-<p><strong>Local verification (Windows 10, Chrome):</strong></p>
-<div class="table-wrap" data-reveal><table>
-<thead>
-<tr>
-<th>Run</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>API tests</td>
-<td>45 / 45 passed</td>
-</tr>
-<tr>
-<td>UI tests</td>
-<td>73 / 73 passed</td>
-</tr>
-<tr>
-<td>Known-defect scenarios (<code>@known-bug</code>)</td>
-<td>20 / 20 failed, each for its documented reason</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>CI (GitHub Actions):</strong> the Chrome job takes about 100 s, the Firefox job about 245 s and report publishing about 50 s. In roughly 5 minutes every test runs on both browsers and the Allure report goes to GitHub Pages with its history.</p>
-<h2 class="d-h2" data-reveal>Defects found (19)</h2>
-<p>Each defect has a full report with steps, expected and actual results, severity, priority and evidence, in <code>docs/BUG_REPORTS.md</code>.</p>
-<div class="table-wrap" data-reveal><table>
+<p><strong>Tags:</strong> <code>@smoke</code> (6 most critical tests), <code>@regression</code> (full functional suite), <code>@ui</code>, <code>@api</code>, <code>@known-bug</code> (documented defects; excluded from the default run, runnable with one command).</p></div></details>
+<h2 class="d-h2">The bug inside my own framework: the Turkish I</h2>
+<p>Back to the story from the start.</p>
+<p>On my Windows laptop with a Turkish locale, every scenario that expected a 4xx status code crashed with <code>HttpResponseException</code> before reaching its assertion. Scenarios that expected 2xx passed, which made it even more confusing.</p>
+<p><strong>My first guess was wrong.</strong> At the same time I was dealing with a 418 from the API (more on that below), so I suspected the <code>Accept</code> header again. I changed it. Nothing changed.</p>
+<p>I stopped guessing and read the library. I decompiled the RestAssured classes in my local Maven repository and followed the path a response takes when its status code means an error. The handler for the response is chosen by looking up a status name, and that name comes from here:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-java">public String toString() {
+    return name().toLowerCase();   // no Locale argument
+}
+</code></pre></div>
+<p><code>toLowerCase()</code> without a <code>Locale</code> uses the machine's default locale. In Turkish, the lower case of capital <strong>I</strong> isn't "i" but the dotless <strong>ı</strong>. So the constant <code>FAILURE</code> became <code>"faılure"</code>. The lookup for "failure" came up empty, RestAssured fell back to its default handler, and that handler threw an exception on every error code.</p>
+<p>The fix is one line in the Surefire configuration. It pins the test JVM to an English locale, whatever the machine's setting:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-xml">&lt;argLine&gt;-Duser.language=en -Duser.country=US&lt;/argLine&gt;
+</code></pre></div>
+<p>I recorded it in <code>docs/DECISIONS.md</code> as ADR-014, so the next person who sees that line knows why it's there.</p>
+<p><strong>The lesson: run your suite at least once under a non-English locale.</strong> Turkish is the classic trap here, but it isn't the only one. Your CI machine and your users' machines are not the same machine.</p>
+<h2 class="d-h2">Two more small surprises</h2>
+<p><strong>418 I'm a Teapot.</strong> Creating a booking kept returning HTTP 418. RestAssured's <code>ContentType.JSON</code> sends an <code>Accept</code> header that lists four media types, and restful-booker rejects anything other than exactly <code>application/json</code>. The fix was a single <code>setAccept("application/json")</code> in <code>SpecFactory</code>, with a comment explaining why.</p>
+<p><strong>Docs versus reality.</strong> The booking list can be filtered by check-out date. My test expected bookings that check out <em>on or after</em> that date, and it failed. When I measured the real behaviour, the API returned bookings that check out <em>on or before</em> the date. I changed the test to match the measured behaviour and noted the difference. When the documentation and the system disagree, a tester's job is to record it, not to hide it.</p>
+<h2 class="d-h2">19 defects, and why I kept them in the suite</h2>
+<p>It's tempting to delete or skip a test that fails because of a known defect. I did the opposite: every defect has a scenario tagged <code>@known-bug</code>. Those scenarios are excluded from the default run, so the pipeline stays green, but a single command brings them all back:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-bash">mvn clean test -Dcucumber.filter.tags=&quot;@known-bug&quot;
+</code></pre></div>
+<p>The last time I checked, all 20 of 20 executions failed, each for its documented reason. When a developer fixes one of these defects, its scenario starts passing; that's the signal to remove the tag.</p>
+<p>Some of what the suite found:</p>
+<ul>
+<li><strong>problem_user</strong> sees the same image on every product, sorting does nothing, and the Last Name field doesn't keep its input, so checkout can never be completed.</li>
+<li><strong>error_user</strong> can't finish an order, and sorting shows a "Sorting is broken!" alert.</li>
+<li><strong>visual_user</strong> sees wrong prices in the catalogue.</li>
+<li><strong>performance_glitch_user</strong> waits more than 5 seconds at sign-in against a 2.5-second budget.</li>
+<li>Checkout can be started with <strong>an empty cart</strong>, and a first name made only of spaces is accepted.</li>
+<li>The API answers <strong>200 OK for invalid credentials</strong> (with a "Bad credentials" body), <strong>201 Created for a delete</strong>, <strong>405 instead of 404</strong> for a booking that doesn't exist, and <strong>500</strong> when a required field is missing.</li>
+<li>It stores bookings with <strong>check-out before check-in</strong>, a <strong>negative price</strong> and <strong>an impossible calendar date</strong>.</li>
+</ul>
+<p>Each one has a full report in <code>docs/BUG_REPORTS.md</code>: steps to reproduce, expected and actual results, severity, priority and evidence. This is how a known-defect scenario looks in the report:</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/allure-failed-scenario.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/allure-failed-scenario.png" alt="BUG-UI-001 in Allure: the assertion message lists the duplicated image, and the screenshot taken by the hook shows the defect." loading="lazy"></a><figcaption>BUG-UI-001 in Allure: the assertion message lists the duplicated image, and the screenshot taken by the hook shows the defect.</figcaption></figure>
+<p>And this is how one is written. The scenario describes the correct behaviour, so it fails for as long as the defect exists:</p>
+<div class="code"><button class="code-copy" type="button" aria-label="Copy"><i class="far fa-copy"></i></button><pre><code class="language-gherkin">@BUG-API-005
+Scenario: Creating a booking without a first name answers 400 Bad Request
+  When the client creates a booking without the &quot;firstname&quot; field
+  Then the response status is 400
+</code></pre></div>
+<details class="acc"><summary><span>Defects found (19)</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><p>Each defect has a full report with steps, expected and actual results, severity, priority and evidence, in <code>docs/BUG_REPORTS.md</code>.</p>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -944,17 +1420,20 @@ mvn allure:serve                                          # opens the Allure rep
 <td><span class="sev sev-major">Major</span></td>
 </tr>
 </tbody>
-</table></div>
-<h2 class="d-h2" data-reveal>Problems I solved along the way</h2>
+</table></div></div></details>
+<h2 class="d-h2">CI/CD: every change, two browsers, one report</h2>
+<p>The GitHub Actions workflow has two jobs.</p>
+<p><strong>The test job</strong> runs a matrix: Chrome runs both the UI and API scenarios, Firefox runs the UI scenarios (running the API twice would add nothing). What runs depends on the trigger:</p>
 <ul>
-<li><strong>The Turkish "ı" bug:</strong> On a machine with a Turkish locale, every 4xx response turned into an unexpected exception. Digging into RestAssured showed why: <code>"FAILURE".toLowerCase()</code> becomes <code>"faılure"</code> under the Turkish locale, which broke a lookup inside the library. I fixed it by running the tests with an <code>en_US</code> locale and recorded the decision in <code>DECISIONS.md</code>.</li>
-<li><strong>418 I'm a Teapot:</strong> The API answered 418 when the <code>Accept</code> header carried several values. I pinned it to a single <code>Accept: application/json</code>.</li>
-<li><strong>Docs vs behaviour:</strong> The check-out filter behaved differently from its documentation (it returns the given date and earlier). I aligned the test with the measured behaviour and noted it.</li>
-<li><strong>Parallel runs:</strong> Each thread has its own browser and its own scenario state, so tests run on 4–8 threads without affecting each other.</li>
+<li><strong>Pull request:</strong> <code>@smoke</code>, a quick check before review</li>
+<li><strong>Push to main:</strong> <code>@regression</code></li>
+<li><strong>Every night at 02:00 UTC:</strong> full regression; it catches changes in the systems under test even when my code hasn't changed</li>
+<li><strong>Manual:</strong> any tag expression; for example <code>@known-bug</code> to recheck the documented defects</li>
 </ul>
-<p>All architecture decisions and their reasons are recorded as 14 ADRs in <code>docs/DECISIONS.md</code>.</p>
-<h2 class="d-h2" data-reveal>CI/CD and reporting</h2>
-<div class="table-wrap" data-reveal><table>
+<p><strong>The report job</strong> downloads the results from both browsers, restores the previous report's history from the <code>gh-pages</code> branch, builds an Allure report for each browser and publishes both on GitHub Pages. Because the history is kept, the report shows the trend across runs, not just the latest result.</p>
+<p>In the run below the Chrome job took 1 minute 15 seconds, Firefox 3 minutes 18 seconds and publishing 23 seconds. In under four minutes everything has run and the report is live.</p>
+<figure class="shot" data-reveal><a href="../assets/img/projects/java-bdd/ci-run.png" target="_blank" rel="noopener"><img src="../assets/img/projects/java-bdd/ci-run.png" alt="A complete pipeline run: Chrome, Firefox and the report job finished in 3 minutes 51 seconds." loading="lazy"></a><figcaption>A complete pipeline run: Chrome, Firefox and the report job finished in 3 minutes 51 seconds.</figcaption></figure>
+<details class="acc"><summary><span>CI/CD triggers</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Trigger</th>
@@ -980,10 +1459,51 @@ mvn allure:serve                                          # opens the Allure rep
 </tr>
 </tbody>
 </table></div>
-<p>The Allure report shows each scenario's steps, durations, trends across runs, and a screenshot or HTTP log for every failure.</p>
-<h2 class="d-h2" data-reveal>Screenshots</h2>
-<figure class="shot" data-reveal><a href="../assets/img/projects/allure-overview.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-overview.png" alt="Allure overview: all 118 tests passed in the latest Chrome run on CI." loading="lazy"></a><figcaption>Allure overview: all 118 tests passed in the latest Chrome run on CI.</figcaption></figure>
-<figure class="shot" data-reveal><a href="../assets/img/projects/allure-failed-scenario.png" target="_blank" rel="noopener"><img src="../assets/img/projects/allure-failed-scenario.png" alt="A scenario that fails by design: BUG-UI-001. The message lists the duplicated image; below it is the screenshot the hook took automatically." loading="lazy"></a><figcaption>A scenario that fails by design: BUG-UI-001. The message lists the duplicated image; below it is the screenshot the hook took automatically.</figcaption></figure>
+<p>The Allure report shows each scenario's steps, durations, trends across runs, and a screenshot or HTTP log for every failure.</p></div></details>
+<details class="acc"><summary><span>Results</span><i class="fas fa-chevron-right acc-ico" aria-hidden="true"></i></summary><div class="acc-body"><p><strong>Local verification (Windows 10, Chrome):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API tests</td>
+<td>45 / 45 passed</td>
+</tr>
+<tr>
+<td>UI tests</td>
+<td>73 / 73 passed</td>
+</tr>
+<tr>
+<td>Known-defect scenarios (<code>@known-bug</code>)</td>
+<td>20 / 20 failed, each for its documented reason</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CI (GitHub Actions):</strong> in the latest run the Chrome job took 1 min 15 s, the Firefox job 3 min 18 s and report publishing 23 s. In under four minutes every test runs on both browsers and the Allure report goes to GitHub Pages with its history.</p></div></details>
+<h2 class="d-h2">Decisions, written down</h2>
+<p>Small choices are easy to forget and hard to explain six months later. The repository has a <code>docs/DECISIONS.md</code> file with 14 short architecture decision records (ADRs). Each one describes the context, the decision and its consequences. A few of them:</p>
+<ul>
+<li>Why TestNG and not JUnit as the runner (parallel scenarios with a single DataProvider)</li>
+<li>Why plain <code>By</code> locators instead of <code>PageFactory</code></li>
+<li>Why explicit waits only, and why the implicit wait is zero</li>
+<li>Why every API scenario creates its own data</li>
+<li>Why known defects stay in the suite behind a tag</li>
+<li>Why the test JVM's locale is pinned (the story above)</li>
+</ul>
+<h2 class="d-h2">What I would add next</h2>
+<ul>
+<li><strong>Visual regression</strong> for visual_user-type defects; pixel comparison catches these more naturally than assertions do.</li>
+<li><strong>Contract tests</strong> for the API (for example Pact), so a breaking change is caught on the provider side.</li>
+<li>A <strong>mobile layer</strong> with Appium that reuses the same configuration, hooks and reporting.</li>
+<li><strong>AI-assisted test design:</strong> generating candidate scenarios from user stories, reviewed by a person before they enter the suite. That's my next project.</li>
+</ul>
+<h2 class="d-h2">Wrapping up</h2>
+<p>The most useful thing this project taught me wasn't a Selenium trick. A framework earns trust through boring things: one browser per thread, no sleeps, evidence on every failure, decisions written down, and known defects kept visible instead of skipped. And sometimes the bug you're looking for is in your own setup, waiting for the right locale.</p>
+<p>If you clone the project and something breaks on your machine, especially under a locale or browser I haven't tried, please open an issue. I'd like to know.</p></article>
         </div>
       </section>
       <section class="d-next">
@@ -1064,6 +1584,6 @@ mvn allure:serve                                          # opens the Allure rep
     <div class="fixed-badge" id="fixed-badge"></div>
   </div>
 
-  <script src="../script.js?v=4"></script>
+  <script src="../script.js?v=6"></script>
 </body>
 </html>
